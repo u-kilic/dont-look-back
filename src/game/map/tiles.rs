@@ -1,4 +1,6 @@
-﻿pub struct TileMap {
+﻿use crate::Image;
+
+pub struct TileMap {
     pub tiles:Box<[Option<Tile>]>,
     pub size:u64
 }

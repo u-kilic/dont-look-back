@@ -5,21 +5,19 @@ mod object;
 mod player;
 
 use ggez::graphics::Canvas;
-use ggez::graphics::GraphicsContext;
-use ggez::winit::event_loop::EventLoop;
 use ggez::*;
 
 use crate::game::map::pixels::PixelMap;
 use crate::game::map::tiles::*;
-use crate::game::map::world::*;
+use crate::game::world::*;
 use crate::player::player::Player;
 use crate::object::creature::*;
 
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
-    let state = MainState::new();
-
+    let state = Game::new();
+    let _ = event::run(ctx, event_loop, state);
 }
 
 type XGame = u64; // to be used with game pixels
@@ -39,11 +37,17 @@ struct Camera {
 
 
 struct Game {
-    pub player:Player,
-    pub tile_map:TileMap,
-    pub pixel_map:PixelMap,
-    pub world:World, //specific gravity, background
-    pub creatures:Vec<Creature>
+    //pub player:Player,
+    //pub tile_map:TileMap,
+    //pub pixel_map:PixelMap,
+    //pub world:World, //specific gravity, background
+    //pub creatures:Vec<Creature>
+}
+
+impl Game {
+    pub fn new() -> Self {
+        Game {  }
+    }
 }
 
 impl ggez::event::EventHandler for Game {
@@ -53,9 +57,13 @@ impl ggez::event::EventHandler for Game {
     }
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let mut canvas:Canvas = graphics::Canvas::from_frame(_ctx, clear);
+        let mut canvas:Canvas = graphics::Canvas::from_frame(
+            ctx,
+            graphics::Color::from([1.0, 0.5, 1.0, 1.0]),
+        );
         canvas.finish(ctx)
     }
 }
 
 struct Image {} //some image type
+struct ImageSize {}

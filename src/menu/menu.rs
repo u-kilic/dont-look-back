@@ -10,3 +10,5 @@ pub struct Button {
     x:u64,
     y:u64,
 }
+
+pub struct MenuObject {}
