@@ -1,4 +1,4 @@
-﻿struct Hitbox {
+﻿pub struct Hitbox {
     x_min:XGame,
     x_max:XGame,
     y_min:YGame,
@@ -21,4 +21,13 @@ impl Hitbox {
     fn collision_down(h1:Hitbox, h2:Hitbox) -> bool {
         //TODO
     }
+}
+
+pub trait Mover { // creatures/player/projectiles that can move left or right
+    fn move_side(side:Side);
+}
+
+enum Side {
+    Left,
+    Right
 }

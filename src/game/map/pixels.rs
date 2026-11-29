@@ -1,8 +1,8 @@
-﻿struct PixelMap {
+﻿pub struct PixelMap {
     pub pixels:Box<[GamePixel]>
 }
 
-struct GamePixel {
+pub struct GamePixel {
     x:XGame,
     y:YGame,
 }
