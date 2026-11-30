@@ -17,8 +17,8 @@ pub enum UnbreakableTile {
 }
 
 pub enum BreakableTile {
-    Normal,
-    MysteryLoot(MysteryLoot),
+    SandStone,
+    MysteryLoot(MysteryLootType),
 }
 
 pub enum BreakableState {
@@ -26,7 +26,7 @@ pub enum BreakableState {
     Destroyed,
 }
 
-pub enum MysteryLoot {
+pub enum MysteryLootType {
     Coin,
     Life,
     Potion,
@@ -35,7 +35,8 @@ pub enum MysteryLoot {
 
 pub enum TileDeco {
     //in the background, character can pass all of them without collision or effect
+    EmptyDeco,
     Ruins,
-    Stone,
+    StoneDeco,
     Plant,
 }
