@@ -7,10 +7,6 @@ mod player;
 use ggez::graphics::Canvas;
 use ggez::*;
 
-use crate::game::map::pixels::PixelMap;
-use crate::game::map::tiles::*;
-use crate::game::world::*;
-use crate::player::player::Player;
 use crate::object::creature::*;
 
 fn main() {
