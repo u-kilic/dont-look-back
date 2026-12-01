@@ -1,3 +1,1 @@
-﻿pub mod map;
-pub mod gamestate;
-pub mod world;
+pub mod map;

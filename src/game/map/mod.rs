@@ -1,2 +1,2 @@
-﻿pub mod pixels;
-pub mod tiles;
+﻿pub mod tile;
+pub mod tile_map;
