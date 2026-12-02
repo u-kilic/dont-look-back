@@ -1,38 +1,66 @@
-mod game;
+
+mod menu;
+mod sprites;
+mod object;
+mod player;
 mod input;
 
-use crate::input::input_manager::{
-    Action::{Crouch, Jump, Left, LookBack, Pause, Right, Shoot}, InputManager,
-};
 
+use ggez::*;
 use ggez::{
-    Context, ContextBuilder, GameResult,
     event::{self, EventHandler},
-    graphics::{self, Color},
+    graphics::{self, Canvas, Color},
     input::keyboard::KeyInput,
     winit::keyboard::PhysicalKey,
 };
 
+use crate::object::creature::*;
+use crate::input::input_manager::Action::*;
+use crate::input::input_manager::*;
+
+fn main() {
+    let cb = ContextBuilder::new("dont_look_back", "Team 14");
+    let (ctx, event_loop) = cb.build().unwrap();
+    let state = Game {
+        input_manager: InputManager::new(&ctx),
+    };
+    let _ = event::run(ctx, event_loop, state);
+}
+
+type XGame = u64; // to be used with game pixels
+type YGame = u64;
+
+type XTile = u64; // to be used with tiles 
+type YTile = u64;
+
+struct Camera {
+    // will camera be only sidescrolling? can it move up/down?
+    // it should probably be based on GamePixels in terms of x/y
+
+    x_offset:XGame
+
+}
+
+
 
 struct Game {
     input_manager: InputManager,
+    //pub player:Player,
+    //pub tile_map:TileMap,
+    //pub pixel_map:PixelMap,
+    //pub world:World, //specific gravity, background
+    //pub creatures:Vec<Creature>
 }
 
-pub fn main() -> GameResult {
-
-    //are we gonna change ctx in the future?
-    let (mut ctx, event_loop) = ContextBuilder::new("Don't look back, tRust", "Gruppe 14").build()?;
-
-    let game = Game {
-        input_manager: InputManager::new(&ctx),
-    };
-
-    event::run(ctx, event_loop, game)
+impl Game {
+    pub fn new(ctx: &Context) -> Self {
+        Game {  
+            input_manager: InputManager::new(ctx)
+        }
+    }
 }
 
-
-//a trait describes the behavior of a data type hihi
-impl EventHandler for Game {
+impl ggez::event::EventHandler for Game {
 
     fn key_down_event(&mut self, _ctx: &mut Context, input: KeyInput, repeated: bool) -> Result<(), ggez::GameError> {
 
@@ -61,43 +89,32 @@ impl EventHandler for Game {
         Ok(())
     }
 
-    //Turn off VSync or do some stuff with mailboxing for faster rendering
+    fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
 
-    //game logic
-    fn update(&mut self, _ctx: &mut Context) -> Result<(), ggez::GameError> {
         
-        //this will be put into a whole function not in main
+        //examples:
         if self.input_manager.is_just_pressed(Jump) {
             println!("JUMP");
         }
         if self.input_manager.is_down(Left) {
             println!("LEFT")
         }
-        if self.input_manager.is_down(Right) {
-            println!("RIGHT")
-        }
-        if self.input_manager.is_just_pressed(Crouch) {
-            println!("CROUCH")
-        }
-        if self.input_manager.is_just_pressed(Shoot) {
-            println!("SHOOT")
-        }
-        if self.input_manager.is_just_pressed(LookBack) {
-            println!("LOOKBACK")
-        }
-         if self.input_manager.is_just_pressed(Pause) {
-            println!("PAUSE")
-        }
+         
+        
 
-
+        //has to stand at the end of update
         self.input_manager.end_update();
         Ok(())
     }
 
-    //rendering
-    fn draw(&mut self, ctx: &mut Context) -> Result<(), ggez::GameError> {
-        let canvas = graphics::Canvas::from_frame(ctx, Color::MAGENTA);
-        canvas.finish(ctx)?;
-        Ok(())
+    fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
+        let mut canvas:Canvas = graphics::Canvas::from_frame(
+            ctx,
+            graphics::Color::from([1.0, 0.5, 1.0, 1.0]),
+        );
+        canvas.finish(ctx)
     }
 }
+
+struct Image {} //some image type
+struct ImageSize {}

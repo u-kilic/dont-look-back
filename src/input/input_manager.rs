@@ -24,7 +24,7 @@ use serde::{Deserialize, Serialize};
  //0 is action released and 1 is action pressed, so you get all active actions fast and with no heap allocation
  //seperates the keyboard input from the actions, and aims to register every keystroke, apparently ggez could drop some
 #[derive(Default, Clone, Copy)]
- pub struct ActionMask {
+ struct ActionMask {
    action_bits: u32,
  }
 
