@@ -1,7 +1,8 @@
-use crate::game::map::{tile::Tile::{self, Breakable, Air, Unbreakable}, tile_map::{TILE_SIZE, TileMap}};
+use crate::game::map::{tile::{BreakableTile::MysteryLoot, Tile::{self, Air, Breakable, Unbreakable}, UnbreakableTile}, tile_map::{TILE_SIZE, TileMap}};
 
+#[allow(dead_code)] // for now, because it will be used in the future
 pub struct Position {
-    // only first quadrand needed, (0,0) is in the top right corner
+    // only first quadrand needed for now, (0,0) is in the top right corner
     x: u32,
     y: u32,
 }
@@ -27,7 +28,7 @@ fn print_iterate_tile_array(tile_array: Vec<Tile>, width: u32){
 
         test_print(tile, tile_position);
 
-        if elem_in_row_count == width {
+        if elem_in_row_count == width -1 {
             elem_in_row_count = 0;
             row_count += 1;
         } else {
@@ -42,7 +43,9 @@ fn test_print(tile: Tile, pos: Position) {
     }
     match tile {
         Air => print!("."),
-        Breakable { tile_type, state } => print!("X"),
-        Unbreakable(unbreakable_type) => print!("#"),
+        Breakable { tile_type: MysteryLoot(_loot_type), state: _ } => print!("M"),
+        Breakable { tile_type: _, state: _ } => print!("X"),
+        Unbreakable (UnbreakableTile::Bridge) => print!("‾"),
+        Unbreakable (_unbreakable_type) => print!("#"),
     }
 }

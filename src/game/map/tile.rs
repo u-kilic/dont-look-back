@@ -2,8 +2,8 @@
 
 use serde::Deserialize;
 
+#[allow(dead_code)] // for now, because it will be used in the future
 #[derive(Deserialize)]
-
 pub enum Tile {
     Breakable {
         tile_type: BreakableTile,
@@ -22,15 +22,14 @@ pub enum UnbreakableTile {
     Bridge, //if you stand under the bridge and jump, you stand on it
 }
 
+#[allow(dead_code)] // for now, because it will be used in the future
 #[derive(Deserialize)]
-
 pub enum BreakableTile {
     SandStone,
     MysteryLoot(MysteryLootType),
 }
 
 #[derive(Deserialize)]
-
 pub enum BreakableState {
     Intact,
     Destroyed,
