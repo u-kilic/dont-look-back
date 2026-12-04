@@ -1,18 +1,29 @@
-mod game;
+
 mod menu;
 mod sprites;
 mod object;
 mod player;
+mod input;
 
-use ggez::graphics::Canvas;
+
 use ggez::*;
+use ggez::{
+    event::{self, EventHandler},
+    graphics::{self, Canvas, Color},
+    input::keyboard::KeyInput,
+    winit::keyboard::PhysicalKey,
+};
 
 use crate::object::creature::*;
+use crate::input::input_manager::Action::*;
+use crate::input::input_manager::*;
 
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game::new();
+    let state = Game {
+        input_manager: InputManager::new(&ctx),
+    };
     let _ = event::run(ctx, event_loop, state);
 }
 
@@ -33,6 +44,7 @@ struct Camera {
 
 
 struct Game {
+    input_manager: InputManager,
     //pub player:Player,
     //pub tile_map:TileMap,
     //pub pixel_map:PixelMap,
@@ -41,14 +53,57 @@ struct Game {
 }
 
 impl Game {
-    pub fn new() -> Self {
-        Game {  }
+    pub fn new(ctx: &Context) -> Self {
+        Game {  
+            input_manager: InputManager::new(ctx)
+        }
     }
 }
 
 impl ggez::event::EventHandler for Game {
+
+    fn key_down_event(&mut self, _ctx: &mut Context, input: KeyInput, repeated: bool) -> Result<(), ggez::GameError> {
+
+        if !repeated && let PhysicalKey::Code(key) = input.event.physical_key {
+                self.input_manager.handle_key_down(key);
+        }
+
+        Ok(())
+    }
+
+    fn key_up_event(&mut self, _ctx: &mut Context, input: KeyInput) -> Result<(), ggez::GameError> {
+
+        if let PhysicalKey::Code(key) = input.event.physical_key {
+                self.input_manager.handle_key_up(key);
+        }
+
+        Ok(())
+    }
+
+    fn focus_event(&mut self, _ctx: &mut Context, gained: bool) -> Result<(), ggez::GameError> {
+        //!gained means the player has clicked outside the window
+        //maybe has to be removed to test
+        if !gained {
+            self.input_manager.clear();
+        }
+        Ok(())
+    }
+
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
+
         
+        //examples:
+        if self.input_manager.is_just_pressed(Jump) {
+            println!("JUMP");
+        }
+        if self.input_manager.is_down(Left) {
+            println!("LEFT")
+        }
+         
+        
+
+        //has to stand at the end of update
+        self.input_manager.end_update();
         Ok(())
     }
 
