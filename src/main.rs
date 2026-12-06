@@ -26,8 +26,8 @@ use render::render::{Render, Player};
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14")
         .window_setup(WindowSetup::default().title("dontlookback").vsync(true))
-        .window_mode(WindowMode::default().dimensions(1600.0, 900.0))
-        .build()?;
+        .window_mode(WindowMode::default().dimensions(1600.0, 900.0));
+       
     let (ctx, event_loop) = cb.build().unwrap();
     let state = Game {
         input_manager: InputManager::new(&ctx),
@@ -69,7 +69,11 @@ struct Game {
 impl Game {
     pub fn new(ctx: &Context) -> Self {
         Game {  
-            input_manager: InputManager::new(ctx)
+            input_manager: InputManager::new(ctx),
+            render: Render::new(),
+            player: Player {
+                coordinates: [400.0, 300.0],
+            },
         }
     }
 }
@@ -124,21 +128,14 @@ impl ggez::event::EventHandler for Game {
         Ok(())
     }
 
-    fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let mut canvas:Canvas = graphics::Canvas::from_frame(
-            ctx,
-            graphics::Color::from([1.0, 0.5, 1.0, 1.0]),
-        );
-
-        self.render.draw(ctx, &self.player)
-
-
-
-
+    fn draw(&mut self, ctx: &mut Context) -> GameResult {
+        
+        let mut canvas = Canvas::from_frame(ctx, Color::new(0.0, 0.0, 0.0, 1.0)); //black background for the canvas
+        self.render.draw(ctx, &mut canvas, &self.player)?;
         canvas.finish(ctx)
     }
 }
 
 struct Image {} //some image type
 struct ImageSize {}
->>>>>>> main
+

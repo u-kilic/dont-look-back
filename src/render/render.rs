@@ -3,7 +3,7 @@ use ggez::{Context, GameResult};
 use ggez::graphics::{DrawMode, Mesh};
 
 
-const Background: Color = Color::new(0.0, 0.0, 1.0, 0.5);
+const Background: Color = Color::new(0.0, 0.0, 1.0, 0.5); // background color for the canvas
 
 
 
@@ -11,6 +11,8 @@ const Background: Color = Color::new(0.0, 0.0, 1.0, 0.5);
 pub struct Player {
      pub coordinates: [f32; 2],
 }
+
+// player struct for testing purposes, will be removed later
 
 pub struct Render;
 
@@ -24,12 +26,12 @@ impl Render {
 
         
  
-    pub fn draw(&self, ctx: &mut Context, player: &Player) -> GameResult {
+    pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas, player: &Player) -> GameResult {
        
         
         let coordinates = player.coordinates;
 
-        let circle = Mesh::new_circle(
+        let circle = Mesh::new_circle(                 //test circle 
             ctx,
             DrawMode::fill(),
             [0.0, 0.0],
@@ -38,18 +40,12 @@ impl Render {
             Color::RED,
         )?;
         
-        let mut canvas = Canvas::from_frame(ctx, Background);
+
+        //draws all defined object on canvas for one frame 
+       
         canvas.draw(&circle, coordinates);
-        canvas.draw(&circle, [700.0, 500.0]);
-        canvas.finish(ctx)
+        canvas.draw(&circle, [700.0, 500.0]); //draws "player" for now with updating coordinates 
 
-
-        
-
-        
-
-        
-
-    
+        Ok(())  
     }
 }
