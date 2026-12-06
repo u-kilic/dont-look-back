@@ -1,12 +1,14 @@
-
 mod menu;
 mod sprites;
 mod object;
 mod player;
 mod input;
+mod game;
+mod render;
 
 
 use ggez::*;
+use ggez::conf::{WindowMode, WindowSetup};
 use ggez::{
     event::{self, EventHandler},
     graphics::{self, Canvas, Color},
@@ -14,15 +16,25 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
+use ggez::{Context, ContextBuilder, GameResult};
+
 use crate::object::creature::*;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
+use render::render::{Render, Player};
 
 fn main() {
-    let cb = ContextBuilder::new("dont_look_back", "Team 14");
+    let cb = ContextBuilder::new("dont_look_back", "Team 14")
+        .window_setup(WindowSetup::default().title("dontlookback").vsync(true))
+        .window_mode(WindowMode::default().dimensions(1600.0, 900.0));
+       
     let (ctx, event_loop) = cb.build().unwrap();
     let state = Game {
         input_manager: InputManager::new(&ctx),
+        render : Render::new(),
+        player : Player {
+            coordinates: [400.0, 300.0],
+        },
     };
     let _ = event::run(ctx, event_loop, state);
 }
@@ -45,6 +57,8 @@ struct Camera {
 
 struct Game {
     input_manager: InputManager,
+    render: Render,
+    player: Player,   //player for merging with render.rs might be CHANGED
     //pub player:Player,
     //pub tile_map:TileMap,
     //pub pixel_map:PixelMap,
@@ -55,7 +69,11 @@ struct Game {
 impl Game {
     pub fn new(ctx: &Context) -> Self {
         Game {  
-            input_manager: InputManager::new(ctx)
+            input_manager: InputManager::new(ctx),
+            render: Render::new(),
+            player: Player {
+                coordinates: [400.0, 300.0],
+            },
         }
     }
 }
@@ -99,7 +117,10 @@ impl ggez::event::EventHandler for Game {
         if self.input_manager.is_down(Left) {
             println!("LEFT")
         }
-         
+
+
+        //render test 
+         //self.player.coordinates[0]+=5.0 ;
         
 
         //has to stand at the end of update
@@ -107,14 +128,14 @@ impl ggez::event::EventHandler for Game {
         Ok(())
     }
 
-    fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let mut canvas:Canvas = graphics::Canvas::from_frame(
-            ctx,
-            graphics::Color::from([1.0, 0.5, 1.0, 1.0]),
-        );
+    fn draw(&mut self, ctx: &mut Context) -> GameResult {
+        
+        let mut canvas = Canvas::from_frame(ctx, Color::new(0.0, 0.0, 0.0, 1.0)); //black background for the canvas
+        self.render.draw(ctx, &mut canvas, &self.player)?;
         canvas.finish(ctx)
     }
 }
 
 struct Image {} //some image type
 struct ImageSize {}
+
