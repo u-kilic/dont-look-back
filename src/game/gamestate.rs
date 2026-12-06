@@ -1,4 +1,4 @@
-﻿pub enum GameState { // mostly just a proof of concept
+﻿pub enum GameState {
     Playing,
     Paused,
     MainMenu,

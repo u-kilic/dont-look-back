@@ -1,5 +1,6 @@
 ﻿use crate::{XGame, YGame};
 
+#[derive(Clone, Copy)]
 pub struct Hitbox {
     x_min:XGame, // left-most edge
     y_min:YGame, // edge below
@@ -10,26 +11,30 @@ pub struct Hitbox {
 impl Hitbox {
     fn collision_left(self:&Hitbox, h:&Hitbox) -> bool {
         self.x_max >= h.x_min && // self is to the left of h
-        self.x_min < h.x_max &&
+        self.x_min < h.x_max &&  
         (self.y_max > h.y_min || // at least some overlap in y-axis
         self.y_min < h.y_max)
     }
 
     fn collision_right(self:&Hitbox, h:&Hitbox) -> bool { // self is to the right of h, at least some overlap in y-axis
-        self.x_max >= h.x_min && // self is to the right of h
-        self.x_min < h.x_max &&
-        (self.y_max > h.y_min || // at least some overlap in y-axis
-        self.y_min < h.y_max)
+        self.x_max > h.x_min && // self is to the right of h
+        self.x_min <= h.x_max && // maybe a +- 1 is needed?
+        (self.y_max >= h.y_min || // at least some overlap in y-axis
+        self.y_min <= h.y_max)
     }
 
     fn collision_up(self:&Hitbox, h:&Hitbox) -> bool { // self is above h, at least some overlap in x-axis
-        //TODO
-        unimplemented!()
+        (self.x_max <= h.x_min ||
+        self.x_min >= h.x_max) &&
+        self.y_max >= h.y_min  &&
+        self.y_min < h.y_max
     }
 
     fn collision_down(self:&Hitbox, h:&Hitbox) -> bool { // self is below h, at least some overlap in x-axis
-        //TODO
-        unimplemented!()
+        (self.x_max <= h.x_min ||
+        self.x_min >= h.x_max) &&
+        self.y_max <= h.y_min  &&
+        self.y_min > h.y_max
     }
 
     fn collides_with(self:&Hitbox, h:&Hitbox) -> bool {

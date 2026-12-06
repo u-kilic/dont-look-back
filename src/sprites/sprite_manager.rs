@@ -1,11 +1,13 @@
 ﻿use ggez::graphics::{Drawable, Image, ImageFormat};
 
+#[derive(Clone)]
 pub struct SpriteManager { //object that belongs to each creature 
     animations:Vec<Vec<Sprite>>, //running is a vector of sprites, idle is another etc. just cycle through the vector
     current_anim:Vec<Sprite>,
     current_frame:Sprite
 }
 
+#[derive(Clone)]
 pub struct Sprite { //I boxed image because we might need to manipulate these somehow, idk
     image:Image,
     image_size:ImageFormat

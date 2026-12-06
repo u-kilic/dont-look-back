@@ -1,6 +1,10 @@
-﻿use crate::{Image, entity::creature::{self, Creature}, game::map::pixels::PixelMap, player::player::Player};
+﻿use ggez::graphics::Image;
 
-struct Level {
+use crate::{entity::creature::{self, Creature}, game::map::{pixels::PixelMap, tile_map::TileMap}, player::player::Player};
+
+
+
+pub struct Level {
     pub player:Player,
     pub tile_map:TileMap,
     pub pixel_map:PixelMap,
@@ -11,6 +15,13 @@ struct Level {
 
 impl Level {
     pub fn new(tile_map:TileMap, pixel_map:PixelMap, creatures:Vec<Creature>, specific_gravity:f32, background:Image) -> Self {
-        Level { player:Player::new(), tile_map, pixel_map, creatures:Vec::new(), specific_gravity, background }
+        Level {
+            player:Player::new(),
+            tile_map,
+            pixel_map, // this will change later to an auto-generate
+            creatures,
+            specific_gravity,
+            background
+        }
     }
 }

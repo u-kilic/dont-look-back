@@ -8,16 +8,17 @@ use ggez::graphics::Canvas;
 use ggez::*;
 
 use crate::entity::creature::*;
+use crate::game::gamestate::*;
+use crate::game::gamestate::GameState::*;
 use crate::game::map::tile_map::{self, TileMap};
-use crate::game::map::pixels::*;
-use crate::game::level::World;
+use crate::game::level::*;
 use crate::player::player::Player;
 
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game::new();
-    let _ = event::run(ctx, event_loop, state);
+    let game = Game::new();
+    let _ = event::run(ctx, event_loop, game);
 }
 
 type XGame = f32; // to be used with game pixels
@@ -34,6 +35,17 @@ struct Camera {
 
 }
 
+struct Game {
+    current_level:Option<Level>,
+    gamestate:GameState,
+
+}
+
+impl Game {
+    fn new() -> Self {
+        Game { current_level: Option::None, gamestate: MainMenu }
+    }
+}
 
 impl ggez::event::EventHandler for Game {
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
@@ -49,6 +61,3 @@ impl ggez::event::EventHandler for Game {
         canvas.finish(ctx)
     }
 }
-
-struct Image {} //some image type
-struct ImageSize {}
