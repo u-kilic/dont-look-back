@@ -16,11 +16,18 @@ pub fn tile_map_to_cosy(tile_map: TileMap) {
     //print_iterate_tile_array(tiles_deco); // the print test is for Tiles not TileDecos
 } 
 
-fn print_iterate_tile_array(tile_array: Vec<Tile>, width: u32){
+fn print_iterate_tile_array(tile_vec: Vec<Tile>, width: u32){
     let mut elem_in_row_count: u32 = 0;
     let mut row_count: u32 = 0;
 
-    for tile in tile_array{
+    println!("LEGEND of ASCII map test print (TileDeco map is not printed!):");
+    println!(". => Air");
+    println!("‾ => Bridge (part of unbreakable tiles)");
+    println!("# => other unbreakable tiles");
+    println!("M => MysteryLoot (part of breakable tiles)");
+    println!("X => other breakable tiles");
+
+    for tile in tile_vec{
         let tile_position = Position {
             x: elem_in_row_count * TILE_SIZE,
             y: row_count * TILE_SIZE,
@@ -39,7 +46,7 @@ fn print_iterate_tile_array(tile_array: Vec<Tile>, width: u32){
 
 fn test_print(tile: Tile, pos: Position) {
     if pos.x == 0 {
-        println!("");
+        println!();
     }
     match tile {
         Air => print!("."),

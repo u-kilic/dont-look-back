@@ -32,13 +32,11 @@ pub struct TileMapID {
 }
 
 pub fn read_file_to_tile_map (tile_map_filename: &str) -> Result<TileMap, MapError> {    
-    // Datei einlesen
+    // read file
     let content = std::fs::read_to_string(tile_map_filename)?;
-    println!("File successfully read!");
 
-    // JSON parsen
+    // parse 
     let id_tile_map: TileMapID = serde_json::from_str(&content)?;
-    println!("JSON successfully parsed!");
     
     let tile_map = TileMap {
         width: id_tile_map.width,
