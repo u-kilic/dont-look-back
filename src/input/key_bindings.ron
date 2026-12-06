@@ -1,0 +1,9 @@
+{
+    Space: Jump,
+    ArrowLeft: Left,
+    ArrowRight: Right,
+    ArrowDown: Crouch,
+    ControlLeft: Shoot,
+    KeyL: LookBack,
+    KeyP: Pause,
+}
