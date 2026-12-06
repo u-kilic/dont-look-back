@@ -3,7 +3,6 @@ use crate::game::map::{coordinate_system::tile_map_to_cosy, tile_map::read_file_
 mod game;
 
 fn main() {
-    println!("Hello, world!");
     assert!(
         std::path::Path::new("assets_maps/test_map.json").exists(),
         "Map file not found!"
