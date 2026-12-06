@@ -1,4 +1,11 @@
-use crate::game::map::{tile::{BreakableTile::MysteryLoot, Tile::{self, Air, Breakable, Unbreakable}, UnbreakableTile}, tile_map::{TILE_SIZE, TileMap}};
+use crate::game::map::{
+    tile::{
+        BreakableTile::MysteryLoot,
+        Tile::{self, Air, Breakable, Unbreakable},
+        UnbreakableTile,
+    },
+    tile_map::{TILE_SIZE, TileMap},
+};
 
 #[allow(dead_code)] // for now, because it will be used in the future
 pub struct Position {
@@ -14,9 +21,9 @@ pub struct Position {
 pub fn tile_map_to_cosy(tile_map: TileMap) {
     print_iterate_tile_array(tile_map.tiles, tile_map.width);
     //print_iterate_tile_array(tiles_deco); // the print test is for Tiles not TileDecos
-} 
+}
 
-fn print_iterate_tile_array(tile_vec: Vec<Tile>, width: u32){
+fn print_iterate_tile_array(tile_vec: Vec<Tile>, width: u32) {
     let mut elem_in_row_count: u32 = 0;
     let mut row_count: u32 = 0;
 
@@ -27,7 +34,7 @@ fn print_iterate_tile_array(tile_vec: Vec<Tile>, width: u32){
     println!("M => MysteryLoot (part of breakable tiles)");
     println!("X => other breakable tiles");
 
-    for tile in tile_vec{
+    for tile in tile_vec {
         let tile_position = Position {
             x: elem_in_row_count * TILE_SIZE,
             y: row_count * TILE_SIZE,
@@ -35,7 +42,7 @@ fn print_iterate_tile_array(tile_vec: Vec<Tile>, width: u32){
 
         test_print(tile, tile_position);
 
-        if elem_in_row_count == width -1 {
+        if elem_in_row_count == width - 1 {
             elem_in_row_count = 0;
             row_count += 1;
         } else {
@@ -50,9 +57,15 @@ fn test_print(tile: Tile, pos: Position) {
     }
     match tile {
         Air => print!("."),
-        Breakable { tile_type: MysteryLoot(_loot_type), state: _ } => print!("M"),
-        Breakable { tile_type: _, state: _ } => print!("X"),
-        Unbreakable (UnbreakableTile::Bridge) => print!("‾"),
-        Unbreakable (_unbreakable_type) => print!("#"),
+        Breakable {
+            tile_type: MysteryLoot(_loot_type),
+            state: _,
+        } => print!("M"),
+        Breakable {
+            tile_type: _,
+            state: _,
+        } => print!("X"),
+        Unbreakable(UnbreakableTile::Bridge) => print!("‾"),
+        Unbreakable(_unbreakable_type) => print!("#"),
     }
 }
