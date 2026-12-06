@@ -8,9 +8,9 @@ use ggez::graphics::Canvas;
 use ggez::*;
 
 use crate::entity::creature::*;
-use crate::game::map::tile_map::TileMap;
+use crate::game::map::tile_map::{self, TileMap};
 use crate::game::map::pixels::*;
-use crate::game::world::World;
+use crate::game::level::World;
 use crate::player::player::Player;
 
 fn main() {
@@ -20,8 +20,8 @@ fn main() {
     let _ = event::run(ctx, event_loop, state);
 }
 
-type XGame = f64; // to be used with game pixels
-type YGame = f64;
+type XGame = f32; // to be used with game pixels
+type YGame = f32;
 
 type XTile = u64; // to be used with tiles 
 type YTile = u64;
@@ -34,21 +34,6 @@ struct Camera {
 
 }
 
-
-
-struct Game {
-    pub player:Player,
-    pub tile_map:Option<TileMap>,
-    pub pixel_map:Option<PixelMap>,
-    pub world:Option<World>, //specific gravity, background
-    pub creatures:Vec<Creature>
-}
-
-impl Game {
-    pub fn new() -> Self {
-        Game { player:Player::new(), tile_map:Option::None, pixel_map:Option::None, world:Option::None, creatures:Vec::new() }
-    }
-}
 
 impl ggez::event::EventHandler for Game {
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {

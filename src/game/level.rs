@@ -1,0 +1,16 @@
+﻿use crate::{Image, entity::creature::{self, Creature}, game::map::pixels::PixelMap, player::player::Player};
+
+struct Level {
+    pub player:Player,
+    pub tile_map:TileMap,
+    pub pixel_map:PixelMap,
+    pub creatures:Vec<Creature>,
+    pub specific_gravity:f32, // a multiplier on normal gravity, default 1 
+    pub background:Image
+}
+
+impl Level {
+    pub fn new(tile_map:TileMap, pixel_map:PixelMap, creatures:Vec<Creature>, specific_gravity:f32, background:Image) -> Self {
+        Level { player:Player::new(), tile_map, pixel_map, creatures:Vec::new(), specific_gravity, background }
+    }
+}
