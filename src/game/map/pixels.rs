@@ -1,10 +1,10 @@
-﻿use crate::{XGame, YGame};
+use crate::{XGame, YGame};
 
 pub struct PixelMap {
-    pub pixels:Box<[GamePixel]>
+    pub pixels: Box<[GamePixel]>,
 }
 
 pub struct GamePixel {
-    x:XGame,
-    y:YGame,
+    x: XGame,
+    y: YGame,
 }
