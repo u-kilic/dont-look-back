@@ -1,4 +1,4 @@
-﻿use crate::object::creature::Creature;
+﻿use crate::entity::creature::Creature;
 
 pub struct Player {
     creature:Creature, // they basically use the same stuff soo?
@@ -6,8 +6,8 @@ pub struct Player {
 }
 
 impl Player {
-    pub fn new() {
-        Creature::new();
-        unimplemented!()
+    pub fn new() -> Player {
+        let cr = Creature::new();
+        Player {creature:cr}
     }
 }

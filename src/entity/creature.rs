@@ -1,4 +1,4 @@
-﻿use crate::{object::object::Hitbox, sprites::sprite_manager::SpriteManager};
+﻿use crate::{entity::entity::Hitbox, sprites::sprite_manager::SpriteManager};
 
 pub struct Creature {
     pub sprites:SpriteManager,
@@ -7,7 +7,7 @@ pub struct Creature {
 }
 
 impl Creature {
-    pub fn new() {
+    pub fn new() -> Creature {
         unimplemented!();
     }
 }

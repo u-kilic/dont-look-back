@@ -1,4 +1,4 @@
-﻿use crate::object::object::Hitbox;
+﻿use crate::entity::entity::Hitbox;
 use crate::sprites::sprite_manager::Sprite;
 
 pub struct Projectile {

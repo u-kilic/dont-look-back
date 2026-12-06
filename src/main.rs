@@ -1,13 +1,17 @@
 mod game;
 mod menu;
 mod sprites;
-mod object;
+mod entity;
 mod player;
 
 use ggez::graphics::Canvas;
 use ggez::*;
 
-use crate::object::creature::*;
+use crate::entity::creature::*;
+use crate::game::map::tile_map::TileMap;
+use crate::game::map::pixels::*;
+use crate::game::world::World;
+use crate::player::player::Player;
 
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
@@ -16,8 +20,8 @@ fn main() {
     let _ = event::run(ctx, event_loop, state);
 }
 
-type XGame = u64; // to be used with game pixels
-type YGame = u64;
+type XGame = f64; // to be used with game pixels
+type YGame = f64;
 
 type XTile = u64; // to be used with tiles 
 type YTile = u64;
@@ -33,16 +37,16 @@ struct Camera {
 
 
 struct Game {
-    //pub player:Player,
-    //pub tile_map:TileMap,
-    //pub pixel_map:PixelMap,
-    //pub world:World, //specific gravity, background
-    //pub creatures:Vec<Creature>
+    pub player:Player,
+    pub tile_map:Option<TileMap>,
+    pub pixel_map:Option<PixelMap>,
+    pub world:Option<World>, //specific gravity, background
+    pub creatures:Vec<Creature>
 }
 
 impl Game {
     pub fn new() -> Self {
-        Game {  }
+        Game { player:Player::new(), tile_map:Option::None, pixel_map:Option::None, world:Option::None, creatures:Vec::new() }
     }
 }
 
