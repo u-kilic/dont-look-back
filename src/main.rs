@@ -1,10 +1,8 @@
-
+mod input;
 mod menu;
-mod sprites;
 mod object;
 mod player;
-mod input;
-
+mod sprites;
 
 use ggez::*;
 use ggez::{
@@ -14,9 +12,9 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
-use crate::object::creature::*;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
+use crate::object::creature::*;
 
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
@@ -36,12 +34,8 @@ type YTile = u64;
 struct Camera {
     // will camera be only sidescrolling? can it move up/down?
     // it should probably be based on GamePixels in terms of x/y
-
-    x_offset:XGame
-
+    x_offset: XGame,
 }
-
-
 
 struct Game {
     input_manager: InputManager,
@@ -54,27 +48,29 @@ struct Game {
 
 impl Game {
     pub fn new(ctx: &Context) -> Self {
-        Game {  
-            input_manager: InputManager::new(ctx)
+        Game {
+            input_manager: InputManager::new(ctx),
         }
     }
 }
 
 impl ggez::event::EventHandler for Game {
-
-    fn key_down_event(&mut self, _ctx: &mut Context, input: KeyInput, repeated: bool) -> Result<(), ggez::GameError> {
-
+    fn key_down_event(
+        &mut self,
+        _ctx: &mut Context,
+        input: KeyInput,
+        repeated: bool,
+    ) -> Result<(), ggez::GameError> {
         if !repeated && let PhysicalKey::Code(key) = input.event.physical_key {
-                self.input_manager.handle_key_down(key);
+            self.input_manager.handle_key_down(key);
         }
 
         Ok(())
     }
 
     fn key_up_event(&mut self, _ctx: &mut Context, input: KeyInput) -> Result<(), ggez::GameError> {
-
         if let PhysicalKey::Code(key) = input.event.physical_key {
-                self.input_manager.handle_key_up(key);
+            self.input_manager.handle_key_up(key);
         }
 
         Ok(())
@@ -90,8 +86,6 @@ impl ggez::event::EventHandler for Game {
     }
 
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-
-        
         //examples:
         if self.input_manager.is_just_pressed(Jump) {
             println!("JUMP");
@@ -99,8 +93,6 @@ impl ggez::event::EventHandler for Game {
         if self.input_manager.is_down(Left) {
             println!("LEFT")
         }
-         
-        
 
         //has to stand at the end of update
         self.input_manager.end_update();
@@ -108,10 +100,8 @@ impl ggez::event::EventHandler for Game {
     }
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let mut canvas:Canvas = graphics::Canvas::from_frame(
-            ctx,
-            graphics::Color::from([1.0, 0.5, 1.0, 1.0]),
-        );
+        let mut canvas: Canvas =
+            graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
         canvas.finish(ctx)
     }
 }

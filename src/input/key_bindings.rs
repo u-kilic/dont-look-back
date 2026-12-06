@@ -1,7 +1,9 @@
-use ggez::input::keyboard::KeyCode;
-use ggez::Context;
-use ggez::winit::keyboard::KeyCode::{ArrowDown, ArrowLeft, ArrowRight, ControlLeft, KeyL, KeyP, Space};
 use crate::input::input_manager::Action;
+use ggez::Context;
+use ggez::input::keyboard::KeyCode;
+use ggez::winit::keyboard::KeyCode::{
+    ArrowDown, ArrowLeft, ArrowRight, ControlLeft, KeyL, KeyP, Space,
+};
 
 pub fn load_bindings(ctx: &Context) -> Vec<(KeyCode, Action)> {
     //this is horrible code and error handling, I'm gonna fix this next time, doesnt run anyway
