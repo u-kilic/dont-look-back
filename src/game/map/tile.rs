@@ -1,15 +1,13 @@
-// TODO überprüfen ob Datei nach dem Merge mit mod richtig eingebunden für cargo fmt
-
 use serde::Deserialize;
-
 use crate::game::map::tile_map::MapError;
 
-// pub enum TileCategorie {
-//     Tile, //first layer with all tiles 
-//     TileDeco,
-// }
+#[allow(dead_code)]
+pub enum TileCategorie {
+    Tile, //first layer with all tiles 
+    TileDeco,
+}
 
-#[allow(dead_code)] // for now, because it will be used in the future
+#[allow(dead_code)] // for now, because all of it will be used in the future
 #[derive(Deserialize)]
 pub enum Tile {
     Breakable {

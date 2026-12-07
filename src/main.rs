@@ -1,4 +1,4 @@
-use crate::game::map::{coordinate_system::print_maps};
+use crate::game::map::coordinate_system::print_maps;
 
 mod game;
 

@@ -57,7 +57,6 @@ pub fn read_file_to_tile_map(tile_map_filename: &str) -> Result<TileMap, MapErro
         return Err(MapError::InvalidTileCount);
     }
 
-
     let tile_map = TileMap {
         width: id_tile_map.width,
         height: id_tile_map.height,
