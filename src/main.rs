@@ -1,10 +1,9 @@
-
 mod menu;
 mod sprites;
 mod object;
 mod player;
 mod input;
-
+mod game;
 
 use ggez::*;
 use ggez::{
@@ -17,8 +16,10 @@ use ggez::{
 use crate::object::creature::*;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
+use crate::game::map::coordinate_system::print_maps;
 
 fn main() {
+    print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
     let state = Game {
