@@ -1,6 +1,6 @@
 use crate::entity::creature::Creature;
 use crate::entity::hitbox::Hitbox;
-use crate::player::player::Player;
+use crate::entity::player::Player;
 use crate::sprites::sprite_manager::{SpriteManager};
 
 #[allow(dead_code)]

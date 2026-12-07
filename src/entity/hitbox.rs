@@ -4,7 +4,7 @@
         creature::Creature,
         projectile::Projectile,
     },
-    player::player::Player,
+    entity::player::Player,
 };
 
 #[allow(dead_code)]

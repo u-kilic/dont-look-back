@@ -2,7 +2,6 @@ mod entity;
 mod game;
 mod input;
 mod menu;
-mod player;
 mod sprites;
 
 use ggez::*;

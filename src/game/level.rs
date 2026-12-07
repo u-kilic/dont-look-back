@@ -3,7 +3,7 @@ use ggez::graphics::Image;
 use crate::{
     entity::creature::Creature,
     game::map::{pixels::PixelMap, tile_map::TileMap},
-    player::player::Player,
+    entity::player::Player
 };
 #[allow(dead_code)]
 pub struct Level {

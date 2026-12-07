@@ -5,6 +5,7 @@ use ggez::winit::keyboard::KeyCode::{
     ArrowDown, ArrowLeft, ArrowRight, ControlLeft, KeyL, KeyP, Space,
 };
 
+#[allow(clippy::collapsible_if)] //noe fix this
 pub fn load_bindings(ctx: &Context) -> Vec<(KeyCode, Action)> {
     //this is horrible code and error handling, I'm gonna fix this next time, doesnt run anyway
     //maybe I have to put it into resources or another folder
@@ -18,15 +19,15 @@ pub fn load_bindings(ctx: &Context) -> Vec<(KeyCode, Action)> {
 }
 
 fn default_bindings() -> Vec<(KeyCode, Action)> {
-    let mut bindings: Vec<(KeyCode, Action)> = Vec::new();
-
-    bindings.push((Space, Action::Jump));
-    bindings.push((ArrowLeft, Action::Left));
-    bindings.push((ArrowRight, Action::Right));
-    bindings.push((ArrowDown, Action::Crouch));
-    bindings.push((ControlLeft, Action::Shoot));
-    bindings.push((KeyL, Action::LookBack));
-    bindings.push((KeyP, Action::Pause));
+    let bindings: Vec<(KeyCode, Action)> = vec![
+        (Space, Action::Jump),
+        (ArrowLeft, Action::Left),
+        (ArrowRight, Action::Right),
+        (ArrowDown, Action::Crouch),
+        (ControlLeft, Action::Shoot),
+        (KeyL, Action::LookBack),
+        (KeyP, Action::Pause),
+    ];
 
     println!("Defaults loaded");
     bindings

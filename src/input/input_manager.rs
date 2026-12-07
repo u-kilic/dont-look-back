@@ -55,7 +55,7 @@ pub struct InputManager {
 impl InputManager {
     pub fn new(ctx: &Context) -> Self {
         //mut to change key bindings in the future
-        let bindings = load_bindings(&ctx);
+        let bindings = load_bindings(ctx);
         Self {
             bindings,
             current_actions: ActionMask::default(),
