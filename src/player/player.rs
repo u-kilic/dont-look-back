@@ -1,6 +1,9 @@
-use crate::{entity::{creature::Creature, hitbox::Hitbox}, sprites::sprite_manager::SpriteManager};
+use crate::{
+    entity::{hitbox::Hitbox},
+    sprites::sprite_manager::SpriteManager,
+};
 
-# [allow(dead_code)]
+#[allow(dead_code)]
 pub struct Player {
     pub sprites: SpriteManager,
     pub hitbox: Hitbox,
@@ -9,6 +12,10 @@ pub struct Player {
 
 impl Player {
     pub fn new() -> Self {
-        Player { sprites: SpriteManager::new(), hitbox: Hitbox::new(0.0,0.0,0.0,0.0), health: 3 } //TODO
+        Player {
+            sprites: SpriteManager::new(),
+            hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
+            health: 3,
+        } //TODO
     }
 }

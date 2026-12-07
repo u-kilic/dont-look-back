@@ -1,6 +1,6 @@
 use crate::game::map::tile::{Tile, TileDeco};
 
-# [allow(dead_code)]
+#[allow(dead_code)]
 pub struct TileMap {
     width: u32,
     height: u32,

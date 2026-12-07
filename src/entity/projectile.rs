@@ -1,9 +1,9 @@
 use crate::entity::creature::Creature;
 use crate::entity::hitbox::Hitbox;
 use crate::player::player::Player;
-use crate::sprites::sprite_manager::{Sprite, SpriteManager};
+use crate::sprites::sprite_manager::{SpriteManager};
 
-# [allow(dead_code)]
+#[allow(dead_code)]
 #[derive(Clone)]
 pub struct Projectile {
     pub hitbox: Hitbox,

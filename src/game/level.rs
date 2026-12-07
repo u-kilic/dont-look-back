@@ -1,11 +1,11 @@
-﻿use ggez::graphics::Image;
+use ggez::graphics::Image;
 
 use crate::{
-    entity::creature::{Creature},
+    entity::creature::Creature,
     game::map::{pixels::PixelMap, tile_map::TileMap},
     player::player::Player,
 };
-# [allow(dead_code)]
+#[allow(dead_code)]
 pub struct Level {
     pub player: Player,
     pub tile_map: TileMap,
@@ -15,7 +15,7 @@ pub struct Level {
     pub background: Image,
 }
 
-# [allow(dead_code)]
+#[allow(dead_code)]
 impl Level {
     pub fn new(
         tile_map: TileMap,
