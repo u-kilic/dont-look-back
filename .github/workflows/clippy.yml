@@ -20,8 +20,8 @@ jobs:
           components: clippy, rustfmt
 
       - name: Install system dependencies
-      # ALSA dev headers
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev pkg-config
+        run: sudo apt-get update && sudo apt-get install 
+          -y libasound2-dev libudev-dev pkg-config
 
       # Caching to speed up test build
       - name: Rust Cache
