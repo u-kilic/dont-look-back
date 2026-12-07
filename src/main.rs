@@ -17,7 +17,7 @@ use ggez::{
 use crate::entity::creature::*;
 use crate::game::gamestate::GameState::*;
 use crate::game::gamestate::*;
-use crate::game::level::*;
+use crate::game::level::Level;
 use crate::game::map::tile_map::{self, TileMap};
 use crate::player::player::Player;
 use crate::entity::creature::*;
@@ -27,9 +27,7 @@ use crate::input::input_manager::*;
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game {
-        input_manager: InputManager::new(&ctx),
-    };
+    let state = Game::new(&ctx);
     let _ = event::run(ctx, event_loop, state);
 }
 
@@ -47,17 +45,16 @@ struct Camera {
 
 struct Game {
     input_manager: InputManager,
-    //pub player:Player,
-    //pub tile_map:TileMap,
-    //pub pixel_map:PixelMap,
-    //pub world:World, //specific gravity, background
-    //pub creatures:Vec<Creature>
+    current_level: Option<Level>,
+    gamestate: GameState,
 }
 
 impl Game {
     pub fn new(ctx: &Context) -> Self {
         Game {  
-            input_manager: InputManager::new(ctx)
+            input_manager: InputManager::new(ctx),
+            gamestate: MainMenu,
+            current_level: None,
         }
     }
 }
