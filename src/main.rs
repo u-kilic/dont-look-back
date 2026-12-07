@@ -12,13 +12,12 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
-
 use crate::game::gamestate::GameState::*;
 use crate::game::gamestate::*;
 use crate::game::level::Level;
+use crate::game::map::coordinate_system::print_maps;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
-use crate::game::map::coordinate_system::print_maps;
 
 fn main() {
     print_maps("assets_maps/test_map.json");

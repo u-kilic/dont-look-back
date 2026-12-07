@@ -1,10 +1,7 @@
-﻿use crate::{
+use crate::{
     XGame, YGame,
-    entity::{
-        creature::Creature,
-        projectile::Projectile,
-    },
     entity::player::Player,
+    entity::{creature::Creature, projectile::Projectile},
 };
 
 #[allow(dead_code)]
@@ -94,7 +91,7 @@ impl Collidable for Creature {
     fn collision_type(self) -> CollisionType {
         CollisionType::CreatureC
     }
-    
+
     #[allow(unused_variables)]
     fn on_collision(self, other: CollisionType) {}
 }
@@ -111,7 +108,7 @@ impl Collidable for Player {
     fn collision_type(self) -> CollisionType {
         CollisionType::PlayerC
     }
-    
+
     #[allow(unused_variables)]
     fn on_collision(self, other: CollisionType) {}
 }

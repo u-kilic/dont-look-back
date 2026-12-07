@@ -1,7 +1,4 @@
-use crate::{
-    entity::{hitbox::Hitbox},
-    sprites::sprite_manager::SpriteManager,
-};
+use crate::{entity::hitbox::Hitbox, sprites::sprite_manager::SpriteManager};
 
 #[allow(dead_code)]
 pub struct Player {

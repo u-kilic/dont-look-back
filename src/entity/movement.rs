@@ -1,16 +1,16 @@
-﻿# [allow(dead_code)]
+#[allow(dead_code)]
 pub trait Mover {
     // creatures/player/projectiles that can move left or right
     fn move_side(side: Side);
 }
 
-# [allow(dead_code)]
+#[allow(dead_code)]
 pub enum Side {
     Left,
     Right,
 }
 
-# [allow(dead_code)]
+#[allow(dead_code)]
 pub trait JumpFall {
     // creatures that don't have this are fliers, unaffected by gravity
     fn jump(); // just the initial launching self off the ground with accelaration
