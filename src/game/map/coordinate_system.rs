@@ -9,7 +9,7 @@ use crate::game::map::{
 
 #[allow(dead_code)] // for now, because y will be used in the future
 pub struct Position {
-    // only first quadrand needed for now -> unsigned, (0,0) is in the top right corner
+    // only first quadrand needed for now -> unsigned, (0,0) is in the top left corner
     x: u32,
     y: u32,
 }

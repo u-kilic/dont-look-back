@@ -1,4 +1,4 @@
-use serde::Deserialize;
+use serde::{Deserialize};
 use crate::game::map::tile_map::MapError;
 
 #[allow(dead_code)]
@@ -9,6 +9,7 @@ pub enum TileCategorie {
 
 #[allow(dead_code)] // for now, because all of it will be used in the future
 #[derive(Deserialize)]
+#[serde(try_from = "u8")]
 pub enum Tile {
     Breakable {
         tile_type: BreakableTile,
@@ -49,7 +50,7 @@ pub enum MysteryLootType {
 }
 
 #[derive(Deserialize)]
-
+#[serde(try_from = "u8")]
 pub enum TileDeco {
     //in the background, character can pass all of them without collision or effect
     AirDeco,
