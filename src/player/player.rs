@@ -1,14 +1,14 @@
-use crate::entity::creature::Creature;
+use crate::{entity::{creature::Creature, hitbox::Hitbox}, sprites::sprite_manager::SpriteManager};
 
 # [allow(dead_code)]
 pub struct Player {
-    creature: Creature, // they basically use the same stuff soo?
-                        //the rest either requires further design or depends on other people's choices (keybinds etc.)
+    pub sprites: SpriteManager,
+    pub hitbox: Hitbox,
+    pub health: u8,
 }
 
 impl Player {
     pub fn new() -> Self {
-        let cr = Creature::new();
-        Player { creature: cr }
+        Player { sprites: SpriteManager::new(), hitbox: Hitbox::new(0.0,0.0,0.0,0.0), health: 3 } //TODO
     }
 }

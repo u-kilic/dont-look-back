@@ -1,3 +1,3 @@
-pub mod creature;
-pub mod entity;
+﻿pub mod creature;
+pub mod hitbox;
 pub mod projectile;
