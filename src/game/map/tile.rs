@@ -1,5 +1,6 @@
 // TODO überprüfen ob Datei nach dem Merge mit mod richtig eingebunden für cargo fmt
 
+# [allow(dead_code)]
 pub enum Tile {
     Breakable {
         tile_type: BreakableTile,
@@ -9,6 +10,7 @@ pub enum Tile {
     Empty,
 }
 
+# [allow(dead_code)]
 pub enum UnbreakableTile {
     Ground,
     Stone,
@@ -16,16 +18,19 @@ pub enum UnbreakableTile {
     Bridge, //if you stand under the bridge and jump, you stand on it
 }
 
+# [allow(dead_code)]
 pub enum BreakableTile {
     Normal,
     MysteryLoot(MysteryLoot),
 }
 
+# [allow(dead_code)]
 pub enum BreakableState {
     Intact,
     Destroyed,
 }
 
+# [allow(dead_code)]
 pub enum MysteryLoot {
     Coin,
     Life,
@@ -33,6 +38,7 @@ pub enum MysteryLoot {
     Note,
 }
 
+# [allow(dead_code)]
 pub enum TileDeco {
     //in the background, character can pass all of them without collision or effect
     Ruins,

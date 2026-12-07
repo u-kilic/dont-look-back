@@ -107,6 +107,7 @@ pub struct InputManager {
          !self.previous_actions.is_set(action)
    }
 
+   # [allow(dead_code)]
    //maybe for a bow for example
    pub fn is_just_released(&self, action: Action) -> bool{
       self.previous_actions.is_set(action) &&

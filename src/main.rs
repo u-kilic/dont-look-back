@@ -34,15 +34,19 @@ fn main() {
 type XGame = f32; // to be used with game pixels
 type YGame = f32;
 
+# [allow(dead_code)]
 type XTile = u64; // to be used with tiles 
+# [allow(dead_code)]
 type YTile = u64;
 
+# [allow(dead_code)]
 struct Camera {
     // will camera be only sidescrolling? can it move up/down?
     // it should probably be based on GamePixels in terms of x/y
     x_offset: XGame,
 }
 
+# [allow(dead_code)]
 struct Game {
     input_manager: InputManager,
     current_level: Option<Level>,
@@ -87,7 +91,6 @@ impl ggez::event::EventHandler for Game {
         }
         Ok(())
     }
-
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
 
         

@@ -1,5 +1,6 @@
 use crate::{entity::entity::Hitbox, sprites::sprite_manager::SpriteManager};
 
+# [allow(dead_code)]
 #[derive(Clone)]
 pub struct Creature {
     pub sprites: SpriteManager,
@@ -7,8 +8,9 @@ pub struct Creature {
     pub health: u8,
 }
 
+# [allow(dead_code)]
 impl Creature {
-    pub fn new() -> Creature {
+    pub fn new() -> Self {
         unimplemented!();
     }
 }

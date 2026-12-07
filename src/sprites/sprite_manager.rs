@@ -1,5 +1,6 @@
 ﻿use ggez::graphics::{Drawable, Image, ImageFormat};
 
+# [allow(dead_code)]
 #[derive(Clone)]
 pub struct SpriteManager {
     //object that belongs to each creature
@@ -8,6 +9,7 @@ pub struct SpriteManager {
     current_frame: Sprite,
 }
 
+# [allow(dead_code)]
 #[derive(Clone)]
 pub struct Sprite {
     //I boxed image because we might need to manipulate these somehow, idk
@@ -15,8 +17,9 @@ pub struct Sprite {
     image_size: ImageFormat,
 }
 
+# [allow(dead_code)]
 impl SpriteManager {
-    pub fn new() {
+    pub fn new() -> Self {
         unimplemented!()
     }
 }
