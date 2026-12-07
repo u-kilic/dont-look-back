@@ -18,8 +18,10 @@ use crate::game::gamestate::*;
 use crate::game::level::Level;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
+use crate::game::map::coordinate_system::print_maps;
 
 fn main() {
+    print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
     let state = Game::new(&ctx);
