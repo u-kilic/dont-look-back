@@ -107,6 +107,7 @@ pub fn print_maps(path_to_map: &str) {
             TileDeco::StoneDeco => print!("#"),
         }
     }
+    println!();
 }
 
 pub fn to_map_posi(path_to_map: &str) -> Result<TileMapPosi, Box<dyn std::error::Error>> {
