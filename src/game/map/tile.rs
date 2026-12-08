@@ -1,9 +1,9 @@
-use serde::{Deserialize};
 use crate::game::map::tile_map::MapError;
+use serde::Deserialize;
 
 #[allow(dead_code)]
 pub enum TileCategorie {
-    Tile, //first layer with all tiles 
+    Tile, //first layer with all tiles
     TileDeco,
 }
 

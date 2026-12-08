@@ -32,7 +32,6 @@ pub fn read_file_to_tile_map(tile_map_filename: &str) -> Result<TileMap, MapErro
     Ok(tile_map)
 }
 
-
 #[derive(Debug, thiserror::Error)]
 pub enum MapError {
     #[error("File error: {0}")]
