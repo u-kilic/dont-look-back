@@ -8,6 +8,6 @@ pub struct Creature {
 
 impl Creature {
     pub fn new() {
-        unimplemented!();
+        unimplemented!()
     }
 }

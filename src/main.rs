@@ -15,12 +15,14 @@ use ggez::{
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
 use crate::object::creature::*;
+use crate::player::player::Player;
 
 fn main() {
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
     let state = Game {
         input_manager: InputManager::new(&ctx),
+        player: Player::new(),
     };
     let _ = event::run(ctx, event_loop, state);
 }
@@ -39,7 +41,7 @@ struct Camera {
 
 struct Game {
     input_manager: InputManager,
-    //pub player:Player,
+    player: Player,
     //pub tile_map:TileMap,
     //pub pixel_map:PixelMap,
     //pub world:World, //specific gravity, background
@@ -50,6 +52,7 @@ impl Game {
     pub fn new(ctx: &Context) -> Self {
         Game {
             input_manager: InputManager::new(ctx),
+            player: Player::new(),
         }
     }
 }
@@ -86,13 +89,10 @@ impl ggez::event::EventHandler for Game {
     }
 
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        //examples:
-        if self.input_manager.is_just_pressed(Jump) {
-            println!("JUMP");
-        }
-        if self.input_manager.is_down(Left) {
-            println!("LEFT")
-        }
+        
+
+        self.player.update(&self.input_manager);
+
 
         //has to stand at the end of update
         self.input_manager.end_update();
@@ -102,6 +102,7 @@ impl ggez::event::EventHandler for Game {
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         let mut canvas: Canvas =
             graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
+        self.player.draw(ctx, &mut canvas);
         canvas.finish(ctx)
     }
 }
