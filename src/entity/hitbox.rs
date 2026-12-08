@@ -1,4 +1,4 @@
-use crate::{
+﻿use crate::{
     XGame, YGame,
     entity::player::Player,
     entity::{creature::Creature, projectile::Projectile},
@@ -55,8 +55,8 @@ impl Hitbox {
 
     fn collides_with(self: &Hitbox, h: &Hitbox) -> bool {
         self.collision_down(h)
+            || self.collision_up(h)
             || self.collision_left(h)
-            || self.collision_right(h)
             || self.collision_right(h)
     }
 }
