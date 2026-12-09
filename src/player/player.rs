@@ -19,6 +19,9 @@ pub struct Player {
     pub x: f32,
     pub y: f32,
 
+    pub width: f32,
+    pub height: f32,
+
     pub vx: f32, //current horizontal velocity
     pub vy: f32, //current vertical velocity
 
@@ -46,6 +49,8 @@ impl Player {
             state: State::InAir,
             x: 0.0,
             y: 0.0,
+            width: 20.0,
+            height: 40.0,
             vx: 0.0,
             vy: 0.0,
             jump_force: 40.0,
@@ -75,7 +80,13 @@ impl Player {
         }
     }
 
-    pub fn update(&mut self, input_manager: &InputManager) {
+    //no & before the f32, because f32 implements the copy trait
+    pub fn update(&mut self, window_height: f32, input_manager: &InputManager) {
+        /*
+        self.handle_movement();
+        self.handle_actions();
+
+         */
         //rather check pause in main I guess
         //this many if statements feels like the code is overthinking its life
         let mut move_dir = 0.0;
@@ -105,7 +116,7 @@ impl Player {
             
             
             if input_manager.is_just_pressed(Jump) {
-                self.vy = self.jump_force;
+                self.vy = -self.jump_force;
                 self.state = State::InAir;
             }
 
@@ -124,7 +135,7 @@ impl Player {
             } else {
                 self.gravity
             };
-            self.vy -= current_gravity;
+            self.vy += current_gravity;
         }
 
         //after all the input handling and changing of velocities x and y can finally be updatet
@@ -132,8 +143,9 @@ impl Player {
         self.y += self.vy;
 
         //just a quick check for ground collision
-        if self.y <= 0.0 {
-            self.y = 0.0;
+        let y_bound = window_height - self.height;
+        if self.y >= y_bound {
+            self.y = y_bound;
             self.vy = 0.0;
             self.state = State::OnGround;
         }
@@ -143,11 +155,10 @@ impl Player {
     pub fn draw (&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
         //render sprites or smth like that
         //here the floating point position of player should be rounded
-        let width = 20.0;
-        let height = 40.0;
+        
 
         //Rect is only a struct with 4 points, no color, no borders 
-        let body_rect = Rect::new(self.x, self.y, width, height);
+        let body_rect = Rect::new(self.x, self.y, self.width, self.height);
         //builds a drawable mesh (triangle and color) for the GPU
         //check this error handling in the future
         let body_mesh = Mesh::new_rectangle(ctx, DrawMode::fill(), body_rect, Color::BLUE)?;

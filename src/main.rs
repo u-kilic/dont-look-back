@@ -90,8 +90,10 @@ impl ggez::event::EventHandler for Game {
 
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         
+        let (_window_width, window_height) = ctx.gfx.drawable_size();
+        
 
-        self.player.update(&self.input_manager);
+        self.player.update(window_height, &self.input_manager);
 
 
         //has to stand at the end of update
