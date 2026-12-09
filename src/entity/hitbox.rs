@@ -1,7 +1,7 @@
-﻿use crate::{
-    XGame, YGame,
-    entity::player::Player,
-    entity::{creature::Creature, projectile::Projectile},
+﻿use std::cmp::min;
+
+use crate::{
+    XGame, YGame, entity::{creature::Creature, hitbox::CollisionType::TileC, movement::Side, player::Player, projectile::Projectile},
 };
 
 #[allow(dead_code)]
@@ -59,6 +59,13 @@ impl Hitbox {
             || self.collision_left(h)
             || self.collision_right(h)
     }
+
+    fn move_hitbox(self: &mut Hitbox, x_offset: XGame, y_offset: YGame) {
+        self.x_max += x_offset;
+        self.x_min += x_offset;
+        self.y_max += y_offset;
+        self.y_min += y_offset;
+    }
 }
 
 #[allow(dead_code)]
@@ -76,7 +83,7 @@ trait Collidable {
     fn get_hitbox(self) -> Hitbox;
     fn get_hitbox_mut(&mut self) -> &mut Hitbox;
     fn collision_type(self) -> CollisionType;
-    fn on_collision(self, other: CollisionType); // will use pattern matching to apply effect, might want to use a struct with more detail instead for collisionType
+    fn on_collision(&mut self, collider: CollisionType, direction: Side); // will use pattern matching to apply effect, might want to use a struct with more detail instead for collisionType
 }
 
 impl Collidable for Creature {
@@ -93,7 +100,9 @@ impl Collidable for Creature {
     }
 
     #[allow(unused_variables)]
-    fn on_collision(self, other: CollisionType) {}
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+
+    }
 }
 
 impl Collidable for Player {
@@ -110,7 +119,27 @@ impl Collidable for Player {
     }
 
     #[allow(unused_variables)]
-    fn on_collision(self, other: CollisionType) {}
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+        match collider {
+            CollisionType::TileC => {
+                match direction {
+                    Side::Down => {
+                        self.vy = self.vy.min(0.0);
+                    }
+                    Side::Up => {
+                        self.vy = self.vy.max(0.0);
+                    }
+                    Side::Left => {
+                        self.vx = self.vx.min(0.0);
+                    }
+                    Side::Right => {
+                        self.vx = self.vx.max(0.0);
+                    }
+                }
+            },
+            _ => {}
+        }
+    }
 }
 
 impl Collidable for Projectile {
@@ -127,5 +156,5 @@ impl Collidable for Projectile {
     }
 
     #[allow(unused_variables)]
-    fn on_collision(self, other: CollisionType) {}
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {}
 }

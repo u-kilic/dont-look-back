@@ -8,6 +8,8 @@ pub trait Mover {
 pub enum Side {
     Left,
     Right,
+    Up,
+    Down
 }
 
 #[allow(dead_code)]
