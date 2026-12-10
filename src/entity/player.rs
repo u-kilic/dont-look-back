@@ -1,4 +1,4 @@
-use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, movement::Side}, sprites::sprite_manager::SpriteManager};
+use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, hitbox::Side}, sprites::sprite_manager::SpriteManager};
 
 const max_speed: f32 = 10.0;
 const acceleration: f32 = 100.0; //how fast the player gets faster
