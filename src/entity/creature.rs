@@ -1,4 +1,4 @@
-use crate::{entity::hitbox::Hitbox, sprites::sprite_manager::SpriteManager};
+use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, movement::Side}, sprites::sprite_manager::SpriteManager};
 
 #[allow(dead_code)]
 #[derive(Clone)]
@@ -12,5 +12,24 @@ pub struct Creature {
 impl Creature {
     pub fn new() -> Self {
         unimplemented!();
+    }
+}
+
+impl Collidable for Creature {
+    fn get_hitbox(&self) -> &Hitbox {
+        &self.hitbox
+    }
+
+    fn get_hitbox_mut(&mut self) -> &mut Hitbox {
+        &mut self.hitbox
+    }
+
+    fn collision_type(&self) -> CollisionType {
+        CollisionType::CreatureC
+    }
+
+    #[allow(unused_variables)]
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+
     }
 }

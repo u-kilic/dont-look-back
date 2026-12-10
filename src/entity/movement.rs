@@ -1,15 +1,9 @@
+use crate::entity::hitbox::Side;
+
 #[allow(dead_code)]
 pub trait Mover {
     // creatures/player/projectiles that can move left or right
     fn move_side(side: Side);
-}
-
-#[allow(dead_code)]
-pub enum Side {
-    Left,
-    Right,
-    Up,
-    Down
 }
 
 #[allow(dead_code)]
