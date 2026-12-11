@@ -16,6 +16,7 @@ use crate::game::gamestate::GameState::*;
 use crate::game::gamestate::*;
 use crate::game::level::Level;
 use crate::game::map::coordinate_system::print_maps;
+use crate::game::map::position::XGame;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
 
@@ -26,14 +27,6 @@ fn main() {
     let state = Game::new(&ctx);
     let _ = event::run(ctx, event_loop, state);
 }
-
-type XGame = f32; // to be used with game pixels
-type YGame = f32;
-
-#[allow(dead_code)]
-type XTile = u64; // to be used with tiles 
-#[allow(dead_code)]
-type YTile = u64;
 
 #[allow(dead_code)]
 struct Camera {

@@ -1,7 +1,6 @@
-﻿use crate::{
-    XGame, YGame,
-    entity::player::Player,
-    entity::{creature::Creature, projectile::Projectile},
+use crate::{
+    entity::{creature::Creature, player::Player, projectile::Projectile},
+    game::map::position::{XGame, YGame},
 };
 
 #[allow(dead_code)]
