@@ -19,6 +19,17 @@ pub enum Action {
     Pause,
 }
 
+// impl Default for InputManager {
+//     fn default() -> Self {
+//         InputManager {
+//             bindings: Vec<(KeyCode, Action)>, //maybe gonna switch to a FXHashMap to solve the problem with duplicate key assignment
+//             current_actions: ActionMask,      //all actions that are pressed or released this frame
+//             previous_actions: ActionMask,     //all actions thtat are pressed or released the last frame
+//             latched_actions: ActionMask, //all actions that have been pressed or not BEFORE the update function so no keystroke gets lost
+//         }
+//     }
+// }
+
 //32 actions possible, each action has a certain position in a u32 binary
 //0 is action released and 1 is action pressed, so you get all active actions fast and with no heap allocation
 //seperates the keyboard input from the actions, and aims to register every keystroke, apparently ggez could drop some
@@ -45,6 +56,7 @@ impl ActionMask {
     }
 }
 
+#[derive(Default)]
 pub struct InputManager {
     bindings: Vec<(KeyCode, Action)>, //maybe gonna switch to a FXHashMap to solve the problem with duplicate key assignment
     current_actions: ActionMask,      //all actions that are pressed or released this frame
