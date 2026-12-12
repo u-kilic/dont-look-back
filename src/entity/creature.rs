@@ -1,4 +1,4 @@
-use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, movement::Side}, sprites::sprite_manager::SpriteManager};
+use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, hitbox::Side}, sprites::sprite_manager::SpriteManager};
 
 #[allow(dead_code)]
 #[derive(Clone)]
@@ -31,5 +31,9 @@ impl Collidable for Creature {
     #[allow(unused_variables)]
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
 
+    }
+
+    fn is_moving(&self) -> bool {
+        true
     }
 }

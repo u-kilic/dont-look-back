@@ -1,10 +1,5 @@
 use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, hitbox::Side}, sprites::sprite_manager::SpriteManager};
 
-const max_speed: f32 = 10.0;
-const acceleration: f32 = 100.0; //how fast the player gets faster
-const friction: f32 = 100.0; //how fast the player stops
-const gravity: f32 = 3.0;
-
 #[allow(dead_code)]
 pub struct Player {
     pub sprites: SpriteManager,
@@ -67,5 +62,9 @@ impl Collidable for Player {
             },
             _ => {}
         }
+    }
+
+    fn is_moving(&self) -> bool {
+        true
     }
 }

@@ -1,5 +1,4 @@
-﻿
-use crate::{
+﻿use crate::{
     XGame, YGame,
 };
 
@@ -122,6 +121,7 @@ pub trait Collidable {
     fn get_hitbox_mut(&mut self) -> &mut Hitbox;
     fn collision_type(&self) -> CollisionType;
     fn on_collision(&mut self, collider: CollisionType, direction: Side); // will use pattern matching to apply effect, might want to use a struct with more detail instead for collisionType
+    fn is_moving(&self) -> bool;
 }
 
 struct CollisionData {
@@ -138,10 +138,20 @@ fn check_collision(c1: &Box<dyn Collidable>, i1:usize, c2: &Box<dyn Collidable>,
     }
 }
 
-fn check_collisions(v:&Vec<Box<dyn Collidable>>) -> Vec<CollisionData> {
-    let mut collisions:Vec<CollisionData> = Vec::new() ;
-    for (i1, c1) in v.iter().enumerate() {
-        for (i2, c2) in v.iter().enumerate() {
+// written with the expectation that items that don't move can't cause a collision, only be collided into.
+// movers gives the index of the entities that will then be checked against all entities in general.
+fn check_collisions(movers:&[usize], entities:&[Box<dyn Collidable>]) -> Vec<CollisionData> {
+    let mut collisions:Vec<CollisionData> = Vec::new();
+    for i1 in movers.iter() {
+        let i1: usize = *i1;
+        let c1: &Box<dyn Collidable> = entities.get(i1).expect("Vec couldn't find its own index? Vec must've changed before operation somehow");
+        for (i2, c2) in entities.iter().enumerate() {
+            if i1 == i2 { // an entity can't collide with itself
+                continue;
+            }
+            if c2.is_moving() && i2 < i1 { // this is a collision that has been tested before
+                continue;
+            }
             match check_collision(c1, i1, c2, i2) {
                 Some((x1, x2)) => { collisions.push(x1); collisions.push(x2); }
                 None => {}
@@ -153,11 +163,22 @@ fn check_collisions(v:&Vec<Box<dyn Collidable>>) -> Vec<CollisionData> {
 
 fn apply_collision_effects(entities: &mut Vec<Box<dyn Collidable>>, collisions: Vec<CollisionData>) {
     for c in collisions {
-        entities.get_mut(c.subject_index).expect("Vec couldn't find its own index? Vec must've changed before operation somehow").on_collision(c.other, c.direction);
+        entities.get_mut(c.subject_index)
+                .expect("Vec couldn't find its own index? Vec must've changed before operation somehow")
+                .on_collision(c.other, c.direction);
     }
 }
 
-fn collect_and_resolve_collisions(v:&mut Vec<Box<dyn Collidable>>) {
-    let collisions = check_collisions(v.as_ref());
-    apply_collision_effects(v, collisions);
+#[allow(dead_code)]
+fn collect_and_resolve_collisions(entities:&mut Vec<Box<dyn Collidable>>) {
+    let collidables_as_slice: &[Box<dyn Collidable>] = entities.as_slice();
+    let mut movers: Vec<usize> = Vec::new();  // the index of each moving entity in all_collidables
+    for (i, c) in collidables_as_slice.iter().enumerate() {
+        if c.is_moving() {
+            movers.push(i);
+        }
+    }
+
+    let collisions: Vec<CollisionData> = check_collisions(movers.as_slice(), collidables_as_slice);
+    apply_collision_effects(entities, collisions);
 }

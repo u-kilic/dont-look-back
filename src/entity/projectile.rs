@@ -1,6 +1,6 @@
 use crate::entity::creature::Creature;
 use crate::entity::hitbox::{Collidable, CollisionType, Hitbox};
-use crate::entity::movement::Side;
+use crate::entity::hitbox::Side;
 use crate::entity::player::Player;
 use crate::sprites::sprite_manager::SpriteManager;
 
@@ -29,4 +29,8 @@ impl Collidable for Projectile {
 
     #[allow(unused_variables)]
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {}
+
+    fn is_moving(&self) -> bool {
+        true
+    }
 }
