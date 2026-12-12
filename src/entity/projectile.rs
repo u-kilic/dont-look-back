@@ -1,6 +1,6 @@
 use crate::entity::creature::Creature;
-use crate::entity::hitbox::{Collidable, CollisionType, Hitbox};
 use crate::entity::hitbox::Side;
+use crate::entity::hitbox::{Collidable, CollisionType, Hitbox};
 use crate::entity::player::Player;
 use crate::sprites::sprite_manager::SpriteManager;
 

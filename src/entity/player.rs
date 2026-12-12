@@ -1,4 +1,10 @@
-use crate::{entity::{hitbox::{Collidable, CollisionType, Hitbox}, hitbox::Side}, sprites::sprite_manager::SpriteManager};
+use crate::{
+    entity::{
+        hitbox::Side,
+        hitbox::{Collidable, CollisionType, Hitbox},
+    },
+    sprites::sprite_manager::SpriteManager,
+};
 
 #[allow(dead_code)]
 pub struct Player {
@@ -10,8 +16,6 @@ pub struct Player {
     pub y: f32,
     pub vx: f32, //current horizontal velocity
     pub vy: f32, //current vertical velocity
-
-
 }
 
 impl Player {
@@ -44,20 +48,18 @@ impl Collidable for Player {
     #[allow(unused_variables)]
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
-            CollisionType::TileC => {
-                match direction {
-                    Side::Down => {
-                        self.vy = self.vy.min(0.0);
-                    }
-                    Side::Up => {
-                        self.vy = self.vy.max(0.0);
-                    }
-                    Side::Left => {
-                        self.vx = self.vx.min(0.0);
-                    }
-                    Side::Right => {
-                        self.vx = self.vx.max(0.0);
-                    }
+            CollisionType::TileC => match direction {
+                Side::Down => {
+                    self.vy = self.vy.min(0.0);
+                }
+                Side::Up => {
+                    self.vy = self.vy.max(0.0);
+                }
+                Side::Left => {
+                    self.vx = self.vx.min(0.0);
+                }
+                Side::Right => {
+                    self.vx = self.vx.max(0.0);
                 }
             },
             _ => {}
