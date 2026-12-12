@@ -11,9 +11,9 @@ pub const TILE_SIZE: f32 = 50.0;
 
 
 
-pub struct Player {
-     pub coordinates: [f32; 2],
-}
+//pub struct Player {
+//     pub coordinates: [f32; 2],
+//}
 
 // player struct for testing purposes, will be removed later
 
