@@ -1,5 +1,5 @@
 use ggez::graphics::{Canvas, Color,DrawMode, DrawParam, Mesh, Rect};
-use ggez::{Context, GameResult,GameError};
+use ggez::{Context,GameError};
 use crate::game::map::tile::*;
 use crate::game::map::tile_map::TileMap;
 
@@ -61,7 +61,7 @@ impl Render {
 
         
  
-    pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas, player: &Player, map: &TileMap) {
+    pub fn draw(&self, canvas: &mut Canvas, map: &TileMap) {
 
         self.draw_tiles(canvas, map);
     }

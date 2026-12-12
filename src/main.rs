@@ -8,7 +8,7 @@ mod render;
 use ggez::*;
 use ggez::{
     event::{self},
-    graphics::{self, Canvas},
+    graphics::{self},
     input::keyboard::KeyInput,
     winit::keyboard::PhysicalKey,
 };
@@ -110,8 +110,14 @@ impl ggez::event::EventHandler for Game {
     }
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let canvas: Canvas =
+        let mut canvas =
             graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
+
+
+        if let Some(level) = &self.current_level {
+            self.render.draw(&mut canvas, &level.tile_map);
+        }
+
         canvas.finish(ctx)
     }
 }
