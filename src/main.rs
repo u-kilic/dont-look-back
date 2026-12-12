@@ -3,8 +3,10 @@ mod sprites;
 mod object;
 mod player;
 mod input;
-mod game;
 mod render;
+mod game;
+
+
 
 
 use ggez::*;
@@ -22,21 +24,17 @@ use crate::object::creature::*;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
 use render::render::{Render, Player};
+use crate::game::map::tile_map::TileMap;
+use crate::game::map::tile::*;
 
-fn main() {
+fn main() -> GameResult {
     let cb = ContextBuilder::new("dont_look_back", "Team 14")
         .window_setup(WindowSetup::default().title("dontlookback").vsync(true))
         .window_mode(WindowMode::default().dimensions(1600.0, 900.0));
        
-    let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game {
-        input_manager: InputManager::new(&ctx),
-        render : Render::new(),
-        player : Player {
-            coordinates: [400.0, 300.0],
-        },
-    };
-    let _ = event::run(ctx, event_loop, state);
+    let (ctx, event_loop) = cb.build()?;
+    let state = Game::new(&ctx)?;
+    event::run(ctx, event_loop, state)
 }
 
 type XGame = u64; // to be used with game pixels
@@ -58,7 +56,9 @@ struct Camera {
 struct Game {
     input_manager: InputManager,
     render: Render,
-    player: Player,   //player for merging with render.rs might be CHANGED
+    player: Player,    //player for merging with render.rs might be CHANGED
+    tile_map: TileMap,
+   
     //pub player:Player,
     //pub tile_map:TileMap,
     //pub pixel_map:PixelMap,
@@ -67,14 +67,32 @@ struct Game {
 }
 
 impl Game {
-    pub fn new(ctx: &Context) -> Self {
-        Game {  
+    pub fn new(ctx: &Context) -> GameResult<Self> {
+       
+        let tile_map = TileMap {                    //Test map 
+            width: 4,
+            height: 2,
+            tiles: vec![
+                Tile::Air,
+                Tile::Air,
+                Tile::Unbreakable(UnbreakableTile::Bridge),
+                Tile::Air,
+                Tile::Unbreakable(UnbreakableTile::Ground),
+                Tile::Unbreakable(UnbreakableTile::Stone),
+                Tile::Unbreakable(UnbreakableTile::Ground),
+                Tile::Unbreakable(UnbreakableTile::Ground),
+            ],
+            tiles_deco: vec![],
+        };
+
+        Ok(Game {
             input_manager: InputManager::new(ctx),
-            render: Render::new(),
+            render: Render::new(ctx)?,
             player: Player {
                 coordinates: [400.0, 300.0],
             },
-        }
+            tile_map,
+        })
     }
 }
 
@@ -107,7 +125,7 @@ impl ggez::event::EventHandler for Game {
         Ok(())
     }
 
-    fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
+    fn update(&mut self, _ctx: &mut Context) -> Result<(), GameError> {
 
         
         //examples:
@@ -131,7 +149,7 @@ impl ggez::event::EventHandler for Game {
     fn draw(&mut self, ctx: &mut Context) -> GameResult {
         
         let mut canvas = Canvas::from_frame(ctx, Color::new(0.0, 0.0, 0.0, 1.0)); //black background for the canvas
-        self.render.draw(ctx, &mut canvas, &self.player)?;
+        self.render.draw(ctx, &mut canvas, &self.player, &self.tile_map)?;
         canvas.finish(ctx)
     }
 }
