@@ -1,7 +1,8 @@
-﻿pub enum GameState { // mostly just a proof of concept
+#[allow(dead_code)]
+pub enum GameState {
     Playing,
     Paused,
     MainMenu,
     GameOver,
-    Cutscene
+    Cutscene,
 }

@@ -1,116 +1,86 @@
+mod entity;
+mod game;
+mod input;
 mod menu;
 mod sprites;
-mod object;
-mod player;
-mod input;
 mod render;
-mod game;
-
-
-
 
 use ggez::*;
-use ggez::conf::{WindowMode, WindowSetup};
 use ggez::{
-    event::{self, EventHandler},
-    graphics::{self, Canvas, Color},
+    event::{self},
+    graphics::{self, Canvas},
     input::keyboard::KeyInput,
     winit::keyboard::PhysicalKey,
 };
 
-use ggez::{Context, ContextBuilder, GameResult};
-
-use crate::object::creature::*;
+use crate::game::gamestate::GameState::*;
+use crate::game::gamestate::*;
+use crate::game::level::Level;
+use crate::game::map::coordinate_system::print_maps;
 use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
-use render::render::{Render, Player};
-use crate::game::map::tile_map::TileMap;
-use crate::game::map::tile::*;
+use crate::render::render::Render;
 
 fn main() -> GameResult {
-    let cb = ContextBuilder::new("dont_look_back", "Team 14")
-        .window_setup(WindowSetup::default().title("dontlookback").vsync(true))
-        .window_mode(WindowMode::default().dimensions(1600.0, 900.0));
-       
+    print_maps("assets_maps/test_map.json");
+    let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build()?;
     let state = Game::new(&ctx)?;
     event::run(ctx, event_loop, state)
 }
 
-type XGame = u64; // to be used with game pixels
-type YGame = u64;
+type XGame = f32; // to be used with game pixels
+type YGame = f32;
 
+#[allow(dead_code)]
 type XTile = u64; // to be used with tiles 
+#[allow(dead_code)]
 type YTile = u64;
 
+#[allow(dead_code)]
 struct Camera {
     // will camera be only sidescrolling? can it move up/down?
     // it should probably be based on GamePixels in terms of x/y
-
-    x_offset:XGame
-
+    x_offset: XGame,
 }
 
-
-
+#[allow(dead_code)]
 struct Game {
     input_manager: InputManager,
+    current_level: Option<Level>,
+    gamestate: GameState,
     render: Render,
-    player: Player,    //player for merging with render.rs might be CHANGED
-    tile_map: TileMap,
-   
-    //pub player:Player,
-    //pub tile_map:TileMap,
-    //pub pixel_map:PixelMap,
-    //pub world:World, //specific gravity, background
-    //pub creatures:Vec<Creature>
 }
 
 impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
-       
-        let tile_map = TileMap {                    //Test map 
-            width: 4,
-            height: 2,
-            tiles: vec![
-                Tile::Air,
-                Tile::Air,
-                Tile::Unbreakable(UnbreakableTile::Bridge),
-                Tile::Air,
-                Tile::Unbreakable(UnbreakableTile::Ground),
-                Tile::Unbreakable(UnbreakableTile::Stone),
-                Tile::Unbreakable(UnbreakableTile::Ground),
-                Tile::Unbreakable(UnbreakableTile::Ground),
-            ],
-            tiles_deco: vec![],
-        };
-
         Ok(Game {
             input_manager: InputManager::new(ctx),
+            gamestate: MainMenu,
+            current_level: None,
             render: Render::new(ctx)?,
-            player: Player {
-                coordinates: [400.0, 300.0],
-            },
-            tile_map,
+    
         })
     }
 }
 
 impl ggez::event::EventHandler for Game {
-
-    fn key_down_event(&mut self, _ctx: &mut Context, input: KeyInput, repeated: bool) -> Result<(), ggez::GameError> {
-
+    fn key_down_event(
+        &mut self,
+        _ctx: &mut Context,
+        input: KeyInput,
+        repeated: bool,
+    ) -> Result<(), ggez::GameError> {
         if !repeated && let PhysicalKey::Code(key) = input.event.physical_key {
-                self.input_manager.handle_key_down(key);
+            self.input_manager.handle_key_down(key);
         }
 
         Ok(())
     }
 
     fn key_up_event(&mut self, _ctx: &mut Context, input: KeyInput) -> Result<(), ggez::GameError> {
-
         if let PhysicalKey::Code(key) = input.event.physical_key {
-                self.input_manager.handle_key_up(key);
+            self.input_manager.handle_key_up(key);
         }
 
         Ok(())
@@ -124,10 +94,8 @@ impl ggez::event::EventHandler for Game {
         }
         Ok(())
     }
-
-    fn update(&mut self, _ctx: &mut Context) -> Result<(), GameError> {
-
-        
+    #[allow(unused_variables)]
+    fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         //examples:
         if self.input_manager.is_just_pressed(Jump) {
             println!("JUMP");
@@ -136,24 +104,14 @@ impl ggez::event::EventHandler for Game {
             println!("LEFT")
         }
 
-
-        //render test 
-         //self.player.coordinates[0]+=5.0 ;
-        
-
         //has to stand at the end of update
         self.input_manager.end_update();
         Ok(())
     }
 
-    fn draw(&mut self, ctx: &mut Context) -> GameResult {
-        
-        let mut canvas = Canvas::from_frame(ctx, Color::new(0.0, 0.0, 0.0, 1.0)); //black background for the canvas
-        self.render.draw(ctx, &mut canvas, &self.player, &self.tile_map)?;
+    fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
+        let canvas: Canvas =
+            graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
         canvas.finish(ctx)
     }
 }
-
-struct Image {} //some image type
-struct ImageSize {}
-

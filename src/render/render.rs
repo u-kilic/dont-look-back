@@ -61,14 +61,14 @@ impl Render {
 
         
  
-    pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas, player: &Player, map: &TileMap) -> GameResult {
+    pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas, player: &Player, map: &TileMap) {
 
         self.draw_tiles(canvas, map);
-
-        canvas.draw(&self.player_mesh, player.coordinates);
-       
-        Ok(())  
     }
+
+       
+       
+        
 
     fn draw_tiles(&self, canvas: &mut Canvas, map: &TileMap) {
         let width=map.width as usize;
