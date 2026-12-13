@@ -1,4 +1,4 @@
-use crate::{XGame, YGame};
+﻿use crate::{XGame, YGame};
 
 #[allow(dead_code)]
 #[derive(Clone, Copy)]
@@ -9,6 +9,7 @@ pub struct Hitbox {
     y_max: YGame, // edge above
 }
 
+//TODO: once movement gets implemented, edit collision checkers to check before the collision? or fix after?
 #[allow(dead_code)]
 impl Hitbox {
     pub fn new(x_min: XGame, x_max: XGame, y_min: YGame, y_max: YGame) -> Self {
@@ -115,6 +116,7 @@ pub trait Collidable {
     fn get_hitbox_mut(&mut self) -> &mut Hitbox;
     fn collision_type(&self) -> CollisionType;
     fn on_collision(&mut self, collider: CollisionType, direction: Side);
+    //TODO: this should eventually be based on a mover's vx, vy
     fn is_moving(&self) -> bool;
 }
 
@@ -159,12 +161,12 @@ fn check_collisions(movers: &[usize], entities: &[Box<dyn Collidable>]) -> Vec<C
             "Vec couldn't find its own index? Vec must've changed before operation somehow",
         );
         for (i2, c2) in entities.iter().enumerate() {
+            // an entity can't collide with itself
             if i1 == i2 {
-                // an entity can't collide with itself
                 continue;
             }
+            // this is a collision that has been tested before
             if c2.is_moving() && i2 < i1 {
-                // this is a collision that has been tested before
                 continue;
             }
             match check_collision(c1, i1, c2, i2) {
