@@ -1,6 +1,10 @@
 use ggez::graphics::Image;
 
-use crate::{entity::creature::Creature, entity::player::Player, game::map::tile_map::TileMap};
+use crate::{entity::{creature::Creature, player::Player}, game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap}};
+
+#[allow(dead_code)]
+const DEFAULT_GRAVITY: f32 = 1.0;
+
 #[allow(dead_code)]
 pub struct Level {
     pub player: Player,
@@ -9,6 +13,7 @@ pub struct Level {
     pub creatures: Vec<Creature>,
     pub specific_gravity: f32, // a multiplier on normal gravity, default 1
     pub background: Image,
+    pub points_start_end: PositionSpawnEnd,
 }
 
 #[allow(dead_code)]
@@ -19,6 +24,7 @@ impl Level {
         creatures: Vec<Creature>,
         specific_gravity: f32,
         background: Image,
+        points_start_end: PositionSpawnEnd,
     ) -> Self {
         Level {
             player: Player::new(),
@@ -27,6 +33,7 @@ impl Level {
             creatures,
             specific_gravity,
             background,
+            points_start_end,
         }
     }
 }

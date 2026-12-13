@@ -1,8 +1,9 @@
 #[allow(dead_code)]
 pub enum GameState {
     Playing,
-    Paused,
     MainMenu,
+    GamePaused,
     GameOver,
-    Cutscene,
+    WonLevel,
+    CutScene,
 }
