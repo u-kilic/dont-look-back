@@ -1,4 +1,4 @@
-﻿use crate::{XGame, YGame};
+use crate::{XGame, YGame};
 
 #[allow(dead_code)]
 #[derive(Clone, Copy)]
@@ -59,15 +59,15 @@ impl Hitbox {
 
     fn collision_from(self: &Hitbox, h: &Hitbox) -> Option<Side> {
         if self.collision_from_below(h) {
-            return Some(Side::Down);
+            Some(Side::Down)
         } else if self.collision_from_above(h) {
-            return Some(Side::Up);
+            Some(Side::Up)
         } else if self.collision_from_left(h) {
-            return Some(Side::Left);
+            Some(Side::Left)
         } else if self.collision_from_right(h) {
-            return Some(Side::Right);
+            Some(Side::Right)
         } else {
-            return None;
+            None
         }
     }
 
@@ -91,10 +91,10 @@ pub enum Side {
 impl Side {
     fn reverse(self) -> Side {
         match self {
-            Self::Down => return Self::Up,
-            Self::Up => return Self::Down,
-            Self::Left => return Self::Right,
-            Self::Right => return Self::Left,
+            Self::Down => Self::Up,
+            Self::Up => Self::Down,
+            Self::Left => Self::Right,
+            Self::Right => Self::Left,
         }
     }
 }
@@ -127,28 +127,24 @@ struct CollisionData {
 }
 
 fn check_collision(
-    c1: &Box<dyn Collidable>,
+    c1: &dyn Collidable,
     i1: usize,
-    c2: &Box<dyn Collidable>,
+    c2: &dyn Collidable,
     i2: usize,
 ) -> Option<(CollisionData, CollisionData)> {
-    match c1.get_hitbox().collision_from(c2.get_hitbox()) {
-        Some(x) => {
-            return Some((
-                CollisionData {
-                    subject_index: i1,
-                    direction: x,
-                    other: c2.collision_type(),
-                },
-                CollisionData {
-                    subject_index: i2,
-                    direction: x.reverse(),
-                    other: c1.collision_type(),
-                },
-            ));
-        }
-        None => return None,
-    }
+    let main_side = c1.get_hitbox().collision_from(c2.get_hitbox())?;
+    Some((
+        CollisionData {
+            subject_index: i1,
+            direction: main_side,
+            other: c2.collision_type(),
+        },
+        CollisionData {
+            subject_index: i2,
+            direction: main_side.reverse(),
+            other: c1.collision_type(),
+        },
+    ))
 }
 
 // written with the expectation that items that don't move can't cause a collision, only be collided into.
@@ -157,10 +153,12 @@ fn check_collisions(movers: &[usize], entities: &[Box<dyn Collidable>]) -> Vec<C
     let mut collisions: Vec<CollisionData> = Vec::new();
     for i1 in movers.iter() {
         let i1: usize = *i1;
-        let c1: &Box<dyn Collidable> = entities.get(i1).expect(
-            "Vec couldn't find its own index? Vec must've changed before operation somehow",
-        );
+        let c1: &dyn Collidable = entities
+            .get(i1)
+            .expect("Vec couldn't find its own index? Vec must've changed before operation somehow")
+            .as_ref();
         for (i2, c2) in entities.iter().enumerate() {
+            let c2 = c2.as_ref();
             // an entity can't collide with itself
             if i1 == i2 {
                 continue;
@@ -169,12 +167,9 @@ fn check_collisions(movers: &[usize], entities: &[Box<dyn Collidable>]) -> Vec<C
             if c2.is_moving() && i2 < i1 {
                 continue;
             }
-            match check_collision(c1, i1, c2, i2) {
-                Some((x1, x2)) => {
-                    collisions.push(x1);
-                    collisions.push(x2);
-                }
-                None => {}
+            if let Some((x1, x2)) = check_collision(c1, i1, c2, i2) {
+                collisions.push(x1);
+                collisions.push(x2);
             }
         }
     }

@@ -45,7 +45,6 @@ impl Collidable for Player {
         CollisionType::PlayerC
     }
 
-    #[allow(unused_variables)]
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
             CollisionType::TileC => match direction {
@@ -62,6 +61,7 @@ impl Collidable for Player {
                     self.vx = self.vx.max(0.0);
                 }
             },
+            CollisionType::CreatureC => {}
             _ => {}
         }
     }
