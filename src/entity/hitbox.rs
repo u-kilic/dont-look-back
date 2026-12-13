@@ -1,4 +1,4 @@
-use crate::{XGame, YGame};
+﻿use crate::{XGame, YGame};
 
 #[allow(dead_code)]
 #[derive(Clone, Copy)]
@@ -123,7 +123,7 @@ pub trait Collidable {
 struct CollisionData {
     subject_index: usize,
     direction: Side,
-    other: CollisionType,
+    collided_with: CollisionType,
 }
 
 fn check_collision(
@@ -137,12 +137,12 @@ fn check_collision(
         CollisionData {
             subject_index: i1,
             direction: main_side,
-            other: c2.collision_type(),
+            collided_with: c2.collision_type(),
         },
         CollisionData {
             subject_index: i2,
             direction: main_side.reverse(),
-            other: c1.collision_type(),
+            collided_with: c1.collision_type(),
         },
     ))
 }
@@ -184,7 +184,7 @@ fn apply_collision_effects(
         entities
             .get_mut(c.subject_index)
             .expect("Vec couldn't find its own index? Vec must've changed before operation somehow")
-            .on_collision(c.other, c.direction);
+            .on_collision(c.collided_with, c.direction);
     }
 }
 
