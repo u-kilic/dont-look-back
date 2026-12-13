@@ -1,9 +1,5 @@
 use crate::{
-    entity::{
-        hitbox::Side,
-        hitbox::{Collidable, CollisionType, Hitbox},
-    },
-    sprites::sprite_manager::SpriteManager,
+    entity::hitbox::{Collidable, CollisionType, Hitbox, Side}, game::map::position::Position, sprites::sprite_manager::SpriteManager,
 };
 
 #[allow(dead_code)]
@@ -11,9 +7,7 @@ pub struct Player {
     pub sprites: SpriteManager,
     pub hitbox: Hitbox,
     pub health: u8,
-
-    pub x: f32,
-    pub y: f32,
+    pub position: Position,
     pub vx: f32, //current horizontal velocity
     pub vy: f32, //current vertical velocity
 }
@@ -24,8 +18,7 @@ impl Player {
             sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
-            x: 0.0,
-            y: 0.0,
+            position: Position::new(0.0, 0.0),
             vx: 0.0,
             vy: 0.0,
         } //TODO
