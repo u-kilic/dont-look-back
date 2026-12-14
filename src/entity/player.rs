@@ -191,7 +191,7 @@ impl Player {
 
     fn apply_gravity(&mut self) {
         // now the default gravity input is 1.0 radther than a random number
-        let applied_gravity = 3.0 + self.gravity;
+        let applied_gravity = 3.0 * self.gravity;
         let current_gravity: f32 = if self.vy > 0.0 {
             applied_gravity * 1.5 //its common that characters fall faster, than they rise
         } else {

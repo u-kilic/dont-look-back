@@ -40,7 +40,7 @@ impl Position {
     }
 
     /// Changes the position by the given offsets
-    pub fn move_by(&mut self, dx: f32, dy: f32) {
+    pub fn move_by(&mut self, dx: XGame, dy: YGame) {
         self.x += dx;
         self.y += dy;
     }
