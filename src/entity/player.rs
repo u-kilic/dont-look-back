@@ -72,6 +72,27 @@ impl Player {
         }
     }
 
+    pub fn spawn_new(spawn: Position) -> Self {
+        Self {
+            //sprites: SpriteManager::new(),
+            hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
+            health: 3,
+            state: State::InAir,
+            position: spawn,
+            width: 20.0,
+            height: 40.0,
+            vx: 0.0,
+            vy: 0.0,
+            jump_force: 40.0,
+            max_speed: 10.0,
+            acceleration: 5.0, //what happens if I make a turn switch?
+            turning_acceleration: 2.0,
+            friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
+            gravity: 3.0,
+            facing_right: true,
+        }
+    }
+
     pub fn update(&mut self, window_height: f32, window_width: f32, im: &InputManager) {
         //check pause in main
         //last_horizontal_input returns Left, Right or Idle

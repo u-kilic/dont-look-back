@@ -20,6 +20,14 @@ pub struct Level {
 }
 
 #[allow(dead_code)]
+/// way simpler Level struct for early stages of the game
+pub struct TestLevel {
+    pub player: Player,
+    pub specific_gravity: f32, // a multiplier on normal gravity, default 1
+    pub points_start_end: PositionSpawnEnd,
+}
+
+#[allow(dead_code)]
 impl Level {
     pub fn new(
         tile_map: TileMap,
