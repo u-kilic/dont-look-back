@@ -1,9 +1,6 @@
 use crate::{
-    entity::{
-        hitbox::Side,
-        hitbox::{Collidable, CollisionType, Hitbox},
-    },
-    //sprites::sprite_manager::SpriteManager,
+    entity::hitbox::{Collidable, CollisionType, Hitbox, Side},
+    game::map::position::{Position, XGame, YGame},
 };
 
 use ggez::{
@@ -12,12 +9,9 @@ use ggez::{
 };
 
 use crate::input::input_manager::InputManager;
-use crate::{
-    XGame, YGame,
-    input::input_manager::{
-        Action::{Crouch, Jump, LookBack, Shoot},
-        HorizontalDirection,
-    },
+use crate::input::input_manager::{
+    Action::{Crouch, Jump, LookBack, Shoot},
+    HorizontalDirection,
 };
 
 #[derive(PartialEq)]
@@ -35,8 +29,7 @@ pub struct Player {
     pub health: u8,
 
     state: State,
-    x: XGame,
-    y: YGame,
+    position: Position,
 
     width: XGame,
     height: YGame,
@@ -64,8 +57,7 @@ impl Player {
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
             state: State::InAir,
-            x: 0.0,
-            y: 0.0,
+            position: Position::new(0.0, 0.0),
             width: 20.0,
             height: 40.0,
             vx: 0.0,
@@ -78,6 +70,31 @@ impl Player {
             gravity: 3.0,
             facing_right: true,
         }
+    }
+
+    pub fn spawn_new(spawn: Position, gravity: f32) -> Self {
+        Self {
+            //sprites: SpriteManager::new(),
+            hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
+            health: 3,
+            state: State::InAir,
+            position: spawn,
+            width: 20.0,
+            height: 40.0,
+            vx: 0.0,
+            vy: 0.0,
+            jump_force: 40.0,
+            max_speed: 10.0,
+            acceleration: 5.0, //what happens if I make a turn switch?
+            turning_acceleration: 2.0,
+            friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
+            gravity,
+            facing_right: true,
+        }
+    }
+
+    pub fn position(&self) -> Position {
+        self.position
     }
 
     pub fn update(&mut self, window_height: f32, window_width: f32, im: &InputManager) {
@@ -100,7 +117,12 @@ impl Player {
     }
 
     pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
-        let body_rect = Rect::new(self.x, self.y, self.width, self.height);
+        let body_rect = Rect::new(
+            self.position.x(),
+            self.position.y(),
+            self.width,
+            self.height,
+        );
         let body_mesh = Mesh::new_rectangle(ctx, DrawMode::fill(), body_rect, Color::BLUE)?;
 
         canvas.draw(&body_mesh, graphics::DrawParam::default());
@@ -168,23 +190,24 @@ impl Player {
     }
 
     fn apply_gravity(&mut self) {
+        // now the default gravity input is 1.0 radther than a random number
+        let applied_gravity = 3.0 * self.gravity;
         let current_gravity: f32 = if self.vy > 0.0 {
-            self.gravity * 1.5 //its common that characters fall faster, than they rise
+            applied_gravity * 1.5 //its common that characters fall faster, than they rise
         } else {
-            self.gravity
+            applied_gravity
         };
         self.vy += current_gravity;
     }
 
     fn update_positions(&mut self) {
-        self.x += self.vx;
-        self.y += self.vy;
+        self.position.move_by(self.vx, self.vy);
     }
 
     fn resolve_ground_collision(&mut self, window_height: f32) {
         let y_bound = window_height - self.height;
-        if self.y >= y_bound && self.vy >= 0.0 {
-            self.y = y_bound;
+        if self.position.y() >= y_bound && self.vy >= 0.0 {
+            self.position.set_y(y_bound);
             self.vy = 0.0;
             self.state = State::OnGround;
         } else {
@@ -193,8 +216,11 @@ impl Player {
     }
 
     fn resolve_wall_collision(&mut self, left_border: f32, right_border: f32) {
-        if self.x < left_border || self.x > right_border {
-            self.x = self.x.clamp(left_border, right_border);
+        let x = self.position.x();
+        let x_clamped = x.clamp(left_border, right_border);
+
+        if x != x_clamped {
+            self.position.set_x(x_clamped);
             self.vx = 0.0;
         }
     }
