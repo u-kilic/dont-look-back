@@ -1,6 +1,5 @@
 
 use super::key_bindings::load_bindings;
-
 use ggez::input::keyboard::KeyCode;
 use serde::{Deserialize, Serialize};
 
@@ -63,7 +62,7 @@ pub struct InputManager {
 impl InputManager {
     pub fn new(path: &str) -> Self {
         //mut in the future
-        let bindings = load_bindings(path);
+        let bindings: Vec<(KeyCode, Action)> = load_bindings(path);
         Self {
             bindings,
             current_actions: ActionMask::default(),
@@ -131,11 +130,11 @@ impl InputManager {
         self.latched_actions.is_set(action) && !self.previous_actions.is_set(action)
     }
 
+    #[allow(dead_code)]
     //maybe for a bow for example
     pub fn is_just_released(&self, action: Action) -> bool {
-        self.current_actions.is_set(action) && !self.current_actions.is_set(action)
+        self.previous_actions.is_set(action) && !self.current_actions.is_set(action)
     }
-
 
     //has to be called at the end of the update function!!!
     pub fn end_update(&mut self) {

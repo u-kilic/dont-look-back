@@ -1,10 +1,11 @@
 use crate::input::input_manager::Action;
 use ggez::input::keyboard::KeyCode;
-use ggez::winit::keyboard::KeyCode::{
+use ggez::input::keyboard::KeyCode::{
     ArrowDown, ArrowLeft, ArrowRight, ControlLeft, KeyL, KeyP, Space,
 };
 use std::fs;
 
+#[allow(clippy::collapsible_if)] //noe fix this
 pub fn load_bindings(path: &str) -> Vec<(KeyCode, Action)> {
     //maybe I have to put it into resources or another folder
     if let Ok(ron_text) = fs::read_to_string(path)

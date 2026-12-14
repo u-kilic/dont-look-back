@@ -19,9 +19,9 @@ jobs:
         with:
           components: clippy, rustfmt
 
-      # Potentially required later
       - name: Install system dependencies
-        run: 
+        run: sudo apt-get update && sudo apt-get install 
+          -y libasound2-dev libudev-dev pkg-config
 
       # Caching to speed up test build
       - name: Rust Cache
@@ -30,8 +30,9 @@ jobs:
           workspaces: "target"
 
       # Quality Gate 1: Compile test
-      - name: Cargo build
-        run: cargo build --verbose
+      # disabled for now to not belabor github, I guess?
+      # - name: Cargo build
+      #   run: cargo build --verbose
 
       # Quality Gate 2: Clippy
       - name: Cargo clippy

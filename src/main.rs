@@ -1,8 +1,9 @@
+mod entity;
+mod game;
 mod input;
 mod menu;
-mod object;
-mod player;
 mod sprites;
+
 
 use ggez::*;
 use ggez::{
@@ -12,48 +13,50 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
+use crate::entity::player::Player;
+use crate::game::gamestate::GameState::*;
+use crate::game::gamestate::*;
+use crate::game::level::Level;
+use crate::game::map::coordinate_system::print_maps;
 use crate::input::input_manager::*;
-use crate::player::player::Player;
 
 fn main() {
+    print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game {
-        input_manager: InputManager::new("path"),
-        player: Player::new(),
-    };
+    let state = Game::new();
     let _ = event::run(ctx, event_loop, state);
 }
 
 type XGame = f32; // to be used with game pixels
 type YGame = f32;
 
+#[allow(dead_code)]
 type XTile = u64; // to be used with tiles 
+#[allow(dead_code)]
 type YTile = u64;
 
-
+#[allow(dead_code)]
 struct Camera {
     // will camera be only sidescrolling? can it move up/down?
     // it should probably be based on GamePixels in terms of x/y
     x_offset: XGame,
 }
 
+#[allow(dead_code)]
 struct Game {
     input_manager: InputManager,
+    current_level: Option<Level>,
+    gamestate: GameState,
     player: Player,
-    //pub tile_map:TileMap,
-    //pub pixel_map:PixelMap,
-    //pub world:World, //specific gravity, background
-    //pub creatures:Vec<Creature>
 }
 
 impl Game {
     pub fn new() -> Self {
         Game {
-            //define this as a constant later?
-            //rather not as a constant because it shouldnt be accessed by everybody
-            //rather make it json
             input_manager: InputManager::new("input/key_bindings.ron"),
+            gamestate: MainMenu,
+            current_level: None,
             player: Player::new(),
         }
     }
@@ -89,12 +92,12 @@ impl ggez::event::EventHandler for Game {
         }
         Ok(())
     }
-
+    #[allow(unused_variables)]
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         let (window_width, window_height) = ctx.gfx.drawable_size();
 
         self.player.update(window_height, window_width, &self.input_manager);
-
+        
         //has to stand at the end of update
         self.input_manager.end_update();
         Ok(())
@@ -107,6 +110,3 @@ impl ggez::event::EventHandler for Game {
         canvas.finish(ctx)
     }
 }
-
-struct Image {} //some image type
-struct ImageSize {}
