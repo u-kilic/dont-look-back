@@ -1,9 +1,6 @@
 use crate::{
-    entity::{
-        hitbox::Side,
-        hitbox::{Collidable, CollisionType, Hitbox},
-    },
-    //sprites::sprite_manager::SpriteManager,
+    entity::hitbox::{Collidable, CollisionType, Hitbox, Side},
+    game::map::position::{Position, XGame, YGame},
 };
 
 use ggez::{
@@ -12,12 +9,9 @@ use ggez::{
 };
 
 use crate::input::input_manager::InputManager;
-use crate::{
-    XGame, YGame,
-    input::input_manager::{
-        Action::{Crouch, Jump, LookBack, Shoot},
-        HorizontalDirection,
-    },
+use crate::input::input_manager::{
+    Action::{Crouch, Jump, LookBack, Shoot},
+    HorizontalDirection,
 };
 
 #[derive(PartialEq)]
@@ -35,8 +29,7 @@ pub struct Player {
     pub health: u8,
 
     state: State,
-    x: XGame,
-    y: YGame,
+    position: Position,
 
     width: XGame,
     height: YGame,
@@ -64,8 +57,7 @@ impl Player {
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
             state: State::InAir,
-            x: 0.0,
-            y: 0.0,
+            position: Position::new(0.0, 0.0),
             width: 20.0,
             height: 40.0,
             vx: 0.0,
@@ -100,7 +92,12 @@ impl Player {
     }
 
     pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
-        let body_rect = Rect::new(self.x, self.y, self.width, self.height);
+        let body_rect = Rect::new(
+            self.position.get_x(),
+            self.position.get_y(),
+            self.width,
+            self.height,
+        );
         let body_mesh = Mesh::new_rectangle(ctx, DrawMode::fill(), body_rect, Color::BLUE)?;
 
         canvas.draw(&body_mesh, graphics::DrawParam::default());
@@ -177,14 +174,13 @@ impl Player {
     }
 
     fn update_positions(&mut self) {
-        self.x += self.vx;
-        self.y += self.vy;
+        self.position.move_by(self.vx, self.vy);
     }
 
     fn resolve_ground_collision(&mut self, window_height: f32) {
         let y_bound = window_height - self.height;
-        if self.y >= y_bound && self.vy >= 0.0 {
-            self.y = y_bound;
+        if self.position.get_y() >= y_bound && self.vy >= 0.0 {
+            self.position.set_y(y_bound);
             self.vy = 0.0;
             self.state = State::OnGround;
         } else {
@@ -193,8 +189,11 @@ impl Player {
     }
 
     fn resolve_wall_collision(&mut self, left_border: f32, right_border: f32) {
-        if self.x < left_border || self.x > right_border {
-            self.x = self.x.clamp(left_border, right_border);
+        let x = self.position.get_x();
+        let x_clamped = x.clamp(left_border, right_border);
+
+        if x != x_clamped {
+            self.position.set_x(x_clamped);
             self.vx = 0.0;
         }
     }

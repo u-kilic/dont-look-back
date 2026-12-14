@@ -1,4 +1,3 @@
-
 use super::key_bindings::load_bindings;
 use ggez::input::keyboard::KeyCode;
 use serde::{Deserialize, Serialize};
@@ -75,14 +74,12 @@ impl InputManager {
     //gets called in main, sets pressed actions to 1 in the bitmask
     pub fn handle_key_down(&mut self, keycode: KeyCode) {
         if let Some(action) = self.get_action_to_key(keycode) {
-            
             //update newest horizontal direction
             self.update_last_horizontal_direction(action);
-            
+
             //update actionsmasks
             self.current_actions.set(action);
             self.latched_actions.set(action);
-
         } else {
             println!("hör auf mich zu drücken");
         }
@@ -90,7 +87,7 @@ impl InputManager {
 
     fn update_last_horizontal_direction(&mut self, action: Action) {
         //when the incoming action wasnt pressed the last frame, update newest horizontal direction
-         if !self.current_actions.is_set(action) {
+        if !self.current_actions.is_set(action) {
             match action {
                 Action::Right => self.last_horizontal_direction = HorizontalDirection::Right,
                 Action::Left => self.last_horizontal_direction = HorizontalDirection::Left,
@@ -99,8 +96,7 @@ impl InputManager {
         }
     }
 
-     pub fn last_horizontal_input(&self) -> HorizontalDirection {
-
+    pub fn last_horizontal_input(&self) -> HorizontalDirection {
         match (self.is_down(Action::Left), self.is_down(Action::Right)) {
             (true, true) => self.last_horizontal_direction,
             (true, false) => HorizontalDirection::Left,

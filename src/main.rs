@@ -4,7 +4,6 @@ mod input;
 mod menu;
 mod sprites;
 
-
 use ggez::*;
 use ggez::{
     event::{self},
@@ -18,6 +17,7 @@ use crate::game::gamestate::GameState::*;
 use crate::game::gamestate::*;
 use crate::game::level::Level;
 use crate::game::map::coordinate_system::print_maps;
+use crate::game::map::position::XGame;
 use crate::input::input_manager::*;
 
 fn main() {
@@ -88,8 +88,9 @@ impl ggez::event::EventHandler for Game {
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         let (window_width, window_height) = ctx.gfx.drawable_size();
 
-        self.player.update(window_height, window_width, &self.input_manager);
-        
+        self.player
+            .update(window_height, window_width, &self.input_manager);
+
         //has to stand at the end of update
         self.input_manager.end_update();
         Ok(())

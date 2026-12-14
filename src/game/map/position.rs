@@ -36,6 +36,14 @@ impl Position {
         (self.x, self.y)
     }
 
+    pub fn set_x(&mut self, x: XGame) {
+        self.x = x;
+    }
+
+    pub fn set_y(&mut self, y: YGame) {
+        self.y = y;
+    }
+
     /// Sets the position to new coordinates
     pub fn set_position(&mut self, x: XGame, y: YGame) {
         self.x = x;
@@ -48,7 +56,7 @@ impl Position {
         self.y += dy;
     }
 
-    pub fn reached_finish_line (position_current: Self, finish_line: XGame) -> bool {
+    pub fn reached_finish_line(position_current: Self, finish_line: XGame) -> bool {
         Self::get_x(&position_current) >= finish_line
     }
 }
