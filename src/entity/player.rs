@@ -51,10 +51,9 @@ pub struct Player {
     friction: XGame, //how fast the player stops
     gravity: YGame,
 
-    facing_right: bool, //1 for right, -1 for left, f32 to avoid too many type conversions
-
-                        //coyote_timer
-                        //jump_buffer_timer
+    facing_right: bool,
+    //coyote_timer
+    //jump_buffer_timer
 }
 
 #[allow(dead_code)]
@@ -83,7 +82,7 @@ impl Player {
 
     pub fn update(&mut self, window_height: f32, window_width: f32, im: &InputManager) {
         //check pause in main
-        //last_horizontal_input returns Left, Right or None
+        //last_horizontal_input returns Left, Right or Idle
         self.handle_horizontal_movement(im.last_horizontal_input());
 
         self.handle_jumps(im);
@@ -94,6 +93,7 @@ impl Player {
 
         self.update_positions();
 
+        //also updates grounded state for now
         self.resolve_ground_collision(window_height);
 
         self.resolve_wall_collision(0.0, window_width - self.width);
@@ -111,7 +111,7 @@ impl Player {
         match direction {
             HorizontalDirection::Right => self.run_horizontally(1.0),
             HorizontalDirection::Left => self.run_horizontally(-1.0),
-            HorizontalDirection::None => self.stop_moving(),
+            HorizontalDirection::Idle => self.stop_moving(),
         }
     }
 
@@ -153,10 +153,10 @@ impl Player {
 
     fn handle_actions(&mut self, im: &InputManager) {
         if im.is_just_pressed(Crouch) {
-            todo!()
+            //TODO
         }
         if im.is_just_pressed(Shoot) {
-            todo!()
+            //TODO
         }
         if im.is_just_pressed(LookBack) {
             self.look_back();
@@ -183,10 +183,12 @@ impl Player {
 
     fn resolve_ground_collision(&mut self, window_height: f32) {
         let y_bound = window_height - self.height;
-        if self.y >= y_bound && self.vy > 0.0 {
+        if self.y >= y_bound && self.vy >= 0.0 {
             self.y = y_bound;
             self.vy = 0.0;
             self.state = State::OnGround;
+        } else {
+            self.state = State::InAir;
         }
     }
 

@@ -48,7 +48,7 @@ impl ActionMask {
 pub enum HorizontalDirection {
     Right,
     Left,
-    None,
+    Idle,
 }
 
 pub struct InputManager {
@@ -68,7 +68,7 @@ impl InputManager {
             current_actions: ActionMask::default(),
             previous_actions: ActionMask::default(),
             latched_actions: ActionMask::default(),
-            last_horizontal_direction: HorizontalDirection::None,
+            last_horizontal_direction: HorizontalDirection::Idle,
         }
     }
 
@@ -105,7 +105,7 @@ impl InputManager {
             (true, true) => self.last_horizontal_direction,
             (true, false) => HorizontalDirection::Left,
             (false, true) => HorizontalDirection::Right,
-            (false, false) => HorizontalDirection::None,
+            (false, false) => HorizontalDirection::Idle,
         }
     }
 
