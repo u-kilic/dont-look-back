@@ -1,6 +1,6 @@
+
 use super::key_bindings::load_bindings;
 
-use ggez::Context;
 use ggez::input::keyboard::KeyCode;
 use serde::{Deserialize, Serialize};
 
@@ -45,33 +45,68 @@ impl ActionMask {
     }
 }
 
+#[derive(Clone, Copy)]
+pub enum HorizontalDirection {
+    Right,
+    Left,
+    None,
+}
+
 pub struct InputManager {
     bindings: Vec<(KeyCode, Action)>, //maybe gonna switch to a FXHashMap to solve the problem with duplicate key assignment
     current_actions: ActionMask,      //all actions that are pressed or released this frame
     previous_actions: ActionMask,     //all actions thtat are pressed or released the last frame
     latched_actions: ActionMask, //all actions that have been pressed or not BEFORE the update function so no keystroke gets lost
+    last_horizontal_direction: HorizontalDirection,
 }
 
 impl InputManager {
-    pub fn new(ctx: &Context) -> Self {
-        //mut to change key bindings in the future
-        let mut bindings = load_bindings(&ctx);
+    pub fn new(path: &str) -> Self {
+        //mut in the future
+        let bindings = load_bindings(path);
         Self {
             bindings,
             current_actions: ActionMask::default(),
             previous_actions: ActionMask::default(),
             latched_actions: ActionMask::default(),
+            last_horizontal_direction: HorizontalDirection::None,
         }
     }
 
     //gets called in main, sets pressed actions to 1 in the bitmask
     pub fn handle_key_down(&mut self, keycode: KeyCode) {
         if let Some(action) = self.get_action_to_key(keycode) {
+            
+            //update newest horizontal direction
+            self.update_last_horizontal_direction(action);
+            
             //update actionsmasks
             self.current_actions.set(action);
             self.latched_actions.set(action);
+
         } else {
             println!("hör auf mich zu drücken");
+        }
+    }
+
+    fn update_last_horizontal_direction(&mut self, action: Action) {
+        //when the incoming action wasnt pressed the last frame, update newest horizontal direction
+         if !self.current_actions.is_set(action) {
+            match action {
+                Action::Right => self.last_horizontal_direction = HorizontalDirection::Right,
+                Action::Left => self.last_horizontal_direction = HorizontalDirection::Left,
+                _ => {}
+            }
+        }
+    }
+
+     pub fn last_horizontal_input(&self) -> HorizontalDirection {
+
+        match (self.is_down(Action::Left), self.is_down(Action::Right)) {
+            (true, true) => self.last_horizontal_direction,
+            (true, false) => HorizontalDirection::Left,
+            (false, true) => HorizontalDirection::Right,
+            (false, false) => HorizontalDirection::None,
         }
     }
 
@@ -80,7 +115,7 @@ impl InputManager {
         if let Some(action) = self.get_action_to_key(keycode) {
             self.current_actions.remove(action);
         } else {
-            println!("warum lässt du mich los du frechdachs, bin ich dir etwa nicht wichtig?");
+            println!("warum lässt du mich los?");
         }
     }
 
@@ -98,8 +133,9 @@ impl InputManager {
 
     //maybe for a bow for example
     pub fn is_just_released(&self, action: Action) -> bool {
-        self.previous_actions.is_set(action) && !self.current_actions.is_set(action)
+        self.current_actions.is_set(action) && !self.current_actions.is_set(action)
     }
+
 
     //has to be called at the end of the update function!!!
     pub fn end_update(&mut self) {
