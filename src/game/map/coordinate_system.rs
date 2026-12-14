@@ -67,7 +67,7 @@ pub fn print_maps(path_to_map: &str) {
     println!();
     print!("TILE MAP:");
     for elem in posi_map.p_tiles {
-        if elem.1.get_x() == 0 {
+        if elem.1.x() == 0 {
             println!()
         }
         match elem.0 {
@@ -88,7 +88,7 @@ pub fn print_maps(path_to_map: &str) {
     println!();
     print!("TILE MAP DECO:");
     for elem in posi_map.p_tiles_deco {
-        if elem.1.get_x() == 0 {
+        if elem.1.x() == 0 {
             println!()
         }
         match elem.0 {

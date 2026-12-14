@@ -48,8 +48,8 @@ impl Game {
             current_level: TestLevel::new(
                 1.0,
                 PositionSpawnEnd {
-                    spawn_point: Position::new(100.0, 0.0),
-                    finish_line: 400.0,
+                    spawn_point: Position::new(100.0, 50.0),
+                    finish_line: 500.0,
                 },
             ),
         }
@@ -100,7 +100,7 @@ impl ggez::event::EventHandler for Game {
         if self
             .current_level
             .spawn_end_point
-            .reached_finish_line(self.current_level.player.get_position())
+            .reached_finish_line(self.current_level.player.position())
         {
             self.gamestate = WonLevel;
         }
@@ -117,7 +117,10 @@ impl ggez::event::EventHandler for Game {
                 canvas.finish(ctx)
             }
             _ => {
-                let canvas: Canvas = graphics::Canvas::from_frame(ctx, graphics::Color::BLUE);
+                let canvas: Canvas = graphics::Canvas::from_frame(
+                    ctx,
+                    graphics::Color::from([0.722, 0.922, 0.722, 1.0]),
+                );
                 canvas.finish(ctx)
             }
         }

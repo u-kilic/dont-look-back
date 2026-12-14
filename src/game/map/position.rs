@@ -4,18 +4,11 @@ pub type YGame = f32;
 type XTile = u32; // to be used with tiles 
 type YTile = u32;
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 /// use for any floating point coordinates
 pub struct Position {
     x: XGame,
     y: YGame,
-}
-
-#[allow(dead_code)]
-pub struct TilePosition {
-    // only first quadrand needed for now -> unsigned, (0,0) is in the top left corner
-    x: XTile,
-    y: YTile,
 }
 
 #[allow(dead_code)]
@@ -24,17 +17,12 @@ impl Position {
         Self { x, y }
     }
 
-    pub fn get_x(&self) -> XGame {
+    pub fn x(&self) -> XGame {
         self.x
     }
 
-    pub fn get_y(&self) -> YGame {
+    pub fn y(&self) -> YGame {
         self.y
-    }
-
-    /// Returns both coordinates
-    pub fn get_position(&self) -> (XGame, YGame) {
-        (self.x, self.y)
     }
 
     pub fn set_x(&mut self, x: XGame) {
@@ -56,10 +44,14 @@ impl Position {
         self.x += dx;
         self.y += dy;
     }
+}
 
-    pub fn reached_finish_line(position_current: Self, finish_line: XGame) -> bool {
-        Self::get_x(&position_current) >= finish_line
-    }
+#[allow(dead_code)]
+pub struct TilePosition {
+    // can perhaps be removed as well as TileMapPosi
+    // only first quadrand needed for now -> unsigned, (0,0) is in the top left corner
+    x: XTile,
+    y: YTile,
 }
 
 impl TilePosition {
@@ -67,7 +59,7 @@ impl TilePosition {
         Self { x, y }
     }
 
-    pub fn get_x(&self) -> XTile {
+    pub fn x(&self) -> XTile {
         self.x
     }
 }

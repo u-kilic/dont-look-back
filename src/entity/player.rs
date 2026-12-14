@@ -93,7 +93,7 @@ impl Player {
         }
     }
 
-    pub fn get_position(&self) -> Position {
+    pub fn position(&self) -> Position {
         self.position
     }
 
@@ -118,8 +118,8 @@ impl Player {
 
     pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
         let body_rect = Rect::new(
-            self.position.get_x(),
-            self.position.get_y(),
+            self.position.x(),
+            self.position.y(),
             self.width,
             self.height,
         );
@@ -206,7 +206,7 @@ impl Player {
 
     fn resolve_ground_collision(&mut self, window_height: f32) {
         let y_bound = window_height - self.height;
-        if self.position.get_y() >= y_bound && self.vy >= 0.0 {
+        if self.position.y() >= y_bound && self.vy >= 0.0 {
             self.position.set_y(y_bound);
             self.vy = 0.0;
             self.state = State::OnGround;
@@ -216,7 +216,7 @@ impl Player {
     }
 
     fn resolve_wall_collision(&mut self, left_border: f32, right_border: f32) {
-        let x = self.position.get_x();
+        let x = self.position.x();
         let x_clamped = x.clamp(left_border, right_border);
 
         if x != x_clamped {
