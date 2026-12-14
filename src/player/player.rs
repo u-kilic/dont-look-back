@@ -81,7 +81,7 @@ impl Player {
 
         self.resolve_ground_collision(window_height);
 
-        self.resolve_wall_collision(0.0, window_width);
+        self.resolve_wall_collision(0.0, window_width - self.width);
     }
 
     pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
@@ -175,8 +175,10 @@ impl Player {
         }
     }
 
+    //also think about 
     fn resolve_wall_collision(&mut self, left_border: f32, right_border: f32) {
         if self.x < left_border || self.x > right_border {
+            self.x = self.x.clamp(left_border, right_border);
             self.vx = 0.0;
         }
     }
