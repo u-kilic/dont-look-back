@@ -14,25 +14,25 @@ pub struct Level {
     pub tile_map: TileMap,
     //pub pixel_map: PixelMap,
     pub creatures: Vec<Creature>,
-    pub specific_gravity: f32, // a multiplier on normal gravity, default 1
+    pub gravity: f32, // a multiplier on normal gravity, default 1
     pub background: Image,
-    pub points_start_end: PositionSpawnEnd,
+    pub spawn_end_point: PositionSpawnEnd,
 }
 
 #[allow(dead_code)]
 /// way simpler Level struct for early stages of the game
 pub struct TestLevel {
     pub player: Player,
-    pub specific_gravity: f32, // a multiplier on normal gravity, default 1
-    pub points_start_end: PositionSpawnEnd,
+    pub gravity: f32, // a multiplier on normal gravity, default 1
+    pub spawn_end_point: PositionSpawnEnd,
 }
 
 impl TestLevel {
     pub fn new(gravity: f32, spawn_end_point: PositionSpawnEnd) -> Self {
         TestLevel {
             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
-            specific_gravity: gravity,
-            points_start_end: spawn_end_point,
+            gravity,
+            spawn_end_point,
         }
     }
 }
@@ -52,9 +52,9 @@ impl Level {
             tile_map,
             //pixel_map, // this will change later to an auto-generate
             creatures,
-            specific_gravity: gravity,
+            gravity,
             background,
-            points_start_end: spawn_end_point,
+            spawn_end_point,
         }
     }
 }

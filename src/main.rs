@@ -99,7 +99,7 @@ impl ggez::event::EventHandler for Game {
 
         if self
             .current_level
-            .points_start_end
+            .spawn_end_point
             .reached_finish_line(self.current_level.player.get_position())
         {
             self.gamestate = WonLevel;
