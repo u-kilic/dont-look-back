@@ -4,6 +4,7 @@ mod input;
 mod menu;
 mod sprites;
 
+
 use ggez::*;
 use ggez::{
     event::{self},
@@ -12,19 +13,18 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
+use crate::entity::player::Player;
 use crate::game::gamestate::GameState::*;
 use crate::game::gamestate::*;
 use crate::game::level::Level;
 use crate::game::map::coordinate_system::print_maps;
-use crate::game::map::position::XGame;
-use crate::input::input_manager::Action::*;
 use crate::input::input_manager::*;
 
 fn main() {
     print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
     let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game::new(&ctx);
+    let state = Game::new();
     let _ = event::run(ctx, event_loop, state);
 }
 
@@ -40,14 +40,16 @@ struct Game {
     input_manager: InputManager,
     current_level: Option<Level>,
     gamestate: GameState,
+    player: Player,
 }
 
 impl Game {
-    pub fn new(ctx: &Context) -> Self {
+    pub fn new() -> Self {
         Game {
-            input_manager: InputManager::new(ctx),
+            input_manager: InputManager::new("input/key_bindings.ron"),
             gamestate: MainMenu,
             current_level: None,
+            player: Player::new(),
         }
     }
 }
@@ -84,22 +86,19 @@ impl ggez::event::EventHandler for Game {
     }
     #[allow(unused_variables)]
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        //examples:
-        if self.input_manager.is_just_pressed(Jump) {
-            println!("JUMP");
-        }
-        if self.input_manager.is_down(Left) {
-            println!("LEFT")
-        }
+        let (window_width, window_height) = ctx.gfx.drawable_size();
 
+        self.player.update(window_height, window_width, &self.input_manager);
+        
         //has to stand at the end of update
         self.input_manager.end_update();
         Ok(())
     }
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let canvas: Canvas =
+        let mut canvas: Canvas =
             graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
+        let _ = self.player.draw(ctx, &mut canvas);
         canvas.finish(ctx)
     }
 }
