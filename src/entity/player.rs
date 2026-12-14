@@ -1,5 +1,7 @@
 use crate::{
-    entity::hitbox::{Collidable, CollisionType, Hitbox, Side}, game::map::position::Position, sprites::sprite_manager::SpriteManager,
+    entity::hitbox::{Collidable, CollisionType, Hitbox, Side},
+    game::map::position::Position,
+    sprites::sprite_manager::SpriteManager,
 };
 
 #[allow(dead_code)]

@@ -1,6 +1,9 @@
 use ggez::graphics::Image;
 
-use crate::{entity::{creature::Creature, player::Player}, game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap}};
+use crate::{
+    entity::{creature::Creature, player::Player},
+    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+};
 
 #[allow(dead_code)]
 const DEFAULT_GRAVITY: f32 = 1.0;

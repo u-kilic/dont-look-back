@@ -47,6 +47,10 @@ impl Position {
         self.x += dx;
         self.y += dy;
     }
+
+    pub fn reached_finish_line (position_current: Self, finish_line: XGame) -> bool {
+        Self::get_x(&position_current) >= finish_line
+    }
 }
 
 impl TilePosition {
