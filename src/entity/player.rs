@@ -13,8 +13,7 @@ use ggez::{
 
 use crate::input::input_manager::InputManager;
 use crate::{
-    XGame,
-    YGame,
+    XGame, YGame,
     input::input_manager::{
         Action::{Crouch, Jump, LookBack, Shoot},
         HorizontalDirection,
@@ -135,27 +134,6 @@ impl Player {
         }
     }
 
-    fn apply_gravity(&mut self) {
-        let current_gravity: f32 = if self.vy > 0.0 {
-            self.gravity * 1.5 //its common that characters fall faster, than they rise
-        } else {
-            self.gravity
-        };
-        self.vy += current_gravity;
-    }
-
-    fn jump(&mut self) {
-        if self.state == State::OnGround {
-            self.vy = -self.jump_force;
-            self.state = State::InAir;
-        }
-    }
-
-    fn update_positions(&mut self) {
-        self.x += self.vx;
-        self.y += self.vy;
-    }
-
     fn handle_jumps(&mut self, im: &InputManager) {
         if im.is_just_pressed(Jump) {
             self.jump();
@@ -163,6 +141,13 @@ impl Player {
         if im.is_just_released(Jump) && self.vy < 0.0 {
             //reduce jump height
             self.vy *= 0.5;
+        }
+    }
+
+    fn jump(&mut self) {
+        if self.state == State::OnGround {
+            self.vy = -self.jump_force;
+            self.state = State::InAir;
         }
     }
 
@@ -182,6 +167,20 @@ impl Player {
         self.facing_right = false;
     }
 
+    fn apply_gravity(&mut self) {
+        let current_gravity: f32 = if self.vy > 0.0 {
+            self.gravity * 1.5 //its common that characters fall faster, than they rise
+        } else {
+            self.gravity
+        };
+        self.vy += current_gravity;
+    }
+
+    fn update_positions(&mut self) {
+        self.x += self.vx;
+        self.y += self.vy;
+    }
+
     fn resolve_ground_collision(&mut self, window_height: f32) {
         let y_bound = window_height - self.height;
         if self.y >= y_bound && self.vy > 0.0 {
@@ -190,7 +189,7 @@ impl Player {
             self.state = State::OnGround;
         }
     }
- 
+
     fn resolve_wall_collision(&mut self, left_border: f32, right_border: f32) {
         if self.x < left_border || self.x > right_border {
             self.x = self.x.clamp(left_border, right_border);
@@ -198,7 +197,6 @@ impl Player {
         }
     }
 }
-
 
 impl Collidable for Player {
     fn get_hitbox(&self) -> &Hitbox {
@@ -238,4 +236,3 @@ impl Collidable for Player {
         true
     }
 }
-
