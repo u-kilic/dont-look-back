@@ -12,12 +12,11 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
-use crate::entity::player::Player;
-use crate::game::gamestate::GameState::*;
-use crate::game::gamestate::*;
-use crate::game::level::Level;
+use crate::game::gamestate::GameState::{self, *};
+use crate::game::level::TestLevel;
 use crate::game::map::coordinate_system::print_maps;
-use crate::game::map::position::XGame;
+use crate::game::map::position::{Position, XGame};
+use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::input::input_manager::*;
 
 fn main() {
@@ -35,21 +34,24 @@ struct Camera {
     x_offset: XGame,
 }
 
-#[allow(dead_code)]
 struct Game {
     input_manager: InputManager,
-    current_level: Option<Level>,
     gamestate: GameState,
-    player: Player,
+    current_level: TestLevel,
 }
 
 impl Game {
     pub fn new() -> Self {
         Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
-            gamestate: MainMenu,
-            current_level: None,
-            player: Player::new(),
+            gamestate: Playing,
+            current_level: TestLevel::new(
+                1.0,
+                PositionSpawnEnd {
+                    spawn_point: Position::new(100.0, 0.0),
+                    finish_line: 400.0,
+                },
+            ),
         }
     }
 }
@@ -88,18 +90,36 @@ impl ggez::event::EventHandler for Game {
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         let (window_width, window_height) = ctx.gfx.drawable_size();
 
-        self.player
+        self.current_level
+            .player
             .update(window_height, window_width, &self.input_manager);
 
         //has to stand at the end of update
         self.input_manager.end_update();
+
+        if self
+            .current_level
+            .points_start_end
+            .reached_finish_line(self.current_level.player.get_position())
+        {
+            self.gamestate = WonLevel;
+        }
+
         Ok(())
     }
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let mut canvas: Canvas =
-            graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
-        let _ = self.player.draw(ctx, &mut canvas);
-        canvas.finish(ctx)
+        match self.gamestate {
+            Playing => {
+                let mut canvas: Canvas =
+                    graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
+                let _ = self.current_level.player.draw(ctx, &mut canvas);
+                canvas.finish(ctx)
+            }
+            _ => {
+                let canvas: Canvas = graphics::Canvas::from_frame(ctx, graphics::Color::BLUE);
+                canvas.finish(ctx)
+            }
+        }
     }
 }

@@ -4,6 +4,7 @@ pub type YGame = f32;
 type XTile = u32; // to be used with tiles 
 type YTile = u32;
 
+#[derive(Clone, Copy)]
 /// use for any floating point coordinates
 pub struct Position {
     x: XGame,

@@ -27,24 +27,34 @@ pub struct TestLevel {
     pub points_start_end: PositionSpawnEnd,
 }
 
+impl TestLevel {
+    pub fn new(gravity: f32, spawn_end_point: PositionSpawnEnd) -> Self {
+        TestLevel {
+            player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
+            specific_gravity: gravity,
+            points_start_end: spawn_end_point,
+        }
+    }
+}
+
 #[allow(dead_code)]
 impl Level {
     pub fn new(
         tile_map: TileMap,
         //pixel_map: PixelMap,
         creatures: Vec<Creature>,
-        specific_gravity: f32,
+        gravity: f32,
         background: Image,
-        points_start_end: PositionSpawnEnd,
+        spawn_end_point: PositionSpawnEnd,
     ) -> Self {
         Level {
-            player: Player::new(),
+            player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
             tile_map,
             //pixel_map, // this will change later to an auto-generate
             creatures,
-            specific_gravity,
+            specific_gravity: gravity,
             background,
-            points_start_end,
+            points_start_end: spawn_end_point,
         }
     }
 }

@@ -72,7 +72,7 @@ impl Player {
         }
     }
 
-    pub fn spawn_new(spawn: Position) -> Self {
+    pub fn spawn_new(spawn: Position, gravity: f32) -> Self {
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
@@ -88,9 +88,13 @@ impl Player {
             acceleration: 5.0, //what happens if I make a turn switch?
             turning_acceleration: 2.0,
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
-            gravity: 3.0,
+            gravity,
             facing_right: true,
         }
+    }
+
+    pub fn get_position(&self) -> Position {
+        self.position
     }
 
     pub fn update(&mut self, window_height: f32, window_width: f32, im: &InputManager) {
@@ -186,10 +190,12 @@ impl Player {
     }
 
     fn apply_gravity(&mut self) {
+        // now the default gravity input is 1.0 radther than a random number
+        let applied_gravity = 3.0 + self.gravity;
         let current_gravity: f32 = if self.vy > 0.0 {
-            self.gravity * 1.5 //its common that characters fall faster, than they rise
+            applied_gravity * 1.5 //its common that characters fall faster, than they rise
         } else {
-            self.gravity
+            applied_gravity
         };
         self.vy += current_gravity;
     }
