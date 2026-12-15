@@ -2,8 +2,8 @@ mod entity;
 mod game;
 mod input;
 mod menu;
-mod sprites;
 mod render;
+mod sprites;
 
 use ggez::*;
 use ggez::{
@@ -13,7 +13,6 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
-
 use crate::game::gamestate::GameState::{self, *};
 use crate::game::level::TestLevel;
 use crate::game::map::coordinate_system::print_maps;
@@ -21,7 +20,6 @@ use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::input::input_manager::*;
 use crate::render::render::Render;
-
 
 fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
@@ -61,7 +59,6 @@ impl Game {
         })
     }
 }
-
 
 impl ggez::event::EventHandler for Game {
     fn key_down_event(
