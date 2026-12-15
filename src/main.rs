@@ -8,18 +8,20 @@ mod render;
 use ggez::*;
 use ggez::{
     event::{self},
-    graphics::{self},
+    graphics::{self, Canvas},
     input::keyboard::KeyInput,
     winit::keyboard::PhysicalKey,
 };
 
-use crate::game::gamestate::GameState::*;
-use crate::game::gamestate::*;
-use crate::game::level::Level;
+
+use crate::game::gamestate::GameState::{self, *};
+use crate::game::level::TestLevel;
 use crate::game::map::coordinate_system::print_maps;
-use crate::input::input_manager::Action::*;
+use crate::game::map::position::{Position, XGame};
+use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::input::input_manager::*;
 use crate::render::render::Render;
+
 
 fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
@@ -29,14 +31,6 @@ fn main() -> GameResult {
     event::run(ctx, event_loop, state)
 }
 
-type XGame = f32; // to be used with game pixels
-type YGame = f32;
-
-#[allow(dead_code)]
-type XTile = u64; // to be used with tiles 
-#[allow(dead_code)]
-type YTile = u64;
-
 #[allow(dead_code)]
 struct Camera {
     // will camera be only sidescrolling? can it move up/down?
@@ -44,10 +38,9 @@ struct Camera {
     x_offset: XGame,
 }
 
-#[allow(dead_code)]
 struct Game {
     input_manager: InputManager,
-    current_level: Option<Level>,
+    current_level: TestLevel,
     gamestate: GameState,
     render: Render,
 }
@@ -55,14 +48,20 @@ struct Game {
 impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
         Ok(Game {
-            input_manager: InputManager::new(ctx),
-            gamestate: MainMenu,
-            current_level: None,
+            input_manager: InputManager::new("input/key_bindings.ron"),
+            gamestate: Playing,
+            current_level: TestLevel::new(
+                1.0,
+                PositionSpawnEnd {
+                    spawn_point: Position::new(100.0, 50.0),
+                    finish_line: 500.0,
+                },
+            ),
             render: Render::new(ctx)?,
-    
         })
     }
 }
+
 
 impl ggez::event::EventHandler for Game {
     fn key_down_event(
@@ -96,28 +95,43 @@ impl ggez::event::EventHandler for Game {
     }
     #[allow(unused_variables)]
     fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        //examples:
-        if self.input_manager.is_just_pressed(Jump) {
-            println!("JUMP");
-        }
-        if self.input_manager.is_down(Left) {
-            println!("LEFT")
-        }
+        let (window_width, window_height) = ctx.gfx.drawable_size();
+
+        self.current_level
+            .player
+            .update(window_height, window_width, &self.input_manager);
 
         //has to stand at the end of update
         self.input_manager.end_update();
+
+        if self
+            .current_level
+            .spawn_end_point
+            .reached_finish_line(self.current_level.player.position())
+        {
+            self.gamestate = WonLevel;
+        }
+
         Ok(())
     }
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let mut canvas =
-            graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
-
-
-        if let Some(level) = &self.current_level {
-            self.render.draw(&mut canvas, &level.tile_map);
+        match self.gamestate {
+            Playing => {
+                let mut canvas: Canvas =
+                    graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
+                // tiles first (bottom layer), then the player on top
+                // self.render.draw(&mut canvas, &self.current_level.tile_map);
+                let _ = self.current_level.player.draw(ctx, &mut canvas);
+                canvas.finish(ctx)
+            }
+            _ => {
+                let canvas: Canvas = graphics::Canvas::from_frame(
+                    ctx,
+                    graphics::Color::from([0.722, 0.922, 0.722, 1.0]),
+                );
+                canvas.finish(ctx)
+            }
         }
-
-        canvas.finish(ctx)
     }
 }

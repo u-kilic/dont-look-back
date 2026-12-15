@@ -1,14 +1,40 @@
 use ggez::graphics::Image;
 
-use crate::{entity::creature::Creature, entity::player::Player, game::map::tile_map::TileMap};
+use crate::{
+    entity::{creature::Creature, player::Player},
+    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+};
+
+#[allow(dead_code)]
+const DEFAULT_GRAVITY: f32 = 1.0;
+
 #[allow(dead_code)]
 pub struct Level {
     pub player: Player,
     pub tile_map: TileMap,
     //pub pixel_map: PixelMap,
     pub creatures: Vec<Creature>,
-    pub specific_gravity: f32, // a multiplier on normal gravity, default 1
+    pub gravity: f32, // a multiplier on normal gravity, default 1
     pub background: Image,
+    pub spawn_end_point: PositionSpawnEnd,
+}
+
+#[allow(dead_code)]
+/// way simpler Level struct for early stages of the game
+pub struct TestLevel {
+    pub player: Player,
+    pub gravity: f32, // a multiplier on normal gravity, default 1
+    pub spawn_end_point: PositionSpawnEnd,
+}
+
+impl TestLevel {
+    pub fn new(gravity: f32, spawn_end_point: PositionSpawnEnd) -> Self {
+        TestLevel {
+            player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
+            gravity,
+            spawn_end_point,
+        }
+    }
 }
 
 #[allow(dead_code)]
@@ -17,16 +43,18 @@ impl Level {
         tile_map: TileMap,
         //pixel_map: PixelMap,
         creatures: Vec<Creature>,
-        specific_gravity: f32,
+        gravity: f32,
         background: Image,
+        spawn_end_point: PositionSpawnEnd,
     ) -> Self {
         Level {
-            player: Player::new(),
+            player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
             tile_map,
             //pixel_map, // this will change later to an auto-generate
             creatures,
-            specific_gravity,
+            gravity,
             background,
+            spawn_end_point,
         }
     }
 }
