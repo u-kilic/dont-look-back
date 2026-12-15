@@ -2,6 +2,7 @@ use crate::{
     entity::hitbox::{Collidable, CollisionType, Hitbox, Side},
     game::map::position::{Position, XGame, YGame},
 };
+use super::item::Item;
 
 use ggez::{
     Context, GameResult,
@@ -25,8 +26,9 @@ pub enum State {
 pub struct Player {
     //TODO: implement creature
     //pub sprites: SpriteManager,
-    pub hitbox: Hitbox,
-    pub health: u8,
+    hitbox: Hitbox,
+    health: u8,
+    current_item: Option<Item>,
 
     state: State,
     position: Position,
@@ -56,6 +58,7 @@ impl Player {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
+            current_item: None,
             state: State::InAir,
             position: Position::new(0.0, 0.0),
             width: 20.0,
@@ -77,6 +80,7 @@ impl Player {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
+            current_item: None,
             state: State::InAir,
             position: spawn,
             width: 20.0,
