@@ -2,6 +2,7 @@ mod entity;
 mod game;
 mod input;
 mod menu;
+mod render;
 mod sprites;
 
 use ggez::*;
@@ -18,13 +19,14 @@ use crate::game::map::coordinate_system::print_maps;
 use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::input::input_manager::*;
+use crate::render::render::Render;
 
-fn main() {
+fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
-    let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game::new();
-    let _ = event::run(ctx, event_loop, state);
+    let (ctx, event_loop) = cb.build()?;
+    let state = Game::new(&ctx)?;
+    event::run(ctx, event_loop, state)
 }
 
 #[allow(dead_code)]
@@ -36,13 +38,14 @@ struct Camera {
 
 struct Game {
     input_manager: InputManager,
-    gamestate: GameState,
     current_level: TestLevel,
+    gamestate: GameState,
+    render: Render,
 }
 
 impl Game {
-    pub fn new() -> Self {
-        Game {
+    pub fn new(ctx: &Context) -> GameResult<Self> {
+        Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
             gamestate: Playing,
             current_level: TestLevel::new(
@@ -52,7 +55,8 @@ impl Game {
                     finish_line: 500.0,
                 },
             ),
-        }
+            render: Render::new(ctx)?,
+        })
     }
 }
 
@@ -113,6 +117,8 @@ impl ggez::event::EventHandler for Game {
             Playing => {
                 let mut canvas: Canvas =
                     graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
+                // tiles first (bottom layer), then the player on top
+                // self.render.draw(&mut canvas, &self.current_level.tile_map);
                 let _ = self.current_level.player.draw(ctx, &mut canvas);
                 canvas.finish(ctx)
             }
