@@ -1,7 +1,9 @@
 use crate::game::map::tile::*;
 use crate::game::map::tile_map::TileMap;
+use crate::game::map::position::{Position, XGame, YGame};
 use ggez::graphics::{Canvas, Color, DrawMode, DrawParam, Mesh, Rect};
 use ggez::{Context, GameError};
+
 
 pub const TILE_SIZE: f32 = 50.0;
 
@@ -50,7 +52,7 @@ impl Render {
             let y = i / width;
 
             if let Some(sprite) = Self::sprite_of(tile) {
-                let pos = [x as f32 * TILE_SIZE, y as f32 * TILE_SIZE];
+                let pos = Position::new(x as XGame * TILE_SIZE, y as YGame * TILE_SIZE);
                 self.draw_sprite(canvas, sprite, pos);
             }
         }
@@ -74,7 +76,7 @@ impl Render {
         }
     }
 
-    fn draw_sprite(&self, canvas: &mut Canvas, sprite: TileSprite, pos: [f32; 2]) {
+    fn draw_sprite(&self, canvas: &mut Canvas, sprite: TileSprite, pos: Position) {
         let color = match sprite {
             TileSprite::Ground => Color::new(0.4, 0.25, 0.1, 1.0),
             TileSprite::Stone => Color::new(0.5, 0.5, 0.5, 1.0),
@@ -82,6 +84,6 @@ impl Render {
             TileSprite::SandStone => Color::new(0.9, 0.8, 0.5, 1.0),
             TileSprite::MysteryBox => Color::new(1.0, 0.8, 0.0, 1.0),
         };
-        canvas.draw(&self.tile_mesh, DrawParam::default().dest(pos).color(color));
+        canvas.draw(&self.tile_mesh, DrawParam::default().dest([pos.x() as f32, pos.y() as f32]).color(color));
     }
 }
