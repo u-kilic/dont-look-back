@@ -2,7 +2,7 @@ use crate::{
     entity::hitbox::{Collidable, CollisionType, Hitbox, Side},
     game::map::position::{Position, XGame, YGame},
 };
-use super::item::Item;
+use super::item::ItemDrop;
 
 use ggez::{
     Context, GameResult,
@@ -27,8 +27,8 @@ pub struct Player {
     //TODO: implement creature
     //pub sprites: SpriteManager,
     hitbox: Hitbox,
-    health: u8,
-    current_item: Option<Item>,
+    health: i8,
+    current_item: Option<ItemDrop>,
 
     state: State,
     position: Position,
@@ -228,6 +228,11 @@ impl Player {
             self.vx = 0.0;
         }
     }
+
+    pub fn update_health(&mut self, delta_hp:i8) {
+        self.health += delta_hp;
+        // TODO: add check for death
+    }
 }
 
 impl Collidable for Player {
@@ -260,6 +265,9 @@ impl Collidable for Player {
                 }
             },
             CollisionType::CreatureC => {}
+            CollisionType::ItemC(item) => {
+
+            }
             _ => {}
         }
     }

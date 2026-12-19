@@ -1,4 +1,4 @@
-﻿use crate::game::map::position::{XGame, YGame};
+﻿use crate::{entity::item::Item, game::map::position::{XGame, YGame}};
 
 #[allow(dead_code)]
 #[derive(Clone, Copy)]
@@ -106,7 +106,7 @@ pub enum CollisionType {
     CreatureC,
     PlayerC,
     ProjectileC,
-    ItemC
+    ItemC(Item)
 }
 
 // Trying to connect the outer entity with its hitbox

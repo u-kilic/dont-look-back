@@ -1,16 +1,35 @@
-﻿use crate::{entity::hitbox::{Collidable, CollisionType, Hitbox}, game::map::position::{Position, YGame}, sprites::sprite_manager::{self, SpriteManager}};
+﻿use crate::{entity::hitbox::{Collidable, CollisionType::{self}, Hitbox, Side}, game::{level::Level, map::position::{Position, XGame, YGame}}};
 
 const ITEM_FALL_SPEED:YGame = 40.0; // I presume this needs no accelaration or variety between items
+const ITEM_DROP_WIDTH:XGame = 64.0;
+const ITEM_DROP_LENGTH:YGame = 64.0;
 
 #[allow(dead_code)]
-pub struct Item {
+pub struct ItemDrop {
     //sprite: SpriteManager
     hitbox: Hitbox,
-    item_effect: fn(), //this gets triggered on player's end
-    position: Position
+    position: Position,
+    item_type: Item
 }
 
-impl Collidable for Item {
+#[allow(dead_code)]
+#[derive(Debug, Clone, Copy)]
+pub enum Item {
+    HealthPotion,
+    Note,
+}
+
+impl ItemDrop {
+    pub fn new(x:XGame, y:YGame, item_type: Item) -> Self {
+        ItemDrop {
+            hitbox: Hitbox::new(x, x + ITEM_DROP_WIDTH, y, y + ITEM_DROP_LENGTH),
+            position: Position::new(x, y),
+            item_type
+        }
+    }
+}
+
+impl Collidable for ItemDrop {
     fn get_hitbox(&self) -> &Hitbox {
         &self.hitbox
     }
@@ -20,7 +39,7 @@ impl Collidable for Item {
     }
 
     fn collision_type(&self) -> super::hitbox::CollisionType {
-        CollisionType::ItemC // this needs to be expanded based on what item you get, either each item gets a different Enum value or the ItemC enum stores a function for its effect on the player
+        CollisionType::ItemC(self.item_type)
     }
 
     fn is_moving(&self) -> bool {
@@ -28,6 +47,30 @@ impl Collidable for Item {
     }
 
     fn on_collision(&mut self, collider: super::hitbox::CollisionType, direction: super::hitbox::Side) {
-        
+        match collider {
+            CollisionType::PlayerC => {
+                // TODO: this needs to be able to destroy itself somehow
+            }
+
+            CollisionType::TileC => {
+                match direction {
+                    Side::Up => {
+                        // TODO: stay on ground
+                    }
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+#[allow(dead_code)]
+pub fn use_item(item:Item, level:&mut Level) { // I haven't yet figured out what needs to be input
+    match item {
+        Item::HealthPotion => {
+            level.player.update_health(1);
+        }
+        Item::Note => {}
     }
 }
