@@ -9,22 +9,26 @@ pub struct ItemDrop {
     //sprite: SpriteManager
     hitbox: Hitbox,
     position: Position,
-    item_type: Item
+    item_type: Item,
+    pub destroyed: bool,
 }
 
 #[allow(dead_code)]
 #[derive(Debug, Clone, Copy)]
-pub enum Item {
+pub enum Item { // Item contains both things that can be used later and things that immediately trigger on pickup right now
     HealthPotion,
     Note,
+    GravPotion,
 }
 
+#[allow(dead_code)]
 impl ItemDrop {
     pub fn new(x:XGame, y:YGame, item_type: Item) -> Self {
         ItemDrop {
             hitbox: Hitbox::new(x, x + ITEM_DROP_WIDTH, y, y + ITEM_DROP_LENGTH),
             position: Position::new(x, y),
-            item_type
+            item_type: item_type,
+            destroyed: false
         }
     }
 }
@@ -52,7 +56,7 @@ impl Collidable for ItemDrop {
                 // TODO: this needs to be able to destroy itself somehow
             }
 
-            CollisionType::TileC => {
+            CollisionType::TileC(_) => {
                 match direction {
                     Side::Up => {
                         // TODO: stay on ground
@@ -66,11 +70,11 @@ impl Collidable for ItemDrop {
 }
 
 #[allow(dead_code)]
-pub fn use_item(item:Item, level:&mut Level) { // I haven't yet figured out what needs to be input
+pub fn use_item(item:Item, level:&mut Level) {
     match item {
         Item::HealthPotion => {
-            level.player.update_health(1);
+            level.player.update_health(1); // V: is this an inventory potion? how does inventory work?
         }
-        Item::Note => {}
+        _ => {}
     }
 }

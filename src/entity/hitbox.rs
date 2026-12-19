@@ -102,7 +102,7 @@ impl Side {
 #[allow(dead_code)]
 #[derive(Debug, Clone, Copy)]
 pub enum CollisionType {
-    TileC,
+    TileC(f32), // (f32) either XGame or YGame, I could make it a union but eh
     CreatureC,
     PlayerC,
     ProjectileC,
@@ -148,7 +148,7 @@ fn check_collision(
     ))
 }
 
-// written with the expectation that items that don't move can't cause a collision, only be collided into.
+// written with the expectation that entities that don't move can't cause a collision, only be collided into.
 // movers gives the index of the entities that will then be checked against all entities in general.
 fn check_collisions(movers: &[usize], entities: &[Box<dyn Collidable>]) -> Vec<CollisionData> {
     let mut collisions: Vec<CollisionData> = Vec::new();
@@ -159,7 +159,7 @@ fn check_collisions(movers: &[usize], entities: &[Box<dyn Collidable>]) -> Vec<C
             .expect("Vec couldn't find its own index? Vec must've changed before operation somehow")
             .as_ref();
         for (i2, c2) in entities.iter().enumerate() {
-            let c2 = c2.as_ref();
+            let c2: &dyn Collidable = c2.as_ref();
             // an entity can't collide with itself
             if i1 == i2 {
                 continue;

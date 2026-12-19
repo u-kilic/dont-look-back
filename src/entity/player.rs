@@ -1,6 +1,5 @@
 use crate::{
-    entity::hitbox::{Collidable, CollisionType, Hitbox, Side},
-    game::map::position::{Position, XGame, YGame},
+    entity::{hitbox::{Collidable, CollisionType, Hitbox, Side}, item::Item}, game::map::position::{Position, XGame, YGame},
 };
 use super::item::ItemDrop;
 
@@ -15,6 +14,8 @@ use crate::input::input_manager::{
     HorizontalDirection,
 };
 
+const MAX_HP:i8 = 3;
+
 #[derive(PartialEq)]
 pub enum State {
     OnGround,
@@ -28,6 +29,7 @@ pub struct Player {
     //pub sprites: SpriteManager,
     hitbox: Hitbox,
     health: i8,
+    notes: i8,
     current_item: Option<ItemDrop>,
 
     state: State,
@@ -49,6 +51,7 @@ pub struct Player {
     facing_right: bool,
     //coyote_timer
     //jump_buffer_timer
+    destroyed: bool
 }
 
 #[allow(dead_code)]
@@ -58,6 +61,7 @@ impl Player {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
+            notes: 0,
             current_item: None,
             state: State::InAir,
             position: Position::new(0.0, 0.0),
@@ -72,6 +76,7 @@ impl Player {
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
             gravity: 3.0,
             facing_right: true,
+            destroyed:false
         }
     }
 
@@ -80,6 +85,7 @@ impl Player {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
+            notes: 0,
             current_item: None,
             state: State::InAir,
             position: spawn,
@@ -94,6 +100,7 @@ impl Player {
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
             gravity,
             facing_right: true,
+            destroyed:false
         }
     }
 
@@ -230,8 +237,10 @@ impl Player {
     }
 
     pub fn update_health(&mut self, delta_hp:i8) {
-        self.health += delta_hp;
-        // TODO: add check for death
+        self.health = (self.health + delta_hp).clamp(0, MAX_HP);
+        if self.health <= 0 {
+            // TODO: add check for death
+        }
     }
 }
 
@@ -250,7 +259,7 @@ impl Collidable for Player {
 
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
-            CollisionType::TileC => match direction {
+            CollisionType::TileC(_) => match direction {
                 Side::Down => {
                     self.vy = self.vy.min(0.0);
                 }
@@ -266,7 +275,11 @@ impl Collidable for Player {
             },
             CollisionType::CreatureC => {}
             CollisionType::ItemC(item) => {
-
+                match item {
+                    Item::Note => {},
+                    Item::HealthPotion => {self.update_health(3);}
+                    _ => {},
+                }
             }
             _ => {}
         }

@@ -4,3 +4,4 @@ pub mod movement;
 pub mod player;
 pub mod projectile;
 pub mod item;
+pub mod destroyable;

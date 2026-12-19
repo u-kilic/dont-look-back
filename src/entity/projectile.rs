@@ -1,17 +1,13 @@
-use crate::entity::creature::Creature;
-use crate::entity::hitbox::Side;
-use crate::entity::hitbox::{Collidable, CollisionType, Hitbox};
-use crate::entity::player::Player;
+use crate::entity::destroyable::Destroyable;
+use crate::entity::hitbox::{Collidable, CollisionType, Hitbox, Side};
 use crate::sprites::sprite_manager::SpriteManager;
-
 #[allow(dead_code)]
 #[derive(Clone)]
 pub struct Projectile {
     pub hitbox: Hitbox,
     pub sprite: SpriteManager,
     hits_player: bool,
-    creature_effect: fn(crea: Creature), // should probably be changed
-    player_effect: fn(pl: Player),
+    destroyed:bool
 }
 
 impl Collidable for Projectile {
@@ -28,9 +24,38 @@ impl Collidable for Projectile {
     }
 
     #[allow(unused_variables)]
-    fn on_collision(&mut self, collider: CollisionType, direction: Side) {}
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+        match collider {
+            CollisionType::PlayerC => {
+                if self.hits_player {
+                    self.destroy();
+                }
+            }
+            CollisionType::CreatureC => {
+                if !self.hits_player {
+                    self.destroy();
+                }
+            }
+            CollisionType::TileC(_) => {
+                self.destroy();
+            }
+            _ => {}
+        }
+    }
 
     fn is_moving(&self) -> bool {
         true
+    }
+}
+
+impl Destroyable for Projectile {
+    fn is_destroyed(&self) -> bool {
+        self.destroyed
+    }
+    fn on_destroy(&self) {
+        // explosion anim or something?
+    }
+    fn set_destroy(&mut self, b:bool) {
+        self.destroyed = b;
     }
 }
