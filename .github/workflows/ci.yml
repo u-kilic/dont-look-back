@@ -1,0 +1,2 @@
+chmod +x .githooks/pre-commit
+git update-index --chmod=+x .githooks/pre-commit
