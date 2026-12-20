@@ -11,29 +11,11 @@ pub trait Destroyable {
 }
 
 #[allow(dead_code)]
-pub fn remove_all_destroyables(v:&mut Vec<impl Destroyable>) {
-    let mut remove:Vec<usize> = Vec::new();
-    for (i, d) in v.iter().enumerate() {
-        if d.is_destroyed() {
-            remove.push(i);
-        }
-    }
-
-    for i in remove {
-        v.remove(i);
-    }
+pub fn remove_all_destroyed(v:&mut Vec<impl Destroyable>) {
+    v.retain(|x| !x.is_destroyed());
 }
 
 #[allow(dead_code)]
-pub fn remove_all_destroyables_dyn(v:&mut Vec<Box<dyn Destroyable>>) {
-    let mut remove:Vec<usize> = Vec::new();
-    for (i, d) in v.iter().enumerate() {
-        if d.is_destroyed() {
-            remove.push(i);
-        }
-    }
-
-    for i in remove {
-        v.remove(i);
-    }
+pub fn remove_all_destroyed_dyn(v:&mut Vec<Box<dyn Destroyable>>) {
+    v.retain(|x| !x.is_destroyed());
 }

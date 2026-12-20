@@ -1,4 +1,4 @@
-﻿use crate::{entity::hitbox::{Collidable, CollisionType::{self}, Hitbox, Side}, game::{level::Level, map::position::{Position, XGame, YGame}}};
+﻿use crate::{entity::{destroyable::Destroyable, hitbox::{Collidable, CollisionType::{self}, Hitbox, Side}}, game::{level::Level, map::position::{Position, XGame, YGame}}};
 
 const ITEM_FALL_SPEED:YGame = 40.0; // I presume this needs no accelaration or variety between items
 const ITEM_DROP_WIDTH:XGame = 64.0;
@@ -10,13 +10,13 @@ pub struct ItemDrop {
     hitbox: Hitbox,
     position: Position,
     item_type: Item,
-    pub destroyed: bool,
+    destroyed: bool,
 }
 
 #[allow(dead_code)]
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Item { // Item contains both things that can be used later and things that immediately trigger on pickup right now
-    HealthPotion,
+    HealthHeart,
     Note,
     GravPotion,
 }
@@ -53,7 +53,7 @@ impl Collidable for ItemDrop {
     fn on_collision(&mut self, collider: super::hitbox::CollisionType, direction: super::hitbox::Side) {
         match collider {
             CollisionType::PlayerC => {
-                // TODO: this needs to be able to destroy itself somehow
+                self.destroy();
             }
 
             CollisionType::TileC(_) => {
@@ -72,9 +72,23 @@ impl Collidable for ItemDrop {
 #[allow(dead_code)]
 pub fn use_item(item:Item, level:&mut Level) {
     match item {
-        Item::HealthPotion => {
+        Item::HealthHeart => {
             level.player.update_health(1); // V: is this an inventory potion? how does inventory work?
         }
         _ => {}
+    }
+}
+
+impl Destroyable for ItemDrop {
+    fn is_destroyed(&self) -> bool {
+        self.destroyed
+    }
+
+    fn on_destroy(&self) {
+        
+    }
+
+    fn set_destroy(&mut self, b:bool) {
+        self.destroyed = true;
     }
 }
