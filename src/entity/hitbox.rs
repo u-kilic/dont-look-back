@@ -1,4 +1,7 @@
-﻿use crate::{entity::item::Item, game::map::position::{XGame, YGame}};
+use crate::{
+    entity::item::Item,
+    game::map::position::{XGame, YGame},
+};
 
 #[allow(dead_code)]
 #[derive(Clone, Copy)]
@@ -22,20 +25,18 @@ impl Hitbox {
     }
 
     fn collides_with(self: &Hitbox, h: &Hitbox) -> bool {
-        self.x_min < h.x_max && self.x_max > h.x_min &&
-        self.y_min < h.y_max && self.y_max > h.y_min
+        self.x_min < h.x_max && self.x_max > h.x_min && self.y_min < h.y_max && self.y_max > h.y_min
     }
 
     fn collision_from(self: &Hitbox, h: &Hitbox) -> Option<Side> {
         if !self.collides_with(h) {
             return None;
-        }
-        else {
+        } else {
             let a: [(Side, f32); 4] = [
-                (Side::Left,  self.x_max - h.x_min),
+                (Side::Left, self.x_max - h.x_min),
                 (Side::Right, h.x_max - self.x_min),
-                (Side::Up,    self.y_max - h.y_min),
-                (Side::Down,  h.y_max - self.y_min),
+                (Side::Up, self.y_max - h.y_min),
+                (Side::Down, h.y_max - self.y_min),
             ];
             a.into_iter().min_by(|a, b| a.1.total_cmp(&b.1));
         }
@@ -51,7 +52,7 @@ impl Hitbox {
 }
 
 #[allow(dead_code)]
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Side {
     Left,
     Right,
@@ -77,7 +78,7 @@ pub enum CollisionType {
     CreatureC,
     PlayerC,
     ProjectileC,
-    ItemC(Item)
+    ItemC(Item),
 }
 
 // Trying to connect the outer entity with its hitbox

@@ -1,9 +1,13 @@
-use std::collections::{HashMap, hash_map};
+use std::collections::HashMap;
 
-use crate::{
-    entity::{hitbox::{Collidable, CollisionType, Hitbox, Side}, item::Item}, game::map::position::{Position, XGame, YGame},
-};
 use super::item::ItemDrop;
+use crate::{
+    entity::{
+        hitbox::{Collidable, CollisionType, Hitbox, Side},
+        item::Item,
+    },
+    game::map::position::{Position, XGame, YGame},
+};
 
 use ggez::{
     Context, GameResult,
@@ -16,7 +20,7 @@ use crate::input::input_manager::{
     HorizontalDirection,
 };
 
-const MAX_HP:i8 = 3;
+const MAX_HP: i8 = 3;
 
 #[derive(PartialEq)]
 pub enum State {
@@ -54,15 +58,15 @@ pub struct Player {
     //coyote_timer
     //jump_buffer_timer
     destroyed: bool,
-    inventory: HashMap<Item, i8>,
+    pub inventory: HashMap<Item, i8>,
 }
 
 #[allow(dead_code)]
 impl Player {
     pub fn new() -> Self {
-        let mut inv:HashMap<Item, i8> = HashMap::with_capacity(4);
+        let mut inv: HashMap<Item, i8> = HashMap::with_capacity(4);
         inv.insert(Item::GravPotion, 0);
-        
+
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
@@ -82,15 +86,15 @@ impl Player {
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
             gravity: 3.0,
             facing_right: true,
-            destroyed:false,
+            destroyed: false,
             inventory: inv,
         }
     }
 
     pub fn spawn_new(spawn: Position, gravity: f32) -> Self {
-        let mut inv:HashMap<Item, i8> = HashMap::with_capacity(4);
+        let mut inv: HashMap<Item, i8> = HashMap::with_capacity(4);
         inv.insert(Item::GravPotion, 0);
-        
+
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
@@ -110,8 +114,8 @@ impl Player {
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
             gravity,
             facing_right: true,
-            destroyed:false,
-            inventory:inv,
+            destroyed: false,
+            inventory: inv,
         }
     }
 
@@ -247,7 +251,7 @@ impl Player {
         }
     }
 
-    pub fn update_health(&mut self, delta_hp:i8) {
+    pub fn update_health(&mut self, delta_hp: i8) {
         self.health = (self.health + delta_hp).clamp(0, MAX_HP);
         if self.health <= 0 {
             // TODO: add check for death
@@ -270,7 +274,7 @@ impl Collidable for Player {
 
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
-            CollisionType::TileC(border) => match direction {
+            CollisionType::TileC(_) => match direction {
                 Side::Down => {
                     self.vy = self.vy.min(0.0);
                 }
@@ -285,13 +289,14 @@ impl Collidable for Player {
                 }
             },
             CollisionType::CreatureC => {}
-            CollisionType::ItemC(item) => {
-                match item {
-                    Item::Note => {}
-                    Item::HealthHeart => {self.update_health(3);}
-                    _ => {}
+            CollisionType::ItemC(item) => match item {
+                Item::Note => {}
+                Item::HealthHeart => {
+                    self.update_health(3);
                 }
-            }
+                Item::GravPotion => {}
+                _ => {}
+            },
             _ => {}
         }
     }

@@ -7,7 +7,7 @@ pub struct Projectile {
     pub hitbox: Hitbox,
     pub sprite: SpriteManager,
     hits_player: bool,
-    destroyed:bool
+    destroyed: bool,
 }
 
 impl Collidable for Projectile {
@@ -55,7 +55,7 @@ impl Destroyable for Projectile {
     fn on_destroy(&self) {
         // explosion anim or something?
     }
-    fn set_destroy(&mut self, b:bool) {
+    fn set_destroy(&mut self, b: bool) {
         self.destroyed = b;
     }
 }
