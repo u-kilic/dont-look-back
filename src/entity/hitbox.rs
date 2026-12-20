@@ -21,54 +21,25 @@ impl Hitbox {
         }
     }
 
-    fn collision_from_left(self: &Hitbox, h: &Hitbox) -> bool {
-        self.x_max >= h.x_min && // self is to the left of h
-        self.x_min < h.x_max &&
-        (self.y_max > h.y_min || // at least some overlap in y-axis
-        self.y_min < h.y_max)
-    }
-
-    fn collision_from_right(self: &Hitbox, h: &Hitbox) -> bool {
-        // self is to the right of h, at least some overlap in y-axis
-        self.x_max > h.x_min && // self is to the right of h
-        self.x_min <= h.x_max && // maybe a +- 1 is needed?
-        (self.y_max >= h.y_min || // at least some overlap in y-axis
-        self.y_min <= h.y_max)
-    }
-
-    fn collision_from_above(self: &Hitbox, h: &Hitbox) -> bool {
-        // self is above h, at least some overlap in x-axis
-        (self.x_max <= h.x_min || self.x_min >= h.x_max)
-            && self.y_max >= h.y_min
-            && self.y_min < h.y_max
-    }
-
-    fn collision_from_below(self: &Hitbox, h: &Hitbox) -> bool {
-        // self is below h, at least some overlap in x-axis
-        (self.x_max <= h.x_min || self.x_min >= h.x_max)
-            && self.y_max <= h.y_min
-            && self.y_min > h.y_max
-    }
-
     fn collides_with(self: &Hitbox, h: &Hitbox) -> bool {
-        self.collision_from_below(h)
-            || self.collision_from_above(h)
-            || self.collision_from_left(h)
-            || self.collision_from_right(h)
+        self.x_min < h.x_max && self.x_max > h.x_min &&
+        self.y_min < h.y_max && self.y_max > h.y_min
     }
 
     fn collision_from(self: &Hitbox, h: &Hitbox) -> Option<Side> {
-        if self.collision_from_below(h) {
-            Some(Side::Down)
-        } else if self.collision_from_above(h) {
-            Some(Side::Up)
-        } else if self.collision_from_left(h) {
-            Some(Side::Left)
-        } else if self.collision_from_right(h) {
-            Some(Side::Right)
-        } else {
-            None
+        if !self.collides_with(h) {
+            return None;
         }
+        else {
+            let a: [(Side, f32); 4] = [
+                (Side::Left,  self.x_max - h.x_min),
+                (Side::Right, h.x_max - self.x_min),
+                (Side::Up,    self.y_max - h.y_min),
+                (Side::Down,  h.y_max - self.y_min),
+            ];
+            a.into_iter().min_by(|a, b| a.1.total_cmp(&b.1));
+        }
+        None
     }
 
     fn move_hitbox(self: &mut Hitbox, x_offset: XGame, y_offset: YGame) {
