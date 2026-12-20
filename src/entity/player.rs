@@ -1,3 +1,5 @@
+use std::collections::{HashMap, hash_map};
+
 use crate::{
     entity::{hitbox::{Collidable, CollisionType, Hitbox, Side}, item::Item}, game::map::position::{Position, XGame, YGame},
 };
@@ -51,12 +53,16 @@ pub struct Player {
     facing_right: bool,
     //coyote_timer
     //jump_buffer_timer
-    destroyed: bool
+    destroyed: bool,
+    inventory: HashMap<Item, i8>,
 }
 
 #[allow(dead_code)]
 impl Player {
     pub fn new() -> Self {
+        let mut inv:HashMap<Item, i8> = HashMap::with_capacity(4);
+        inv.insert(Item::GravPotion, 0);
+        
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
@@ -76,11 +82,15 @@ impl Player {
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
             gravity: 3.0,
             facing_right: true,
-            destroyed:false
+            destroyed:false,
+            inventory: inv,
         }
     }
 
     pub fn spawn_new(spawn: Position, gravity: f32) -> Self {
+        let mut inv:HashMap<Item, i8> = HashMap::with_capacity(4);
+        inv.insert(Item::GravPotion, 0);
+        
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
@@ -100,7 +110,8 @@ impl Player {
             friction: 5.0, //acc and friction should be 25 to 50 percent of max speed
             gravity,
             facing_right: true,
-            destroyed:false
+            destroyed:false,
+            inventory:inv,
         }
     }
 
@@ -259,7 +270,7 @@ impl Collidable for Player {
 
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
-            CollisionType::TileC(_) => match direction {
+            CollisionType::TileC(border) => match direction {
                 Side::Down => {
                     self.vy = self.vy.min(0.0);
                 }
@@ -276,9 +287,9 @@ impl Collidable for Player {
             CollisionType::CreatureC => {}
             CollisionType::ItemC(item) => {
                 match item {
-                    Item::Note => {},
-                    Item::HealthPotion => {self.update_health(3);}
-                    _ => {},
+                    Item::Note => {}
+                    Item::HealthHeart => {self.update_health(3);}
+                    _ => {}
                 }
             }
             _ => {}
