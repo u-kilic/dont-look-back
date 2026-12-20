@@ -8,8 +8,8 @@ echo "Running pre-commit checks..."
 
 # Run rustfmt, Rust's formatter.
 echo "    Checking formatting:"
-cargo fmt --all 
-#cargo fmt --all -- --check
+#cargo fmt --all 
+cargo fmt --all -- --check
 
 # Run clippy, Rust's linter and static analysis tool.
 echo "    Running clippy:"
