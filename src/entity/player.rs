@@ -274,9 +274,10 @@ impl Collidable for Player {
 
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
-            CollisionType::TileC(_) => match direction {
+            CollisionType::TileC(edge) => match direction {
                 Side::Down => {
                     self.vy = self.vy.min(0.0);
+                    self.position.move_by(0.0, self.position.x() + self.width - edge);
                 }
                 Side::Up => {
                     self.vy = self.vy.max(0.0);
@@ -288,7 +289,9 @@ impl Collidable for Player {
                     self.vx = self.vx.max(0.0);
                 }
             },
-            CollisionType::CreatureC => {}
+            CollisionType::CreatureC => {
+                //TODO damage, invulnerability frames, also death
+            }
             CollisionType::ItemC(item) => match item {
                 Item::Note => {}
                 Item::HealthHeart => {

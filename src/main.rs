@@ -17,6 +17,7 @@ use crate::game::level::TestLevel;
 use crate::game::map::coordinate_system::print_maps;
 use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
+use crate::game::user_info::UserInfo;
 use crate::input::input_manager::*;
 
 fn main() {
@@ -38,6 +39,7 @@ struct Game {
     input_manager: InputManager,
     gamestate: GameState,
     current_level: TestLevel,
+    user_info: UserInfo,
 }
 
 impl Game {
@@ -52,7 +54,12 @@ impl Game {
                     finish_line: 500.0,
                 },
             ),
+            user_info: UserInfo::new()
         }
+    }
+
+    pub fn add_coin(&mut self) {
+        self.user_info.add_coin();
     }
 }
 

@@ -38,12 +38,12 @@ impl Hitbox {
                 (Side::Up, self.y_max - h.y_min),
                 (Side::Down, h.y_max - self.y_min),
             ];
-            a.into_iter().min_by(|a, b| a.1.total_cmp(&b.1));
+            a.into_iter().min_by(|a, b| a.1.total_cmp(&b.1)); // returns the Side with the lowest distance from the "surface"
         }
         None
     }
 
-    fn move_hitbox(self: &mut Hitbox, x_offset: XGame, y_offset: YGame) {
+    pub fn move_hitbox(self: &mut Hitbox, x_offset: XGame, y_offset: YGame) {
         self.x_max += x_offset;
         self.x_min += x_offset;
         self.y_max += y_offset;
