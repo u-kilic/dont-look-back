@@ -12,6 +12,7 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
+use crate::entity::hitbox::{CollisionData, CollisionType};
 use crate::game::gamestate::GameState::{self, *};
 use crate::game::level::TestLevel;
 use crate::game::map::coordinate_system::print_maps;
@@ -57,10 +58,6 @@ impl Game {
             user_info: UserInfo::new()
         }
     }
-
-    pub fn add_coin(&mut self) {
-        self.user_info.add_coin();
-    }
 }
 
 impl ggez::event::EventHandler for Game {
@@ -81,6 +78,7 @@ impl ggez::event::EventHandler for Game {
         if let PhysicalKey::Code(key) = input.event.physical_key {
             self.input_manager.handle_key_up(key);
         }
+        self.user_info.add_coin(); // temp
 
         Ok(())
     }
@@ -101,16 +99,14 @@ impl ggez::event::EventHandler for Game {
             .player
             .update(window_height, window_width, &self.input_manager);
 
-        //has to stand at the end of update
-        self.input_manager.end_update();
-
-        if self
-            .current_level
-            .spawn_end_point
-            .reached_finish_line(self.current_level.player.position())
-        {
+        let collisions:Vec<CollisionData> = Vec::new();
+        if let playerc = collisions.get(1) &&  // Temporary fix/idea holder, collision should be broken down into collisions between specific things
+                playerc.is_some_and(|x| x.collided_with == CollisionType::WinboxC) {
             self.gamestate = WonLevel;
         }
+
+        //has to stand at the end of update
+        self.input_manager.end_update();
 
         Ok(())
     }
@@ -132,4 +128,9 @@ impl ggez::event::EventHandler for Game {
             }
         }
     }
+}
+
+#[allow(dead_code)]
+fn resolve_collisions_for_game(_v:Vec<&CollisionData>) {
+    unimplemented!()
 }

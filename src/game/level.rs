@@ -1,8 +1,7 @@
 use ggez::graphics::Image;
 
 use crate::{
-    entity::{creature::Creature, player::Player},
-    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+    entity::{creature::Creature, hitbox::Hitbox, player::Player}, game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
 };
 
 #[allow(dead_code)]
@@ -17,6 +16,7 @@ pub struct Level {
     pub gravity: f32, // a multiplier on normal gravity, default 1
     pub background: Image,
     pub spawn_end_point: PositionSpawnEnd,
+    pub winbox: Hitbox
 }
 
 #[allow(dead_code)]
@@ -25,6 +25,7 @@ pub struct TestLevel {
     pub player: Player,
     pub gravity: f32, // a multiplier on normal gravity, default 1
     pub spawn_end_point: PositionSpawnEnd,
+    pub winbox: Hitbox
 }
 
 impl TestLevel {
@@ -33,6 +34,7 @@ impl TestLevel {
             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
             gravity,
             spawn_end_point,
+            winbox: Hitbox::new(50.0, 50.0, 50.0, 50.0)
         }
     }
 }
@@ -46,6 +48,7 @@ impl Level {
         gravity: f32,
         background: Image,
         spawn_end_point: PositionSpawnEnd,
+        winbox: Hitbox
     ) -> Self {
         Level {
             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
@@ -55,6 +58,7 @@ impl Level {
             gravity,
             background,
             spawn_end_point,
+            winbox
         }
     }
 }

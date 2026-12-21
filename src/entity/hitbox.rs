@@ -1,4 +1,4 @@
-use crate::{
+﻿use crate::{
     entity::item::Item,
     game::map::position::{XGame, YGame},
 };
@@ -72,13 +72,14 @@ impl Side {
 }
 
 #[allow(dead_code)]
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum CollisionType {
     TileC(f32), // (f32) either XGame or YGame, I could make it a union but eh
     CreatureC,
     PlayerC,
     ProjectileC,
     ItemC(Item),
+    WinboxC,
 }
 
 // Trying to connect the outer entity with its hitbox
@@ -93,10 +94,11 @@ pub trait Collidable {
     fn is_moving(&self) -> bool;
 }
 
-struct CollisionData {
-    subject_index: usize,
-    direction: Side,
-    collided_with: CollisionType,
+#[derive(Clone, Copy)]
+pub struct CollisionData {
+    pub subject_index: usize,
+    pub direction: Side,
+    pub collided_with: CollisionType,
 }
 
 fn check_collision(
