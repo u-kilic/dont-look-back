@@ -40,6 +40,7 @@ struct Game {
     input_manager: InputManager,
     current_level: TestLevel,
     gamestate: GameState,
+    #[allow(dead_code)] // for now, until the level has a tile map
     render: Render,
 }
 

@@ -1,9 +1,8 @@
+use crate::game::map::position::{Position, XGame, YGame};
 use crate::game::map::tile::*;
 use crate::game::map::tile_map::TileMap;
-use crate::game::map::position::{Position, XGame, YGame};
 use ggez::graphics::{Canvas, Color, DrawMode, DrawParam, Mesh, Rect};
 use ggez::{Context, GameError};
-
 
 pub const TILE_SIZE: f32 = 50.0;
 
@@ -16,6 +15,7 @@ pub const TILE_SIZE: f32 = 50.0;
 // player struct for testing purposes, will be removed later
 
 #[derive(Clone, Copy)]
+#[allow(dead_code)] // for now, until the level has a tile map
 enum TileSprite {
     Ground,
     Stone,
@@ -24,10 +24,12 @@ enum TileSprite {
     MysteryBox,
 }
 
+#[allow(dead_code)] // for now, until the level has a tile map
 pub struct Render {
     tile_mesh: Mesh, //MESH FOR NOW, will be replaced with textures later possibly
 }
 
+#[allow(dead_code)] // for now, until the level has a tile map
 impl Render {
     pub fn new(ctx: &Context) -> Result<Self, GameError> {
         let tile_mesh = Mesh::new_rectangle(
@@ -84,6 +86,9 @@ impl Render {
             TileSprite::SandStone => Color::new(0.9, 0.8, 0.5, 1.0),
             TileSprite::MysteryBox => Color::new(1.0, 0.8, 0.0, 1.0),
         };
-        canvas.draw(&self.tile_mesh, DrawParam::default().dest([pos.x() as f32, pos.y() as f32]).color(color));
+        canvas.draw(
+            &self.tile_mesh,
+            DrawParam::default().dest([pos.x(), pos.y()]).color(color),
+        );
     }
 }
