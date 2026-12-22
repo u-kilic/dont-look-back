@@ -25,6 +25,10 @@ impl Position {
         self.y
     }
 
+    pub fn pos_arr(&self) -> [f32; 2] {
+        [self.x, self.y]
+    }
+
     pub fn set_x(&mut self, x: XGame) {
         self.x = x;
     }
