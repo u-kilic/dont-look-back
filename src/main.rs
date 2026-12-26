@@ -9,10 +9,9 @@ use ggez::{event, graphics, input::keyboard::KeyInput, winit::keyboard::Physical
 
 use crate::game::gamestate::GameState::{self, *};
 use crate::game::level::{DEFAULT_GRAVITY, Level};
-use crate::game::map::coordinate_system::print_maps;
 use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
-use crate::game::map::tile_map::read_file_to_tile_map;
+use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
 use crate::input::input_manager::InputManager;
 use crate::render::render::Render;
 
