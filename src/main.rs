@@ -3,6 +3,7 @@ mod game;
 mod input;
 mod menu;
 mod sprites;
+//mod render;
 
 use ggez::{Context, ContextBuilder, GameResult, conf};
 use ggez::{event, graphics, input::keyboard::KeyInput, winit::keyboard::PhysicalKey};
@@ -12,8 +13,10 @@ use crate::game::level::Level;
 use crate::game::map::coordinate_system::print_maps;
 use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
+use crate::game::map::tile_map::read_file_to_tile_map;
 use crate::input::input_manager::InputManager;
 use crate::menu::menu_handler::Menu;
+//use crate::render::render::Render;
 
 fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
@@ -25,11 +28,11 @@ fn main() -> GameResult {
                 .resizable(true),
         );
 
-    let (ctx, event_loop) = cb.build().unwrap();
+    let (ctx, event_loop) = cb.build()?;
 
-    let game = Game::new();
+    let state = Game::new(&ctx)?;
 
-    let _ = event::run(ctx, event_loop, game);
+    event::run(ctx, event_loop, state)
 
     // let mut game_state = GameState::MainMenu;
 
@@ -146,7 +149,6 @@ fn main() -> GameResult {
     //         return Err(Box::new(e));
     //     }
     // }
-    Ok(())
 }
 
 #[allow(dead_code)]
@@ -162,22 +164,27 @@ struct Game {
     menu_manager: Menu,
     gamestate: GameState,
     current_level: Level,
+    //render: Render,
 }
 
+#[allow(unused_variables)]
 impl Game {
-    pub fn new() -> Self {
-        Game {
+    pub fn new(ctx: &Context) -> GameResult<Self> {
+        Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
             menu_manager: Menu::new(),
             gamestate: Playing,
             current_level: Level::new(
+                read_file_to_tile_map("assets_maps/test_map.json")
+                    .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?,
                 1.0,
                 PositionSpawnEnd {
                     spawn_point: Position::new(100.0, 50.0),
                     finish_line: 500.0,
                 },
             ),
-        }
+            //render: Render::new(ctx)?,
+        })
     }
 }
 
@@ -220,7 +227,7 @@ impl ggez::event::EventHandler for Game {
             }
 
             GameState::Playing => {
-                self.current_level.update(ctx)?;
+                self.update_current_level(ctx)?;
             }
 
             GameState::GamePaused => {
@@ -252,11 +259,11 @@ impl ggez::event::EventHandler for Game {
             }
 
             GameState::Playing => {
-                self.current_level.draw(ctx, &mut canvas)?;
+                self.draw_current_level(ctx, &mut canvas)?;
             }
 
             GameState::GamePaused => {
-                self.current_level.draw(ctx, &mut canvas)?;
+                self.draw_current_level(ctx, &mut canvas)?;
                 self.draw_game_paused(ctx, &mut canvas)?;
             }
 
