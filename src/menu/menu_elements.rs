@@ -1,15 +1,16 @@
-use ggez::graphics::{self, Canvas, Color};
+use ggez::{
+    Context,
+    glam::Vec2,
+    graphics::{Color, Rect},
+};
 
-use crate::game::map::position::Position;
+use crate::game::map::position::RelativePosition;
 //use font8x8::{BASIC_FONTS, UnicodeFonts};
 
 #[allow(dead_code)]
 pub struct Button {
     text: String,
-    width: u64, // these should be relative to the screen size, but that means we need to come up with an abstract screen size to map the real screen size over to.
-    length: u64,
-    x: u64,
-    y: u64,
+    bounds: Rect,
 }
 
 #[allow(dead_code)]
@@ -23,15 +24,33 @@ pub const COL_BUTTON: Color = Color::new(0.969, 0.741, 0.949, 1.0);
 #[allow(dead_code)]
 pub const COL_BUTTON_HOVER: Color = Color::new(0.969, 0.741, 0.949, 1.0);
 
-#[allow(dead_code)]
-pub fn draw_text(canvas: &mut Canvas, text: &str, position: Position, size: f32, color: Color) {
-    let text = graphics::Text::new(graphics::TextFragment::new(text).scale(size));
+#[derive(Clone, Copy)]
+pub struct RelativeRect {
+    pub x: f32,
+    pub y: f32,
+    pub width: f32,
+    pub height: f32,
+}
 
-    canvas.draw(
-        &text,
-        graphics::DrawParam::default()
-            .dest(position.pos_arr())
-            .offset([0.5, 0.5])
-            .color(color),
-    );
+impl RelativeRect {
+    pub fn to_absolute(self, ctx: &Context) -> Rect {
+        let (w, h) = ctx.gfx.drawable_size();
+
+        Rect::new(self.x * w, self.y * h, self.width * w, self.height * h)
+    }
+
+    pub fn center(x: f32, y: f32, width: f32, height: f32) -> Self {
+        Self {
+            x: x - width / 2.0,
+            y: y - height / 2.0,
+            width,
+            height,
+        }
+    }
+}
+
+pub fn to_absolute(ctx: &Context, position: RelativePosition) -> Vec2 {
+    let (width, height) = ctx.gfx.drawable_size();
+
+    Vec2::new(width * position.x(), height * position.y())
 }

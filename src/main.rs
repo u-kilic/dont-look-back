@@ -13,6 +13,8 @@ use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
 use crate::input::input_manager::InputManager;
+use crate::menu::menu_definition::create_menus;
+use crate::menu::menu_handler::MenuManager;
 use crate::render::render::Render;
 
 fn main() -> GameResult {
@@ -41,6 +43,7 @@ struct Camera {
 
 struct Game {
     input_manager: InputManager,
+    menu: MenuManager,
     gamestate: GameState,
     current_level: Level,
     render: Render,
@@ -51,14 +54,15 @@ impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
         Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
-            gamestate: Playing,
+            menu: create_menus(),
+            gamestate: MainMenu,
             current_level: Level::new(
                 read_file_to_tile_map("assets_maps/test_map.json")
                     .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?,
                 DEFAULT_GRAVITY,
                 PositionSpawnEnd {
                     spawn_point: Position::new(100.0, 50.0),
-                    finish_line: 500.0,
+                    finish_line: 700.0,
                 },
             ),
             render: Render::new(ctx)?,
@@ -99,30 +103,27 @@ impl ggez::event::EventHandler for Game {
 
     #[allow(unused_variables)]
     fn update(&mut self, ctx: &mut Context) -> GameResult {
-        match self.gamestate {
-            GameState::MainMenu => {
-                self.update_main_menu(ctx)?;
-            }
+        let action = match self.gamestate {
+            GameState::MainMenu => self.menu.update_main_menu(ctx),
 
             GameState::Playing => {
                 self.update_current_level(ctx)?;
+                None
             }
 
-            GameState::GamePaused => {
-                self.update_game_paused(ctx)?;
-            }
+            GameState::GamePaused => self.menu.update_pause_menu(ctx),
 
-            GameState::GameOver => {
-                self.update_game_over(ctx)?;
-            }
+            GameState::GameOver => self.menu.update_game_over_menu(ctx),
 
-            GameState::WonLevel => {
-                self.update_won_level(ctx)?;
-            }
+            GameState::WonLevel => self.menu.update_won_menu(ctx),
 
             GameState::CutScene => {
                 // Cutscene update
+                None
             }
+        };
+        if let Some(action) = action {
+            self.handle_menu_action(ctx, action);
         }
 
         Ok(())
@@ -133,7 +134,7 @@ impl ggez::event::EventHandler for Game {
 
         match self.gamestate {
             GameState::MainMenu => {
-                self.draw_main_menu(ctx, &mut canvas)?;
+                self.menu.draw_main_menu(ctx, &mut canvas)?;
             }
 
             GameState::Playing => {
@@ -142,15 +143,15 @@ impl ggez::event::EventHandler for Game {
 
             GameState::GamePaused => {
                 self.draw_current_level(ctx, &mut canvas)?;
-                self.draw_game_paused(ctx, &mut canvas)?;
+                self.menu.draw_pause_menu(ctx, &mut canvas)?;
             }
 
             GameState::GameOver => {
-                self.draw_game_over(ctx, &mut canvas)?;
+                self.menu.draw_game_over_menu(ctx, &mut canvas)?;
             }
 
             GameState::WonLevel => {
-                self.draw_won_level(ctx, &mut canvas)?;
+                self.menu.draw_won_menu(ctx, &mut canvas)?;
             }
 
             GameState::CutScene => {

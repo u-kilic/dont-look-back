@@ -8,6 +8,8 @@ pub struct Position {
     y: YGame,
 }
 
+pub type RelativePosition = Position; // from 0.0 to 1.0
+
 #[allow(dead_code)]
 impl Position {
     pub fn new(x: XGame, y: YGame) -> Self {
