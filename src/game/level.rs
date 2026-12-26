@@ -9,8 +9,7 @@ use crate::{
     },
 };
 
-#[allow(dead_code)]
-const DEFAULT_GRAVITY: f32 = 1.0;
+pub const DEFAULT_GRAVITY: f32 = 1.0;
 
 #[allow(dead_code)]
 pub struct Level {
@@ -22,24 +21,6 @@ pub struct Level {
     //pub background: Image,
     pub spawn_end_point: PositionSpawnEnd,
 }
-
-// #[allow(dead_code)]
-// /// way simpler Level struct for early stages of the game
-// pub struct TestLevel {
-//     pub player: Player,
-//     pub gravity: f32, // a multiplier on normal gravity, default 1
-//     pub spawn_end_point: PositionSpawnEnd,
-// }
-
-// impl TestLevel {
-//     pub fn new(gravity: f32, spawn_end_point: PositionSpawnEnd) -> Self {
-//         TestLevel {
-//             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
-//             gravity,
-//             spawn_end_point,
-//         }
-//     }
-// }
 
 #[allow(dead_code)]
 impl Level {

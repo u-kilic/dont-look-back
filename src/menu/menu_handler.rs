@@ -2,19 +2,6 @@ use ggez::{Context, GameResult, graphics::Canvas};
 
 use crate::{Game, game::gamestate::GameState};
 
-#[allow(dead_code)]
-pub struct Menu {
-    was_mouse_down: bool,
-}
-
-impl Menu {
-    pub fn new() -> Self {
-        Self {
-            was_mouse_down: false,
-        }
-    }
-}
-
 impl Game {
     /// Updates the main menu and handles user interactions
     pub fn update_main_menu(&mut self, ctx: &mut Context) -> GameResult {
