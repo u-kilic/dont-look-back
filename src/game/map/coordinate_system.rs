@@ -1,54 +1,14 @@
 use crate::game::map::{
-    position::TilePosition,
     tile::{
         BreakableTile::MysteryLoot,
-        Tile::{self, Air, Breakable, Unbreakable},
+        Tile::{Air, Breakable, Unbreakable},
         TileDeco, UnbreakableTile,
     },
-    tile_map::{TILE_SIZE, TileMap, read_file_to_tile_map},
+    tile_map::{TileMap, read_file_to_tile_map},
 };
 
-#[allow(dead_code)]
-pub struct TileMapPosi {
-    pub width: u32,
-    pub height: u32,
-    pub p_tiles: Vec<(Tile, TilePosition)>,
-    pub p_tiles_deco: Vec<(TileDeco, TilePosition)>,
-}
-
-impl From<TileMap> for TileMapPosi {
-    fn from(map: TileMap) -> Self {
-        TileMapPosi {
-            width: map.width,
-            height: map.height,
-            p_tiles: vec_to_position_vec(map.tiles, map.width),
-            p_tiles_deco: vec_to_position_vec(map.tiles_deco, map.width),
-        }
-    }
-}
-
-fn vec_to_position_vec<T>(vector: Vec<T>, width: u32) -> Vec<(T, TilePosition)> {
-    let mut elem_in_row_count: u32 = 0;
-    let mut row_count: u32 = 0;
-    let mut posi_vec: Vec<(T, TilePosition)> = vec![];
-
-    for elem in vector {
-        let elem_position = TilePosition::new(elem_in_row_count * TILE_SIZE, row_count * TILE_SIZE);
-
-        posi_vec.push((elem, elem_position));
-
-        if elem_in_row_count == width - 1 {
-            elem_in_row_count = 0;
-            row_count += 1;
-        } else {
-            elem_in_row_count += 1;
-        }
-    }
-    posi_vec
-}
-
 pub fn print_maps(path_to_map: &str) {
-    let posi_map = match to_map_posi(path_to_map) {
+    let map: TileMap = match read_file_to_tile_map(path_to_map) {
         Ok(map) => map,
         Err(e) => {
             println!("Error while reading map: {e}");
@@ -66,11 +26,11 @@ pub fn print_maps(path_to_map: &str) {
 
     println!();
     print!("TILE MAP:");
-    for elem in posi_map.p_tiles {
-        if elem.1.x() == 0 {
-            println!()
+    for (i, tile) in map.tiles.iter().enumerate() {
+        if i % map.width as usize == 0 {
+            println!();
         }
-        match elem.0 {
+        match tile {
             Air => print!("."),
             Breakable {
                 tile_type: MysteryLoot(_loot_type),
@@ -87,11 +47,12 @@ pub fn print_maps(path_to_map: &str) {
     println!();
     println!();
     print!("TILE MAP DECO:");
-    for elem in posi_map.p_tiles_deco {
-        if elem.1.x() == 0 {
-            println!()
+    for (i, deco) in map.tiles_deco.iter().enumerate() {
+        if i % map.width as usize == 0 {
+            println!();
         }
-        match elem.0 {
+
+        match deco {
             TileDeco::AirDeco => print!("."),
             TileDeco::Ruins => print!("R"),
             TileDeco::Plant => print!("V"),
@@ -99,14 +60,4 @@ pub fn print_maps(path_to_map: &str) {
         }
     }
     println!();
-}
-
-pub fn to_map_posi(path_to_map: &str) -> Result<TileMapPosi, Box<dyn std::error::Error>> {
-    assert!(
-        std::path::Path::new("assets_maps/test_map.json").exists(),
-        "Map file not found!"
-    );
-    let read_map = read_file_to_tile_map(path_to_map)?;
-
-    Ok(TileMapPosi::from(read_map))
 }

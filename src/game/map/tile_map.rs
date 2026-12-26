@@ -1,9 +1,6 @@
 use crate::game::map::tile::{Tile, TileDeco};
 use serde::Deserialize;
 
-pub const TILE_SIZE: u32 = 16; // random number, we'll have to see what looks best
-//13 x 20 tiles could be a good minimum window
-
 #[derive(Deserialize)]
 pub struct TileMap {
     pub width: u32, //minimum: (screen width/tile_size)
