@@ -1,5 +1,6 @@
 use crate::entity::destroyable::Destroyable;
 use crate::entity::hitbox::{Collidable, CollisionType, Hitbox, Side};
+use crate::{Game, game};
 use crate::sprites::sprite_manager::SpriteManager;
 #[allow(dead_code)]
 #[derive(Clone)]
@@ -24,7 +25,7 @@ impl Collidable for Projectile {
     }
 
     #[allow(unused_variables)]
-    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+    fn on_collision(&mut self, collider: CollisionType, direction: Side, _game: &mut Game) {
         match collider {
             CollisionType::PlayerC => {
                 if self.hits_player {
@@ -41,10 +42,6 @@ impl Collidable for Projectile {
             }
             _ => {}
         }
-    }
-
-    fn is_moving(&self) -> bool {
-        true
     }
 }
 

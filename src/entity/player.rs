@@ -2,11 +2,10 @@ use std::collections::HashMap;
 
 use super::item::ItemDrop;
 use crate::{
-    entity::{
+    Game, entity::{
         hitbox::{Collidable, CollisionType, Hitbox, Side},
         item::Item,
-    },
-    game::map::position::{Position, XGame, YGame},
+    }, game::{self, map::position::{Position, XGame, YGame}},
 };
 
 use ggez::{
@@ -272,7 +271,7 @@ impl Collidable for Player {
         CollisionType::PlayerC
     }
 
-    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+    fn on_collision(&mut self, collider: CollisionType, direction: Side, _game: &mut Game) {
         match collider {
             CollisionType::TileC(edge) => match direction {
                 Side::Down => {
@@ -302,9 +301,5 @@ impl Collidable for Player {
             },
             _ => {}
         }
-    }
-
-    fn is_moving(&self) -> bool {
-        true
     }
 }
