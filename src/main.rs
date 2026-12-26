@@ -2,8 +2,7 @@ mod entity;
 mod game;
 mod input;
 mod menu;
-mod sprites;
-//mod render;
+mod render;
 
 use ggez::{Context, ContextBuilder, GameResult, conf};
 use ggez::{event, graphics, input::keyboard::KeyInput, winit::keyboard::PhysicalKey};
@@ -16,7 +15,7 @@ use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::game::map::tile_map::read_file_to_tile_map;
 use crate::input::input_manager::InputManager;
 use crate::menu::menu_handler::Menu;
-//use crate::render::render::Render;
+use crate::render::render::Render;
 
 fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
@@ -164,7 +163,7 @@ struct Game {
     menu_manager: Menu,
     gamestate: GameState,
     current_level: Level,
-    //render: Render,
+    render: Render,
 }
 
 #[allow(unused_variables)]
@@ -183,7 +182,7 @@ impl Game {
                     finish_line: 500.0,
                 },
             ),
-            //render: Render::new(ctx)?,
+            render: Render::new(ctx)?,
         })
     }
 }

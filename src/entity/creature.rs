@@ -3,7 +3,7 @@ use crate::{
         hitbox::Side,
         hitbox::{Collidable, CollisionType, Hitbox},
     },
-    sprites::sprite_manager::SpriteManager,
+    render::sprite_manager::SpriteManager,
 };
 
 #[allow(dead_code)]

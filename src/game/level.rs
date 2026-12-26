@@ -90,7 +90,7 @@ impl Game {
     /// Renders the current levelS
     pub fn draw_current_level(&mut self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
         // tiles first (bottom layer), then the player on top
-        // self.render.draw(canvas, &self.current_level.tile_map);
+        self.render.draw(canvas, &self.current_level.tile_map);
         let _ = self.current_level.player.draw(ctx, canvas);
         Ok(())
     }
