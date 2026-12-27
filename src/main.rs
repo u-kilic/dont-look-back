@@ -64,7 +64,9 @@ struct Game {
 #[allow(unused_variables)]
 impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
+
         Ok(Game {
+
             input_manager: InputManager::new("input/key_bindings.ron"),
             menu: create_menus(),
             gamestate: MainMenu,
