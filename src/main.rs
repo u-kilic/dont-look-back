@@ -23,31 +23,23 @@ fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14")
         .window_setup(conf::WindowSetup::default().title("Don't Look Back"))
-        .window_mode(
-            WindowMode {
-                width: 1280.0,
-                height: 720.0,
-                maximized: false,
-                fullscreen_type: FullscreenType::Windowed,
-                borderless: false,
-                min_width: 640.0,
-                max_width: 3840.0,
-                min_height: 360.0,
-                max_height: 2160.0,
-                resizable: true,
-                visible: true,
-                transparent: false,
-                resize_on_scale_factor_change: true,
-                logical_size: None,
-            },
-        );
+        .window_mode(WindowMode {
+            width: 1280.0,
+            height: 720.0,
+            maximized: false,
+            fullscreen_type: FullscreenType::Windowed,
+            borderless: false,
+            min_width: 640.0,
+            max_width: 3840.0,
+            min_height: 360.0,
+            max_height: 2160.0,
+            resizable: true,
+            visible: true,
+            transparent: false,
+            resize_on_scale_factor_change: true,
+            logical_size: None,
+        });
     let (ctx, event_loop) = cb.build()?;
-
-
-
-
-
-
 
     let state = Game::new(&ctx)?;
 
