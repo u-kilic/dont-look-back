@@ -55,7 +55,7 @@ impl Game {
                     finish_line: 500.0,
                 },
             ),
-            user_info: UserInfo::new()
+            user_info: UserInfo::new(),
         }
     }
 }
@@ -99,9 +99,10 @@ impl ggez::event::EventHandler for Game {
             .player
             .update(window_height, window_width, &self.input_manager);
 
-        let collisions:Vec<CollisionData> = Vec::new();
+        let collisions: Vec<CollisionData> = Vec::new();
         if let playerc = collisions.get(1) &&  // Temporary fix/idea holder, collision should be broken down into collisions between specific things
-                playerc.is_some_and(|x| x.collided_with == CollisionType::WinboxC) {
+                playerc.is_some_and(|x| x.collided_with == CollisionType::WinboxC)
+        {
             self.gamestate = WonLevel;
         }
 
@@ -131,6 +132,6 @@ impl ggez::event::EventHandler for Game {
 }
 
 #[allow(dead_code)]
-fn resolve_collisions_for_game(_v:Vec<&CollisionData>) {
+fn resolve_collisions_for_game(_v: Vec<&CollisionData>) {
     unimplemented!()
 }

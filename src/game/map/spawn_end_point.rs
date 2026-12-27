@@ -8,6 +8,7 @@ pub struct PositionSpawnEnd {
 }
 
 impl PositionSpawnEnd {
+    #[allow(dead_code)]
     pub fn reached_finish_line(&self, position_current: Position) -> bool {
         position_current.x() >= self.finish_line
     }

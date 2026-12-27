@@ -1,6 +1,6 @@
+use crate::Game;
 use crate::entity::destroyable::Destroyable;
 use crate::entity::hitbox::{Collidable, CollisionType, Hitbox, Side};
-use crate::{Game, game};
 use crate::sprites::sprite_manager::SpriteManager;
 #[allow(dead_code)]
 #[derive(Clone)]

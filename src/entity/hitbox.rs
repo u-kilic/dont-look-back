@@ -1,5 +1,7 @@
-﻿use crate::{
-    Game, entity::item::Item, game::map::position::{XGame, YGame},
+use crate::{
+    Game,
+    entity::item::Item,
+    game::map::position::{XGame, YGame},
 };
 
 #[allow(dead_code)]
@@ -111,7 +113,10 @@ fn check_collision(
 }
 
 // These don't require my "optimizations" at all since you're comparing different lists with defined object types
-fn check_collisions<T1: Collidable, T2:Collidable>(l1:&Vec<T1>, l2: &Vec<T2>) -> (Vec<CollisionData>, Vec<CollisionData>) {
+fn check_collisions<T1: Collidable, T2: Collidable>(
+    l1: &[T1],
+    l2: &[T2],
+) -> (Vec<CollisionData>, Vec<CollisionData>) {
     let mut collisions1: Vec<CollisionData> = Vec::new();
     let mut collisions2: Vec<CollisionData> = Vec::new();
     for (i1, c1) in l1.iter().enumerate() {
@@ -126,7 +131,7 @@ fn check_collisions<T1: Collidable, T2:Collidable>(l1:&Vec<T1>, l2: &Vec<T2>) ->
 }
 
 // Collisions of creatures X creatures, for example
-fn check_collisions_same_list<T: Collidable>(v: &Vec<T>) -> Vec<CollisionData> {
+fn check_collisions_same_list<T: Collidable>(v: &[T]) -> Vec<CollisionData> {
     let mut collisions: Vec<CollisionData> = Vec::new();
     for (i1, c1) in v.iter().enumerate() {
         for (i2, c2) in v.iter().enumerate().skip(i1 + 1) {
@@ -140,25 +145,34 @@ fn check_collisions_same_list<T: Collidable>(v: &Vec<T>) -> Vec<CollisionData> {
 }
 
 fn apply_collision_effects(
-    entities: &mut Vec<impl Collidable>,
+    entities: &mut [impl Collidable],
     collisions: Vec<CollisionData>,
-    _game: &mut Game
+    _game: &mut Game,
 ) {
     for c in collisions {
-        let e = entities.get_mut(c.subject_index).expect("Vec couldn't find its own index? Vec must've changed before operation somehow");
+        let e = entities.get_mut(c.subject_index).expect(
+            "Vec couldn't find its own index? Vec must've changed before operation somehow",
+        );
         e.on_collision(c.collided_with, c.direction, _game);
     }
 }
 
 #[allow(dead_code)]
-pub fn collect_and_resolve_collisions(collidables1: &mut Vec<impl Collidable>, collidables2: &mut Vec<impl Collidable>, _game: &mut Game) {
+pub fn collect_and_resolve_collisions(
+    collidables1: &mut [impl Collidable],
+    collidables2: &mut [impl Collidable],
+    _game: &mut Game,
+) {
     let (collisions1, collisions2) = check_collisions(collidables1, collidables2);
     apply_collision_effects(collidables1, collisions1, _game);
     apply_collision_effects(collidables2, collisions2, _game);
 }
 
 #[allow(dead_code)]
-pub fn collect_and_resolve_collisions_same_list(collidables: &mut Vec<impl Collidable>, _game: &mut Game) {
+pub fn collect_and_resolve_collisions_same_list(
+    collidables: &mut [impl Collidable],
+    _game: &mut Game,
+) {
     let collisions = check_collisions_same_list(collidables);
     apply_collision_effects(collidables, collisions, _game);
 }

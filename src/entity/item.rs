@@ -1,12 +1,14 @@
-﻿use crate::{
-    Game, entity::{
+use crate::{
+    Game,
+    entity::{
         destroyable::Destroyable,
         hitbox::{
             Collidable,
             CollisionType::{self},
             Hitbox, Side,
         },
-    }, game::{
+    },
+    game::{
         level::Level,
         map::position::{Position, XGame, YGame},
     },
@@ -65,7 +67,7 @@ impl Collidable for ItemDrop {
         &mut self,
         collider: super::hitbox::CollisionType,
         direction: super::hitbox::Side,
-        _game: &mut Game
+        _game: &mut Game,
     ) {
         #[allow(clippy::collapsible_match)]
         match collider {
