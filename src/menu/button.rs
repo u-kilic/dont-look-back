@@ -4,6 +4,8 @@ use ggez::{
     graphics::{Canvas, Color, DrawMode, DrawParam, Mesh, Text},
 };
 
+use crate::menu::menu_elements::{COL_BUTTON, COL_BUTTON_HOVER};
+
 use super::action::BtnAction;
 use super::menu_elements::RelativeRect;
 
@@ -47,9 +49,9 @@ impl Button {
 
         // Different colors for normal and hovered state.
         let color = if self.hovered {
-            Color::from_rgb(90, 140, 220)
+            COL_BUTTON_HOVER
         } else {
-            Color::from_rgb(50, 90, 160)
+            COL_BUTTON
         };
 
         // Button background.

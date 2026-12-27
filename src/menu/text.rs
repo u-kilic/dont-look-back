@@ -4,7 +4,10 @@ use ggez::{
     graphics::{self, Canvas, Color, DrawParam, Text},
 };
 
-use crate::{game::map::position::RelativePosition, menu::menu_elements::to_absolute};
+use crate::{
+    game::map::position::RelativePosition,
+    menu::menu_elements::{COL_TEXT, to_absolute},
+};
 
 use super::menu_elements::RelativeRect;
 
@@ -19,7 +22,7 @@ impl MenuText {
         Self {
             content: content.to_string(),
             position,
-            color: Color::WHITE,
+            color: COL_TEXT,
         }
     }
 

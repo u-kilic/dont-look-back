@@ -14,6 +14,7 @@ use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
 use crate::input::input_manager::InputManager;
 use crate::menu::menu_definition::create_menus;
+use crate::menu::menu_elements::COL_BG_MENU;
 use crate::menu::menu_handler::MenuManager;
 use crate::render::render::Render;
 
@@ -130,7 +131,7 @@ impl ggez::event::EventHandler for Game {
     }
 
     fn draw(&mut self, ctx: &mut Context) -> GameResult {
-        let mut canvas = graphics::Canvas::from_frame(ctx, graphics::Color::BLACK);
+        let mut canvas = graphics::Canvas::from_frame(ctx, COL_BG_MENU);
 
         match self.gamestate {
             GameState::MainMenu => {

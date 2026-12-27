@@ -8,21 +8,15 @@ use crate::game::map::position::RelativePosition;
 //use font8x8::{BASIC_FONTS, UnicodeFonts};
 
 #[allow(dead_code)]
-pub struct Button {
-    text: String,
-    bounds: Rect,
-}
-
+pub const COL_BG_MENU: Color = Color::new(0.118, 0.075, 0.086, 1.0);
 #[allow(dead_code)]
-pub const COL_BG_MENU: Color = Color::new(0.325, 0.259, 0.471, 1.0);
+pub const COL_TITEL: Color = Color::new(0.804, 0.804, 0.804, 1.0);
 #[allow(dead_code)]
-pub const COL_TITEL: Color = Color::new(0.965, 0.902, 0.988, 1.0);
+pub const COL_TEXT: Color = Color::new(0.89, 0.894, 0.859, 1.0);
 #[allow(dead_code)]
-pub const COL_TEXT: Color = Color::new(0.965, 0.902, 0.988, 1.0);
+pub const COL_BUTTON: Color = Color::new(0.434, 0.296, 0.375, 1.0);
 #[allow(dead_code)]
-pub const COL_BUTTON: Color = Color::new(0.969, 0.741, 0.949, 1.0);
-#[allow(dead_code)]
-pub const COL_BUTTON_HOVER: Color = Color::new(0.969, 0.741, 0.949, 1.0);
+pub const COL_BUTTON_HOVER: Color = Color::new(0.961, 0.275, 0.42, 1.0);
 
 #[derive(Clone, Copy)]
 pub struct RelativeRect {
