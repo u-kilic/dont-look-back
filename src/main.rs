@@ -24,9 +24,6 @@ fn main() -> GameResult {
     let cb = ContextBuilder::new("dont_look_back", "Team 14")
         .window_setup(conf::WindowSetup::default().title("Don't Look Back"))
         .window_mode(
-            // conf::WindowMode::default()
-            //     .dimensions(1280.0, 720.0)
-            //     .resizable(true),
             WindowMode {
                 width: 1280.0,
                 height: 720.0,
@@ -45,6 +42,12 @@ fn main() -> GameResult {
             },
         );
     let (ctx, event_loop) = cb.build()?;
+
+
+
+
+
+
 
     let state = Game::new(&ctx)?;
 
