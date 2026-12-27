@@ -4,6 +4,7 @@ mod input;
 mod menu;
 mod render;
 
+use ggez::conf::{FullscreenType, WindowMode};
 use ggez::{Context, ContextBuilder, GameResult, conf};
 use ggez::{event, graphics, input::keyboard::KeyInput, winit::keyboard::PhysicalKey};
 
@@ -23,11 +24,26 @@ fn main() -> GameResult {
     let cb = ContextBuilder::new("dont_look_back", "Team 14")
         .window_setup(conf::WindowSetup::default().title("Don't Look Back"))
         .window_mode(
-            conf::WindowMode::default()
-                .dimensions(1280.0, 720.0)
-                .resizable(true),
+            // conf::WindowMode::default()
+            //     .dimensions(1280.0, 720.0)
+            //     .resizable(true),
+            WindowMode {
+                width: 1280.0,
+                height: 720.0,
+                maximized: false,
+                fullscreen_type: FullscreenType::Windowed,
+                borderless: false,
+                min_width: 640.0,
+                max_width: 3840.0,
+                min_height: 360.0,
+                max_height: 2160.0,
+                resizable: true,
+                visible: true,
+                transparent: false,
+                resize_on_scale_factor_change: true,
+                logical_size: None,
+            },
         );
-
     let (ctx, event_loop) = cb.build()?;
 
     let state = Game::new(&ctx)?;
