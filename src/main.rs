@@ -3,29 +3,46 @@ mod game;
 mod input;
 mod menu;
 mod render;
-mod sprites;
 
-use ggez::*;
-use ggez::{
-    event::{self},
-    graphics::{self, Canvas},
-    input::keyboard::KeyInput,
-    winit::keyboard::PhysicalKey,
-};
+use ggez::conf::{FullscreenType, WindowMode};
+use ggez::{Context, ContextBuilder, GameResult, conf};
+use ggez::{event, graphics, input::keyboard::KeyInput, winit::keyboard::PhysicalKey};
 
 use crate::game::gamestate::GameState::{self, *};
-use crate::game::level::TestLevel;
-use crate::game::map::coordinate_system::print_maps;
+use crate::game::level::{DEFAULT_GRAVITY, Level};
 use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
-use crate::input::input_manager::*;
+use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
+use crate::input::input_manager::InputManager;
+use crate::menu::menu_definition::create_menus;
+use crate::menu::menu_elements::COL_BG_MENU;
+use crate::menu::menu_handler::MenuManager;
 use crate::render::render::Render;
 
 fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
-    let cb = ContextBuilder::new("dont_look_back", "Team 14");
+    let cb = ContextBuilder::new("dont_look_back", "Team 14")
+        .window_setup(conf::WindowSetup::default().title("Don't Look Back"))
+        .window_mode(WindowMode {
+            width: 1280.0,
+            height: 720.0,
+            maximized: false,
+            fullscreen_type: FullscreenType::Windowed,
+            borderless: false,
+            min_width: 1280.0,
+            max_width: 3840.0,
+            min_height: 720.0,
+            max_height: 2160.0,
+            resizable: true,
+            visible: true,
+            transparent: false,
+            resize_on_scale_factor_change: false,
+            logical_size: None,
+        });
     let (ctx, event_loop) = cb.build()?;
+
     let state = Game::new(&ctx)?;
+
     event::run(ctx, event_loop, state)
 }
 
@@ -38,22 +55,26 @@ struct Camera {
 
 struct Game {
     input_manager: InputManager,
-    current_level: TestLevel,
+    menu: MenuManager,
     gamestate: GameState,
-    #[allow(dead_code)] // for now, until the level has a tile map
+    current_level: Level,
     render: Render,
 }
 
+#[allow(unused_variables)]
 impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
         Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
-            gamestate: Playing,
-            current_level: TestLevel::new(
-                1.0,
+            menu: create_menus(),
+            gamestate: MainMenu,
+            current_level: Level::new(
+                read_file_to_tile_map("assets_maps/test_map.json")
+                    .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?,
+                DEFAULT_GRAVITY,
                 PositionSpawnEnd {
                     spawn_point: Position::new(100.0, 50.0),
-                    finish_line: 500.0,
+                    finish_line: 700.0,
                 },
             ),
             render: Render::new(ctx)?,
@@ -91,45 +112,64 @@ impl ggez::event::EventHandler for Game {
         }
         Ok(())
     }
+
     #[allow(unused_variables)]
-    fn update(&mut self, ctx: &mut Context) -> Result<(), GameError> {
-        let (window_width, window_height) = ctx.gfx.drawable_size();
+    fn update(&mut self, ctx: &mut Context) -> GameResult {
+        let action = match self.gamestate {
+            GameState::MainMenu => self.menu.update_main_menu(ctx),
 
-        self.current_level
-            .player
-            .update(window_height, window_width, &self.input_manager);
+            GameState::Playing => {
+                self.update_current_level(ctx)?;
+                None
+            }
 
-        //has to stand at the end of update
-        self.input_manager.end_update();
+            GameState::GamePaused => self.menu.update_pause_menu(ctx),
 
-        if self
-            .current_level
-            .spawn_end_point
-            .reached_finish_line(self.current_level.player.position())
-        {
-            self.gamestate = WonLevel;
+            GameState::GameOver => self.menu.update_game_over_menu(ctx),
+
+            GameState::WonLevel => self.menu.update_won_menu(ctx),
+
+            GameState::CutScene => {
+                // Cutscene update
+                None
+            }
+        };
+        if let Some(action) = action {
+            self.handle_menu_action(ctx, action);
         }
 
         Ok(())
     }
 
-    fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
+    fn draw(&mut self, ctx: &mut Context) -> GameResult {
+        let mut canvas = graphics::Canvas::from_frame(ctx, COL_BG_MENU);
+
         match self.gamestate {
-            Playing => {
-                let mut canvas: Canvas =
-                    graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
-                // tiles first (bottom layer), then the player on top
-                // self.render.draw(&mut canvas, &self.current_level.tile_map);
-                let _ = self.current_level.player.draw(ctx, &mut canvas);
-                canvas.finish(ctx)
+            GameState::MainMenu => {
+                self.menu.draw_main_menu(ctx, &mut canvas)?;
             }
-            _ => {
-                let canvas: Canvas = graphics::Canvas::from_frame(
-                    ctx,
-                    graphics::Color::from([0.722, 0.922, 0.722, 1.0]),
-                );
-                canvas.finish(ctx)
+
+            GameState::Playing => {
+                self.draw_current_level(ctx, &mut canvas)?;
+            }
+
+            GameState::GamePaused => {
+                self.draw_current_level(ctx, &mut canvas)?;
+                self.menu.draw_pause_menu(ctx, &mut canvas)?;
+            }
+
+            GameState::GameOver => {
+                self.menu.draw_game_over_menu(ctx, &mut canvas)?;
+            }
+
+            GameState::WonLevel => {
+                self.menu.draw_won_menu(ctx, &mut canvas)?;
+            }
+
+            GameState::CutScene => {
+                // Cutscene drawing
             }
         }
+        canvas.finish(ctx)
     }
 }

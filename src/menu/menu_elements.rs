@@ -1,16 +1,50 @@
-#[allow(dead_code)]
-pub struct Menu {
-    buttons: Vec<Button>,
-    static_elements: Vec<MenuObject>,
-}
+use ggez::{
+    Context,
+    glam::Vec2,
+    graphics::{Color, Rect},
+};
+
+use crate::game::map::position::RelativePosition;
+//use font8x8::{BASIC_FONTS, UnicodeFonts};
 
 #[allow(dead_code)]
-pub struct Button {
-    text: String,
-    width: u64, // these should be relative to the screen size, but that means we need to come up with an abstract screen size to map the real screen size over to.
-    length: u64,
-    x: u64,
-    y: u64,
+pub const COL_BG_MENU: Color = Color::new(0.118, 0.075, 0.086, 1.0);
+#[allow(dead_code)]
+pub const COL_TITEL: Color = Color::new(0.804, 0.804, 0.804, 1.0);
+#[allow(dead_code)]
+pub const COL_TEXT: Color = Color::new(0.89, 0.894, 0.859, 1.0);
+#[allow(dead_code)]
+pub const COL_BUTTON: Color = Color::new(0.434, 0.296, 0.375, 1.0);
+#[allow(dead_code)]
+pub const COL_BUTTON_HOVER: Color = Color::new(0.961, 0.275, 0.42, 1.0);
+
+#[derive(Clone, Copy)]
+pub struct RelativeRect {
+    pub x: f32,
+    pub y: f32,
+    pub width: f32,
+    pub height: f32,
 }
 
-pub struct MenuObject {}
+impl RelativeRect {
+    pub fn to_absolute(self, ctx: &Context) -> Rect {
+        let (w, h) = ctx.gfx.drawable_size();
+
+        Rect::new(self.x * w, self.y * h, self.width * w, self.height * h)
+    }
+
+    pub fn center(x: f32, y: f32, width: f32, height: f32) -> Self {
+        Self {
+            x: x - width / 2.0,
+            y: y - height / 2.0,
+            width,
+            height,
+        }
+    }
+}
+
+pub fn to_absolute(ctx: &Context, position: RelativePosition) -> Vec2 {
+    let (width, height) = ctx.gfx.drawable_size();
+
+    Vec2::new(width * position.x(), height * position.y())
+}
