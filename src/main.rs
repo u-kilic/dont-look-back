@@ -29,14 +29,14 @@ fn main() -> GameResult {
             maximized: false,
             fullscreen_type: FullscreenType::Windowed,
             borderless: false,
-            min_width: 640.0,
+            min_width: 1280.0,
             max_width: 3840.0,
-            min_height: 360.0,
+            min_height: 720.0,
             max_height: 2160.0,
             resizable: true,
             visible: true,
             transparent: false,
-            resize_on_scale_factor_change: true,
+            resize_on_scale_factor_change: false,
             logical_size: None,
         });
     let (ctx, event_loop) = cb.build()?;
