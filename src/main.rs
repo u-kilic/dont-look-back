@@ -2,6 +2,7 @@ mod entity;
 mod game;
 mod input;
 mod menu;
+mod render;
 mod sprites;
 
 use std::slice::from_mut;
@@ -24,12 +25,12 @@ use crate::game::map::position::XGame;
 use crate::game::user_info::UserInfo;
 use crate::input::input_manager::*;
 
-fn main() {
+fn main() -> GameResult {
     print_maps("assets_maps/test_map.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14");
-    let (ctx, event_loop) = cb.build().unwrap();
-    let state = Game::new();
-    let _ = event::run(ctx, event_loop, state);
+    let (ctx, event_loop) = cb.build()?;
+    let state = Game::new(&ctx)?;
+    event::run(ctx, event_loop, state)
 }
 
 #[allow(dead_code)]
@@ -47,13 +48,14 @@ struct Game {
 }
 
 impl Game {
-    pub fn new() -> Self {
-        Game {
+    pub fn new(ctx: &Context) -> GameResult<Self> {
+        let _ = ctx;
+        Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
             gamestate: Playing,
             current_level: None,
             user_info: UserInfo::new(),
-        }
+        })
     }
 
     #[allow(dead_code)]
@@ -113,11 +115,15 @@ impl ggez::event::EventHandler for Game {
 
     fn draw(&mut self, ctx: &mut Context) -> Result<(), GameError> {
         let level = self.current_level.as_mut().expect("Level missing");
+        let _ = level;
         match self.gamestate {
             Playing => {
                 let mut canvas: Canvas =
                     graphics::Canvas::from_frame(ctx, graphics::Color::from([1.0, 0.5, 1.0, 1.0]));
-                let _ = level.player.draw(ctx, &mut canvas);
+                // tiles first (bottom layer), then the player on top
+                // self.render.draw(&mut canvas, &self.current_level.tile_map);
+                let a = self.current_level.as_mut().unwrap();
+                let _ = a.player.draw(ctx, &mut canvas);
                 canvas.finish(ctx)
             }
             _ => {
