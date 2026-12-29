@@ -3,8 +3,11 @@ use std::collections::HashMap;
 use super::item::ItemDrop;
 use crate::{
     entity::{
-        collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side, hbox_from}, item::Item,
-    }, game::map::position::{Position, XGame, YGame},
+        collision::{Collidable, CollisionType},
+        hitbox::{Hitbox, Side, hbox_from},
+        item::Item,
+    },
+    game::map::position::{Position, XGame, YGame},
 };
 
 use ggez::{

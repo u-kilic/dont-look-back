@@ -1,10 +1,9 @@
 use ggez::Context;
 
-use crate::
-    entity::{hitbox::{Hitbox, Side}, item::Item}
-;
-
-
+use crate::entity::{
+    hitbox::{Hitbox, Side},
+    item::Item,
+};
 
 #[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq)]

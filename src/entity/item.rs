@@ -3,8 +3,11 @@ use crate::{
         collision::{
             Collidable,
             CollisionType::{self},
-        }, destroyable::Destroyable, hitbox::{Hitbox, Side, hbox_from},
-    }, game::{
+        },
+        destroyable::Destroyable,
+        hitbox::{Hitbox, Side, hbox_from},
+    },
+    game::{
         level::Level,
         map::position::{Position, XGame, YGame},
     },

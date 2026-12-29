@@ -1,11 +1,10 @@
-use ggez::graphics::Image;
-use serde::{Deserialize, Serialize};
-
 use crate::{
     entity::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
-    }, game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+    },
+    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
 };
+use ggez::graphics::Image;
 
 #[allow(dead_code)]
 const DEFAULT_GRAVITY: f32 = 1.0;
@@ -26,6 +25,7 @@ pub struct Level {
     pub winbox: Hitbox,
 }
 
+#[allow(dead_code)]
 impl Level {
     pub fn new(
         tile_map: TileMap,

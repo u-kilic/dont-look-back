@@ -1,5 +1,5 @@
-use crate::entity::destroyable::Destroyable;
 use crate::entity::collision::{Collidable, CollisionType};
+use crate::entity::destroyable::Destroyable;
 use crate::entity::hitbox::{Hitbox, Side, hbox_from};
 use crate::game::map::position::{Position, XGame, YGame};
 use crate::sprites::sprite_manager::SpriteManager;
