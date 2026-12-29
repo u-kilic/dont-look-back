@@ -2,13 +2,24 @@ use crate::{
     entity::{
         hitbox::Side,
         hitbox::{Collidable, CollisionType, Hitbox},
+        movement::MovementProperties,
     },
+    game::map::position::Position,
     sprites::sprite_manager::SpriteManager,
 };
 
+pub enum CreatureType {
+    Orpheus,
+    Eurydice,
+    Ghost,
+    Snake,
+}
+
 #[allow(dead_code)]
-#[derive(Clone)]
 pub struct Creature {
+    pub position: Position,
+    pub mov: MovementProperties,
+    pub kind: CreatureType,
     pub sprites: SpriteManager,
     pub hitbox: Hitbox,
     pub health: u8,

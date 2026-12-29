@@ -1,7 +1,7 @@
 use ggez::graphics::Image;
 
 use crate::{
-    entity::{creature::Creature, player::Player},
+    entity::{creatures::{creature::Creature, orpheus::Player}},
     game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
 };
 
