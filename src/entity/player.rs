@@ -2,7 +2,6 @@ use std::collections::HashMap;
 
 use super::item::ItemDrop;
 use crate::{
-    Game,
     entity::{
         hitbox::{Collidable, CollisionType, Hitbox, Side},
         item::Item,
@@ -273,7 +272,7 @@ impl Collidable for Player {
         CollisionType::PlayerC
     }
 
-    fn on_collision(&mut self, collider: CollisionType, direction: Side, _game: &mut Game) {
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
             CollisionType::TileC(edge) => match direction {
                 Side::Down => {

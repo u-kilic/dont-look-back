@@ -1,5 +1,4 @@
 use crate::{
-    Game,
     entity::{
         destroyable::Destroyable,
         hitbox::{
@@ -36,6 +35,7 @@ pub enum Item {
     Note,
     GravPotion,
     Sth,
+    Coin,
 }
 
 #[allow(dead_code)]
@@ -67,7 +67,6 @@ impl Collidable for ItemDrop {
         &mut self,
         collider: super::hitbox::CollisionType,
         direction: super::hitbox::Side,
-        _game: &mut Game,
     ) {
         #[allow(clippy::collapsible_match)]
         match collider {

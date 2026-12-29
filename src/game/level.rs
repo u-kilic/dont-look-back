@@ -1,7 +1,9 @@
 use ggez::graphics::Image;
 
 use crate::{
-    entity::{creature::Creature, hitbox::Hitbox, player::Player},
+    entity::{
+        creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
+    },
     game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
 };
 
@@ -14,6 +16,9 @@ pub struct Level {
     pub tile_map: TileMap,
     //pub pixel_map: PixelMap,
     pub creatures: Vec<Creature>,
+    pub enemy_projectiles: Vec<Projectile>,
+    pub player_projectiles: Vec<Projectile>,
+    pub items: Vec<ItemDrop>,
     pub gravity: f32, // a multiplier on normal gravity, default 1
     pub background: Image,
     pub spawn_end_point: PositionSpawnEnd,
@@ -30,6 +35,7 @@ pub struct TestLevel {
 }
 
 impl TestLevel {
+    #[allow(dead_code)]
     pub fn new(gravity: f32, spawn_end_point: PositionSpawnEnd) -> Self {
         TestLevel {
             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
@@ -44,7 +50,6 @@ impl TestLevel {
 impl Level {
     pub fn new(
         tile_map: TileMap,
-        //pixel_map: PixelMap,
         creatures: Vec<Creature>,
         gravity: f32,
         background: Image,
@@ -53,8 +58,10 @@ impl Level {
     ) -> Self {
         Level {
             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
+            enemy_projectiles: Vec::new(),
+            player_projectiles: Vec::new(),
+            items: Vec::new(),
             tile_map,
-            //pixel_map, // this will change later to an auto-generate
             creatures,
             gravity,
             background,

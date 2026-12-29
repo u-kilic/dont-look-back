@@ -1,4 +1,3 @@
-use crate::Game;
 use crate::entity::destroyable::Destroyable;
 use crate::entity::hitbox::{Collidable, CollisionType, Hitbox, Side};
 use crate::sprites::sprite_manager::SpriteManager;
@@ -25,7 +24,7 @@ impl Collidable for Projectile {
     }
 
     #[allow(unused_variables)]
-    fn on_collision(&mut self, collider: CollisionType, direction: Side, _game: &mut Game) {
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
             CollisionType::PlayerC => {
                 if self.hits_player {
