@@ -3,7 +3,7 @@ use crate::{
         collision::{
             Collidable,
             CollisionType::{self},
-        }, destroyable::Destroyable, hitbox::{Hitbox, Side},
+        }, destroyable::Destroyable, hitbox::{Hitbox, Side, hbox_from},
     }, game::{
         level::Level,
         map::position::{Position, XGame, YGame},
@@ -18,8 +18,7 @@ const ITEM_DROP_LENGTH: YGame = 64.0;
 #[allow(dead_code)]
 pub struct ItemDrop {
     //sprite: SpriteManager
-    hitbox: Hitbox,
-    position: Position,
+    pos: Position,
     item_type: Item,
     destroyed: bool,
 }
@@ -39,8 +38,7 @@ pub enum Item {
 impl ItemDrop {
     pub fn new(x: XGame, y: YGame, item_type: Item) -> Self {
         ItemDrop {
-            hitbox: Hitbox::new(x, x + ITEM_DROP_WIDTH, y, y + ITEM_DROP_LENGTH),
-            position: Position::new(x, y),
+            pos: Position::new(x, y),
             item_type,
             destroyed: false,
         }
@@ -48,12 +46,8 @@ impl ItemDrop {
 }
 
 impl Collidable for ItemDrop {
-    fn get_hitbox(&self) -> &Hitbox {
-        &self.hitbox
-    }
-
-    fn get_hitbox_mut(&mut self) -> &mut Hitbox {
-        &mut self.hitbox
+    fn get_hitbox(&self) -> Hitbox {
+        hbox_from(self.pos, ITEM_DROP_WIDTH, ITEM_DROP_LENGTH)
     }
 
     fn collision_type(&self) -> super::collision::CollisionType {
@@ -73,7 +67,7 @@ impl Collidable for ItemDrop {
 
             CollisionType::TileC(y) => {
                 if direction == Side::Up {
-                    self.position.set_y(y);
+                    self.pos.set_y(y);
                 }
             }
             _ => {}

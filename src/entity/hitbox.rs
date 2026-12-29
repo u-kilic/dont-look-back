@@ -1,6 +1,8 @@
-﻿use crate::game::map::position::{XGame, YGame};
+﻿use serde::{Deserialize, Serialize};
 
-#[derive(Clone, Copy)]
+use crate::game::map::position::{Position, XGame, YGame};
+
+#[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 pub struct Hitbox {
     x_min: XGame,
     y_min: YGame,
@@ -55,5 +57,14 @@ impl Side {
             Self::Left => Self::Right,
             Self::Right => Self::Left,
         }
+    }
+}
+
+pub fn hbox_from(p: Position, w: XGame, h: YGame) -> Hitbox {
+    Hitbox {
+        x_min: p.x(),
+        y_min: p.y(),
+        x_max: p.x() + w,
+        y_max: p.y() + h,
     }
 }

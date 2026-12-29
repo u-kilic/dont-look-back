@@ -1,14 +1,16 @@
 use crate::{
-    entity::{collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side}}, sprites::sprite_manager::SpriteManager,
+    entity::{collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side, hbox_from}}, game::map::position::{Position, XGame, YGame}, sprites::sprite_manager::SpriteManager,
 };
 
 #[allow(dead_code)]
 #[derive(Clone)]
 pub struct Creature {
     pub sprites: SpriteManager,
-    pub hitbox: Hitbox,
     pub health: u8,
     pub destroyed: bool,
+    pub pos: Position,
+    w: XGame,
+    h: YGame,
 }
 
 #[allow(dead_code)]
@@ -19,12 +21,8 @@ impl Creature {
 }
 
 impl Collidable for Creature {
-    fn get_hitbox(&self) -> &Hitbox {
-        &self.hitbox
-    }
-
-    fn get_hitbox_mut(&mut self) -> &mut Hitbox {
-        &mut self.hitbox
+    fn get_hitbox(&self) -> Hitbox {
+        hbox_from(self.pos, self.w, self.h)
     }
 
     fn collision_type(&self) -> CollisionType {

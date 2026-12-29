@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use super::item::ItemDrop;
 use crate::{
     entity::{
-        collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side}, item::Item,
+        collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side, hbox_from}, item::Item,
     }, game::map::position::{Position, XGame, YGame},
 };
 
@@ -258,12 +258,8 @@ impl Player {
 }
 
 impl Collidable for Player {
-    fn get_hitbox(&self) -> &Hitbox {
-        &self.hitbox
-    }
-
-    fn get_hitbox_mut(&mut self) -> &mut Hitbox {
-        &mut self.hitbox
+    fn get_hitbox(&self) -> Hitbox {
+        hbox_from(self.position, self.width, self.height)
     }
 
     fn collision_type(&self) -> CollisionType {

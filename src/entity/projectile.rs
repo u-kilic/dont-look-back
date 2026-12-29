@@ -1,6 +1,7 @@
 use crate::entity::destroyable::Destroyable;
 use crate::entity::collision::{Collidable, CollisionType};
-use crate::entity::hitbox::{Hitbox, Side};
+use crate::entity::hitbox::{Hitbox, Side, hbox_from};
+use crate::game::map::position::{Position, XGame, YGame};
 use crate::sprites::sprite_manager::SpriteManager;
 #[allow(dead_code)]
 #[derive(Clone)]
@@ -9,15 +10,14 @@ pub struct Projectile {
     pub sprite: SpriteManager,
     hits_player: bool,
     destroyed: bool,
+    pos: Position,
+    w: XGame,
+    h: YGame,
 }
 
 impl Collidable for Projectile {
-    fn get_hitbox(&self) -> &Hitbox {
-        &self.hitbox
-    }
-
-    fn get_hitbox_mut(&mut self) -> &mut Hitbox {
-        &mut self.hitbox
+    fn get_hitbox(&self) -> Hitbox {
+        hbox_from(self.pos, self.w, self.h)
     }
 
     fn collision_type(&self) -> CollisionType {

@@ -21,8 +21,7 @@ pub enum CollisionType {
 // Could this be done in a better way?
 #[allow(dead_code)]
 pub trait Collidable {
-    fn get_hitbox(&self) -> &Hitbox;
-    fn get_hitbox_mut(&mut self) -> &mut Hitbox;
+    fn get_hitbox(&self) -> Hitbox;
     fn collision_type(&self) -> CollisionType;
     fn on_collision(&mut self, collider: CollisionType, direction: Side);
 }
@@ -40,7 +39,7 @@ fn check_collision(
     c2: &dyn Collidable,
     i2: usize,
 ) -> Option<(CollisionData, CollisionData)> {
-    let main_side = c1.get_hitbox().collision_from(c2.get_hitbox())?;
+    let main_side = c1.get_hitbox().collision_from(&c2.get_hitbox())?;
     Some((
         CollisionData {
             subject_index: i1,
