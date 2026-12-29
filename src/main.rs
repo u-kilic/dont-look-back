@@ -4,26 +4,26 @@ mod input;
 mod menu;
 mod render;
 
+use ggez::conf::{FullscreenType, WindowMode};
+use ggez::{Context, ContextBuilder, GameResult, conf};
 use ggez::{
     event::{self},
     graphics::{self},
     input::keyboard::KeyInput,
     winit::keyboard::PhysicalKey,
 };
-use ggez::conf::{FullscreenType, WindowMode};
-use ggez::{Context, ContextBuilder, GameResult, conf};
 
 use crate::entity::collision::{CollisionData, CollisionType};
 use crate::entity::hitbox::Hitbox;
 use crate::entity::item::Item;
 use crate::game::gamestate::GameState::{self, *};
+use crate::game::level::DEFAULT_GRAVITY;
 use crate::game::level::Level;
+use crate::game::map::position::Position;
 use crate::game::map::position::XGame;
-use crate::game::user_info::UserInfo;
-use crate::game::level::{DEFAULT_GRAVITY};
-use crate::game::map::position::{Position};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
+use crate::game::user_info::UserInfo;
 use crate::input::input_manager::InputManager;
 use crate::menu::menu_definition::create_menus;
 use crate::menu::menu_elements::COL_BG_MENU;
@@ -84,12 +84,13 @@ impl Game {
             current_level: Level::new(
                 read_file_to_tile_map("assets_maps/test_map.json")
                     .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?,
-                Vec::new(), DEFAULT_GRAVITY,
+                Vec::new(),
+                DEFAULT_GRAVITY,
                 PositionSpawnEnd {
                     spawn_point: Position::new(100.0, 50.0),
                     finish_line: 700.0,
                 },
-                Hitbox::new(5.0, 5.0, 5.0, 5.0)
+                Hitbox::new(5.0, 5.0, 5.0, 5.0),
             ),
             render: Render::new(ctx)?,
             user_info: UserInfo::new(),

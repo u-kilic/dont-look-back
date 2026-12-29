@@ -2,7 +2,9 @@ use crate::{
     entity::{
         collision::{Collidable, CollisionType},
         hitbox::{Hitbox, Side, hbox_from},
-    }, game::map::position::{Position, XGame, YGame}, render::sprite_manager::SpriteManager,
+    },
+    game::map::position::{Position, XGame, YGame},
+    render::sprite_manager::SpriteManager,
 };
 
 #[allow(dead_code)]
