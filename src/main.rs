@@ -15,7 +15,7 @@ use ggez::{
     winit::keyboard::PhysicalKey,
 };
 
-use crate::entity::hitbox::{CollisionData, CollisionType};
+use crate::entity::collision::{CollisionData, CollisionType};
 use crate::entity::item::Item;
 use crate::entity::player::Player;
 use crate::game::gamestate::GameState::{self, *};

@@ -4,15 +4,14 @@ use serde::{Deserialize, Serialize};
 use crate::{
     entity::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
-    },
-    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+    }, game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
 };
 
 #[allow(dead_code)]
 const DEFAULT_GRAVITY: f32 = 1.0;
 
 #[allow(dead_code)]
-#[derive(Debug, Serialize, Deserialize)]
+#[derive()]
 pub struct Level {
     pub player: Player,
     pub tile_map: TileMap,
