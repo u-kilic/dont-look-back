@@ -2,7 +2,7 @@ use crate::entity::collision::{Collidable, CollisionType};
 use crate::entity::destroyable::Destroyable;
 use crate::entity::hitbox::{Hitbox, Side, hbox_from};
 use crate::game::map::position::{Position, XGame, YGame};
-use crate::sprites::sprite_manager::SpriteManager;
+use crate::render::sprite_manager::SpriteManager;
 #[allow(dead_code)]
 #[derive(Clone)]
 pub struct Projectile {

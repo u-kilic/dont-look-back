@@ -4,12 +4,9 @@ mod input;
 mod menu;
 mod render;
 
-use std::slice::from_mut;
-
-use ggez::*;
 use ggez::{
     event::{self},
-    graphics::{self, Canvas},
+    graphics::{self},
     input::keyboard::KeyInput,
     winit::keyboard::PhysicalKey,
 };
@@ -19,12 +16,10 @@ use ggez::{Context, ContextBuilder, GameResult, conf};
 use crate::entity::collision::{CollisionData, CollisionType};
 use crate::entity::hitbox::Hitbox;
 use crate::entity::item::Item;
-use crate::entity::player::Player;
 use crate::game::gamestate::GameState::{self, *};
 use crate::game::level::Level;
 use crate::game::map::position::XGame;
 use crate::game::user_info::UserInfo;
-use crate::input::input_manager::*;
 use crate::game::level::{DEFAULT_GRAVITY};
 use crate::game::map::position::{Position};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;

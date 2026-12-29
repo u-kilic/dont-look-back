@@ -3,7 +3,7 @@ use crate::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
     }, game::{gamestate::GameState, map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap}},
 };
-use ggez::{Context, GameResult, graphics::{Canvas, Image}};
+use ggez::{Context, GameResult, graphics::{Canvas}};
 
 pub const DEFAULT_GRAVITY: f32 = 1.0;
 
