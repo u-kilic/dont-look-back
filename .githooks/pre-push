@@ -4,7 +4,7 @@
 # -u: Undefined variables are treated as errors.
 set -eu
 
-echo "Running pre-commit checks..."
+echo "Running pre-push checks..."
 
 # Run rustfmt, Rust's formatter.
 echo "    Checking formatting:"
@@ -19,4 +19,25 @@ cargo clippy --workspace --all-targets --all-features -- -D warnings
 # echo "    Running tests:"
 # cargo test --all-features
 
-echo "All pre-commit hook checks passed."
+echo "All pre-push hook checks passed."
+
+#!/usr/bin/env bash
+
+# -e: Exit immediately if a command fails.
+# -u: Undefined variables are treated as errors.
+#set -euo pipefail
+
+#echo "Running pre-commit checks..."
+
+#echo "    Formatting staged Rust files..."
+
+#git-format-staged \
+#    --formatter 'rustfmt --edition 2024' \
+#    '*.rs'
+
+
+# Run clippy, Rust's linter and static analysis tool.
+#echo "    Running clippy:"
+#cargo clippy --workspace --all-targets --all-features -- -D warnings
+
+#echo "All pre-commit hook checks passed."

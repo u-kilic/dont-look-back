@@ -6,16 +6,7 @@ use ggez::{Context, GameError};
 
 pub const TILE_SIZE: f32 = 50.0;
 
-//const Background: Color = Color::new(0.0, 0.0, 1.0, 0.5); // background color for the canvas
-
-//pub struct Player {
-//     pub coordinates: [f32; 2],
-//}
-
-// player struct for testing purposes, will be removed later
-
 #[derive(Clone, Copy)]
-#[allow(dead_code)] // for now, until the level has a tile map
 enum TileSprite {
     Ground,
     Stone,
@@ -24,12 +15,10 @@ enum TileSprite {
     MysteryBox,
 }
 
-#[allow(dead_code)] // for now, until the level has a tile map
 pub struct Render {
     tile_mesh: Mesh, //MESH FOR NOW, will be replaced with textures later possibly
 }
 
-#[allow(dead_code)] // for now, until the level has a tile map
 impl Render {
     pub fn new(ctx: &Context) -> Result<Self, GameError> {
         let tile_mesh = Mesh::new_rectangle(

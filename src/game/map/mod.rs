@@ -1,4 +1,3 @@
-pub mod coordinate_system;
 pub mod position;
 pub mod spawn_end_point;
 pub mod tile;

@@ -1,0 +1,47 @@
+use ggez::Context;
+
+use crate::{Game, game::gamestate::GameState};
+
+#[derive(Clone)]
+pub enum BtnAction {
+    StartGame,
+    ResumeGame,
+    RestartLevel,
+    NextLevel,
+    BackToMainMenu,
+    QuitGame,
+}
+
+impl Game {
+    pub fn handle_menu_action(&mut self, ctx: &mut Context, action: BtnAction) {
+        match action {
+            BtnAction::StartGame => {
+                self.gamestate = GameState::Playing;
+            }
+
+            BtnAction::ResumeGame => {
+                self.gamestate = GameState::Playing;
+            }
+
+            BtnAction::RestartLevel => {
+                //unimplemented!
+                //self.restart_level();
+                self.gamestate = GameState::Playing;
+            }
+
+            BtnAction::NextLevel => {
+                //unimplemented!
+                //self.load_next_level();
+                self.gamestate = GameState::Playing;
+            }
+
+            BtnAction::BackToMainMenu => {
+                self.gamestate = GameState::MainMenu;
+            }
+
+            BtnAction::QuitGame => {
+                ctx.request_quit();
+            }
+        }
+    }
+}

@@ -1,13 +1,11 @@
 use crate::{
-    entity::{
+    Game, entity::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
-    },
-    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+    }, game::{gamestate::GameState, map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap}},
 };
-use ggez::graphics::Image;
+use ggez::{Context, GameResult, graphics::{Canvas, Image}};
 
-#[allow(dead_code)]
-const DEFAULT_GRAVITY: f32 = 1.0;
+pub const DEFAULT_GRAVITY: f32 = 1.0;
 
 #[allow(dead_code)]
 #[derive()]
@@ -20,7 +18,7 @@ pub struct Level {
     pub player_projectiles: Vec<Projectile>,
     pub items: Vec<ItemDrop>,
     pub gravity: f32, // a multiplier on normal gravity, default 1
-    pub background: Image,
+    //pub background: Image,
     pub spawn_end_point: PositionSpawnEnd,
     pub winbox: Hitbox,
 }
@@ -31,7 +29,7 @@ impl Level {
         tile_map: TileMap,
         creatures: Vec<Creature>,
         gravity: f32,
-        background: Image,
+        //background: Image,
         spawn_end_point: PositionSpawnEnd,
         winbox: Hitbox,
     ) -> Self {
@@ -43,9 +41,42 @@ impl Level {
             tile_map,
             creatures,
             gravity,
-            background,
+            //background,
             spawn_end_point,
             winbox,
         }
+    }
+}
+
+impl Game {
+    #[allow(unused_variables)]
+    /// Updates the current level and handles user interactions
+    pub fn update_current_level(&mut self, ctx: &mut Context) -> GameResult {
+        let (window_width, window_height) = ctx.gfx.drawable_size();
+
+        self.current_level
+            .player
+            .update(window_height, window_width, &self.input_manager);
+
+        //has to stand at the end of update
+        self.input_manager.end_update();
+
+        if self
+            .current_level
+            .spawn_end_point
+            .reached_finish_line(self.current_level.player.position())
+        {
+            self.gamestate = GameState::WonLevel;
+        }
+        Ok(())
+    }
+
+    #[allow(unused_variables)]
+    /// Renders the current levelS
+    pub fn draw_current_level(&mut self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
+        // tiles first (bottom layer), then the player on top
+        self.render.draw(canvas, &self.current_level.tile_map);
+        let _ = self.current_level.player.draw(ctx, canvas);
+        Ok(())
     }
 }
