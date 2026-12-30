@@ -10,6 +10,7 @@ pub enum BtnAction {
     NextLevel,
     BackToMainMenu,
     QuitGame,
+    MuteUnmuteAudio,
 }
 
 impl Game {
@@ -38,6 +39,8 @@ impl Game {
             BtnAction::BackToMainMenu => {
                 self.gamestate = GameState::MainMenu;
             }
+
+            BtnAction::MuteUnmuteAudio => {}
 
             BtnAction::QuitGame => {
                 ctx.request_quit();

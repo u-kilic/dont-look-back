@@ -1,4 +1,8 @@
-use ggez::{Context, GameResult, graphics::Canvas};
+use ggez::{
+    Context, GameResult,
+    graphics::Canvas,
+    winit::keyboard::{Key, NamedKey},
+};
 
 use crate::{
     Game,
@@ -54,8 +58,13 @@ impl Game {
             .player
             .update(window_height, window_width, &self.input_manager);
 
-        //has to stand at the end of update
-        self.input_manager.end_update();
+        // Keyboard input
+        if ctx
+            .keyboard
+            .is_logical_key_just_pressed(&Key::Named(NamedKey::Escape))
+        {
+            self.gamestate = GameState::GamePaused;
+        }
 
         if self
             .current_level
@@ -64,6 +73,10 @@ impl Game {
         {
             self.gamestate = GameState::WonLevel;
         }
+
+        //has to stand at the end of update
+        self.input_manager.end_update();
+
         Ok(())
     }
 

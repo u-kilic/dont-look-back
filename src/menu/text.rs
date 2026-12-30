@@ -26,6 +26,14 @@ impl MenuText {
         }
     }
 
+    pub fn new_with_col(content: &str, position: RelativeRect, color: Color) -> Self {
+        Self {
+            content: content.to_string(),
+            position,
+            color,
+        }
+    }
+
     pub fn draw(&self, ctx: &Context, canvas: &mut Canvas) -> GameResult {
         let rect = self.position.to_absolute(ctx);
 

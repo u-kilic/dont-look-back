@@ -47,19 +47,19 @@ impl Button {
     pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
         let rect = self.position_rect.to_absolute(ctx);
 
-        // Different colors for normal and hovered state.
+        // Different colors for normal and hovered state
         let color = if self.hovered {
             COL_BUTTON_HOVER
         } else {
             COL_BUTTON
         };
 
-        // Button background.
+        // Button background
         let button = Mesh::new_rectangle(ctx, DrawMode::fill(), rect, color)?;
 
         canvas.draw(&button, DrawParam::default());
 
-        // Button text.
+        // Button text
         let text = Text::new(&self.text);
 
         canvas.draw(
