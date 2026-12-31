@@ -115,7 +115,7 @@ impl Menu {
     }
 }
 
-pub fn create_menus() -> MenuManager {
+pub fn create_menus(ctx: &Context) -> MenuManager {
     let mut menus = MenuManager::new();
 
     menus.pause_menu.set_bg_color(COL_BG_MENU_PAUSE);
@@ -127,22 +127,29 @@ pub fn create_menus() -> MenuManager {
 
     menus.main_menu.add_text(MenuText::new_col_scale(
         "A TRust Game",
-        RelativeRect::center(0.5, 0.15, 0.7, 0.2),
+        RelativeRect::center(0.5, 0.2, 0.7, 0.2),
         COL_TITEL_REDISH,
         SIZE_SUB_SUB_TITLE,
     ));
 
-    menus.main_menu.add_text(MenuText::new_col_scale(
-        "________________",
-        RelativeRect::center(0.5, 0.16, 0.7, 0.2),
-        COL_TITEL_REDISH,
-        SIZE_TITLE,
-    ));
+    // menus.main_menu.add_text(MenuText::new_col_scale(
+    //     "________________",
+    //     RelativeRect::center(0.5, 0.16, 0.7, 0.2).translate(ctx, -0.005, 0.005),
+    //     COL_TITEL_GREYISH,
+    //     SIZE_TITLE,
+    // ));
+
+    // menus.main_menu.add_text(MenuText::new_col_scale(
+    //     "________________",
+    //     RelativeRect::center(0.5, 0.16, 0.7, 0.2),
+    //     COL_TITEL_REDISH,
+    //     SIZE_TITLE,
+    // ));
 
     menus.main_menu.add_text(MenuText::new_col_scale(
-        "________________",
-        RelativeRect::center(0.5, 0.16, 0.7, 0.2),
-        COL_TITEL_REDISH,
+        "Don't look back!",
+        RelativeRect::center(0.5, 0.3, 0.7, 0.2).translate(ctx, -0.005, 0.005),
+        COL_TITEL_GREYISH,
         SIZE_TITLE,
     ));
 
@@ -153,12 +160,19 @@ pub fn create_menus() -> MenuManager {
         SIZE_TITLE,
     ));
 
-    menus.main_menu.add_text(MenuText::new_col_scale(
-        "________________",
-        RelativeRect::center(0.5, 0.33, 0.7, 0.2),
-        COL_TITEL_REDISH,
-        SIZE_TITLE,
-    ));
+    // menus.main_menu.add_text(MenuText::new_col_scale(
+    //     "________________",
+    //     RelativeRect::center(0.5, 0.33, 0.7, 0.2).translate(ctx, -0.005, 0.005),
+    //     COL_TITEL_GREYISH,
+    //     SIZE_TITLE,
+    // ));
+
+    // menus.main_menu.add_text(MenuText::new_col_scale(
+    //     "________________",
+    //     RelativeRect::center(0.5, 0.33, 0.7, 0.2),
+    //     COL_TITEL_REDISH,
+    //     SIZE_TITLE,
+    // ));
 
     menus.main_menu.add_text(MenuText::new(
         "Welcome to your journey through the underworld...",

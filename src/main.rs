@@ -67,7 +67,7 @@ impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
         Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
-            menu: create_menus(),
+            menu: create_menus(ctx),
             gamestate: MainMenu,
             current_level: Level::new(
                 read_file_to_tile_map("assets_maps/test_map.json")
