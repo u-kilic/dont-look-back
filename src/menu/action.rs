@@ -5,6 +5,8 @@ use crate::{Game, game::gamestate::GameState};
 #[derive(Clone)]
 pub enum BtnAction {
     StartGame,
+    FinishLevel,
+    PauseGame,
     ResumeGame,
     RestartLevel,
     NextLevel,
@@ -18,6 +20,14 @@ impl Game {
         match action {
             BtnAction::StartGame => {
                 self.gamestate = GameState::Playing;
+            }
+
+            BtnAction::FinishLevel => {
+                self.gamestate = GameState::WonLevel;
+            }
+
+            BtnAction::PauseGame => {
+                self.gamestate = GameState::GamePaused;
             }
 
             BtnAction::ResumeGame => {
