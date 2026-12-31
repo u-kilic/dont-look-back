@@ -19,8 +19,9 @@ pub const COL_TEXT: Color = Color::new(0.89, 0.894, 0.859, 1.0);
 
 pub const COL_BUTTON: Color = Color::new(0.434, 0.296, 0.375, 1.0);
 pub const COL_BUTTON_HOVER: Color = Color::new(0.961, 0.275, 0.42, 1.0);
+pub const COL_BUTTON_SHADOW: Color = Color::new(0.288, 0.153, 0.296, 1.0);
 
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq)]
 pub struct RelativeRect {
     pub x: f32,
     pub y: f32,
@@ -41,6 +42,17 @@ impl RelativeRect {
             y: y - height / 2.0,
             width,
             height,
+        }
+    }
+
+    pub fn translate(self, ctx: &Context, dx: f32, dy: f32) -> Self {
+        let (w, h) = ctx.gfx.drawable_size();
+
+        Self {
+            x: self.x + (dx / w * h),
+            y: self.y + dy,
+            width: self.width,
+            height: self.height,
         }
     }
 }

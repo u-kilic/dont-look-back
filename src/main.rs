@@ -38,7 +38,8 @@ fn main() -> GameResult {
             transparent: false,
             resize_on_scale_factor_change: false,
             logical_size: None,
-        });
+        })
+        .add_resource_path("./assets");
     let (ctx, event_loop) = cb.build()?;
 
     let state = Game::new(&ctx)?;
