@@ -119,11 +119,8 @@ impl ggez::event::EventHandler for Game {
         let action = match self.gamestate {
             GameState::MainMenu => self.menu.update_main_menu(ctx),
 
-            GameState::Playing => {
-                self.update_current_level(ctx)?;
-                None
-            }
-
+            GameState::Playing => self.update_current_level(ctx)?,
+            
             GameState::GamePaused => self.menu.update_pause_menu(ctx),
 
             GameState::GameOver => self.menu.update_game_over_menu(ctx),
