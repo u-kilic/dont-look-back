@@ -145,7 +145,7 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
     ));
 
     menus.won_menu.add_text(MenuText::new_col_scale(
-        "Congratulations, heros!",
+        "Congratulations, heroes!",
         RelativePosition::new(0.5, 0.45),
         COL_TITEL_REDISH,
         SIZE_SUB_SUB_TITLE,
