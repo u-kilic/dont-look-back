@@ -20,8 +20,6 @@ pub struct Menu {
     pub texts: Vec<MenuText>,
     pub buttons: Vec<Button>,
 
-    mouse_was_down: bool,
-
     key_bindings: Vec<(Key, BtnAction)>,
 
     bg_color: Color,
@@ -32,7 +30,6 @@ impl Menu {
         Self {
             texts: Vec::new(),
             buttons: Vec::new(),
-            mouse_was_down: false,
             key_bindings: Vec::new(),
             bg_color: Color::BLACK,
         }
@@ -61,13 +58,13 @@ impl Menu {
     }
 
     // Handles all button interactions
-    pub fn update(&mut self, ctx: &Context) -> Option<BtnAction> {
+    pub fn update(&mut self, ctx: &Context, mouse_was_down: &mut bool) -> Option<BtnAction> {
         let mouse_down = ctx.mouse.button_pressed(MouseButton::Left);
 
         // Detect only the initial click
-        let just_pressed = mouse_down && !self.mouse_was_down;
+        let just_pressed = mouse_down && !*mouse_was_down;
 
-        self.mouse_was_down = mouse_down;
+        *mouse_was_down = mouse_down;
 
         // Update hover states.
         for button in &mut self.buttons {
