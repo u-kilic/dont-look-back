@@ -173,26 +173,26 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.main_menu.add_text(MenuText::new(
         "Welcome to your journey through the underworld...",
-        RelativeRect::center(0.5, 0.5, 0.5, 0.1),
+        RelativeRect::center(0.5, 0.39, 0.55, 0.1),
     ));
 
     menus.main_menu.add_button(Button::new(
         "[1] Show the way",
-        RelativeRect::center(0.5, 0.6, 0.3, 0.1),
+        RelativeRect::center(0.5, 0.525, 0.3, 0.1),
         BtnAction::StartGame,
         Key::Character("1".into()),
     ));
 
     menus.main_menu.add_button(Button::new(
         "[2] Close/open heart to music",
-        RelativeRect::center(0.5, 0.73, 0.3, 0.1),
+        RelativeRect::center(0.5, 0.665, 0.3, 0.1),
         BtnAction::MuteUnmuteAudio,
         Key::Character("2".into()),
     ));
 
     menus.main_menu.add_button(Button::new(
         "[ESC] Leave Euridice",
-        RelativeRect::center(0.5, 0.86, 0.3, 0.1),
+        RelativeRect::center(0.5, 0.81, 0.3, 0.1),
         BtnAction::QuitGame,
         Key::Named(NamedKey::Escape),
     ));
@@ -214,7 +214,7 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
     ));
 
     menus.pause_menu.add_button(Button::new(
-        "[1} Continue journey",
+        "[1] Continue journey",
         RelativeRect::center(0.5, 0.5, 0.3, 0.1),
         BtnAction::ResumeGame,
         Key::Character("1".into()),
