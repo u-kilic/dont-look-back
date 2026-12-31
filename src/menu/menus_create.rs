@@ -1,10 +1,6 @@
-use ggez::graphics::{Color, DrawMode, DrawParam, Mesh, Rect};
-use ggez::input::mouse::MouseButton;
-
+use ggez::Context;
 use ggez::input::keyboard::Key;
 use ggez::winit::keyboard::NamedKey;
-
-use ggez::{Context, GameResult, graphics::Canvas};
 
 use crate::game::map::position::RelativePosition;
 use crate::menu::action::BtnAction;
@@ -16,102 +12,6 @@ use crate::menu::menu_handler::MenuManager;
 use crate::menu::text::{SIZE_SUB_SUB_TITLE, SIZE_SUB_TITLE, SIZE_TEXT, SIZE_TITLE};
 
 use super::{button::Button, text::MenuText};
-
-pub struct Menu {
-    pub texts: Vec<MenuText>,
-    pub buttons: Vec<Button>,
-
-    key_bindings: Vec<(Key, BtnAction)>,
-
-    bg_color: Color,
-}
-
-impl Menu {
-    pub fn new() -> Self {
-        Self {
-            texts: Vec::new(),
-            buttons: Vec::new(),
-            key_bindings: Vec::new(),
-            bg_color: Color::BLACK,
-        }
-    }
-
-    pub fn iterate_buttons_to_key_bindings(&mut self) {
-        let bindings: Vec<(Key, BtnAction)> = self
-            .buttons
-            .iter()
-            .map(|btn| (btn.associated_key.clone(), btn.action.clone()))
-            .collect();
-
-        self.key_bindings.extend(bindings);
-    }
-
-    pub fn set_bg_color(&mut self, new_color: Color) {
-        self.bg_color = new_color;
-    }
-
-    pub fn add_text(&mut self, text: MenuText) {
-        self.texts.push(text);
-    }
-
-    pub fn add_button(&mut self, button: Button) {
-        self.buttons.push(button);
-    }
-
-    // Handles all button interactions
-    pub fn update(&mut self, ctx: &Context, mouse_was_down: &mut bool) -> Option<BtnAction> {
-        let mouse_down = ctx.mouse.button_pressed(MouseButton::Left);
-
-        // Detect only the initial click
-        let just_pressed = mouse_down && !*mouse_was_down;
-
-        *mouse_was_down = mouse_down;
-
-        // Update hover states.
-        for button in &mut self.buttons {
-            button.update(ctx);
-        }
-
-        // Mouse Input: Check for button clicks
-        if just_pressed {
-            for button in &self.buttons {
-                if let Some(action) = button.click() {
-                    return Some(action);
-                }
-            }
-        }
-
-        // Keyboard input
-        for (key, action) in &self.key_bindings {
-            if ctx.keyboard.is_logical_key_just_pressed(key) {
-                return Some(action.clone());
-            }
-        }
-
-        None
-    }
-
-    // Renders all menu elements
-    pub fn draw(&self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
-        let (window_width, window_height) = ctx.gfx.drawable_size();
-        let screen_rect = Rect::new(0.0, 0.0, window_width, window_height);
-
-        // Button background
-        let background = Mesh::new_rectangle(ctx, DrawMode::fill(), screen_rect, self.bg_color)?;
-
-        canvas.draw(&background, DrawParam::default());
-
-        for text in &self.texts {
-            text.draw(ctx, canvas)?;
-        }
-
-        for button in &self.buttons {
-            button.draw(ctx, canvas)?;
-        }
-
-        Ok(())
-    }
-}
 
 pub fn create_menus(ctx: &Context) -> MenuManager {
     let mut menus = MenuManager::new();

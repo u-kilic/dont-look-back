@@ -1,6 +1,6 @@
 use ggez::{Context, GameResult, graphics::Canvas};
 
-use crate::menu::{action::BtnAction, menu_definition::Menu};
+use crate::menu::{action::BtnAction, menu_elements::Menu};
 
 pub struct MenuManager {
     pub main_menu: Menu,
