@@ -95,7 +95,7 @@ impl Button {
         canvas.draw(&button, DrawParam::default());
 
         // Button text
-        let button_text = MenuText::new(&self.text, animated_rect);
+        let button_text = MenuText::new(&self.text, animated_rect.to_decenterd_rel_position());
         button_text.draw(ctx, canvas)?;
 
         Ok(())

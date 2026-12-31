@@ -6,6 +6,7 @@ use ggez::winit::keyboard::NamedKey;
 
 use ggez::{Context, GameResult, graphics::Canvas};
 
+use crate::game::map::position::RelativePosition;
 use crate::menu::action::BtnAction;
 use crate::menu::menu_elements::{
     COL_BG_MENU, COL_BG_MENU_GAME_OVER, COL_BG_MENU_PAUSE, COL_TITEL_GREYISH, COL_TITEL_REDISH,
@@ -124,7 +125,7 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.main_menu.add_text(MenuText::new_col_scale(
         "A TRust Game",
-        RelativeRect::center(0.5, 0.2, 0.7, 0.2),
+        RelativePosition::new(0.5, 0.2),
         COL_TITEL_REDISH,
         SIZE_SUB_SUB_TITLE,
     ));
@@ -145,35 +146,35 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.main_menu.add_text(MenuText::new_col_scale(
         "Don't look back!",
-        RelativeRect::center(0.5, 0.3, 0.7, 0.2).translate(ctx, -0.005, 0.005),
+        RelativePosition::new(0.5, 0.3).translate(ctx, -0.005, 0.005),
         COL_TITEL_GREYISH,
         SIZE_TITLE,
     ));
 
     menus.main_menu.add_text(MenuText::new_col_scale(
         "Don't look back!",
-        RelativeRect::center(0.5, 0.3, 0.7, 0.2),
+        RelativePosition::new(0.5, 0.3),
         COL_TITEL_REDISH,
         SIZE_TITLE,
     ));
 
     // menus.main_menu.add_text(MenuText::new_col_scale(
     //     "________________",
-    //     RelativeRect::center(0.5, 0.33, 0.7, 0.2).translate(ctx, -0.005, 0.005),
+    //     RelativePosition::new(0.5, 0.33).translate(ctx, -0.005, 0.005),
     //     COL_TITEL_GREYISH,
     //     SIZE_TITLE,
     // ));
 
     // menus.main_menu.add_text(MenuText::new_col_scale(
     //     "________________",
-    //     RelativeRect::center(0.5, 0.33, 0.7, 0.2),
+    //     RelativePosition::new(0.5, 0.33),
     //     COL_TITEL_REDISH,
     //     SIZE_TITLE,
     // ));
 
     menus.main_menu.add_text(MenuText::new(
         "Welcome to your journey through the underworld...",
-        RelativeRect::center(0.5, 0.39, 0.55, 0.1),
+        RelativePosition::new(0.5, 0.39),
     ));
 
     menus.main_menu.add_button(Button::new(
@@ -201,14 +202,14 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.pause_menu.add_text(MenuText::new_col_scale(
         "PAUSED",
-        RelativeRect::center(0.5, 0.2, 0.2, 0.1),
+        RelativePosition::new(0.5, 0.2),
         COL_TITEL_GREYISH,
         SIZE_TITLE,
     ));
 
     menus.pause_menu.add_text(MenuText::new_col_scale(
         "Fancy a break by the river Lethe?",
-        RelativeRect::center(0.5, 0.3, 0.5, 0.1),
+        RelativePosition::new(0.5, 0.3),
         COL_TITEL_REDISH,
         SIZE_SUB_SUB_TITLE,
     ));
@@ -238,14 +239,14 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.won_menu.add_text(MenuText::new_col_scale(
         "GODLY CHALLENGE COMPLETED!",
-        RelativeRect::center(0.5, 0.35, 0.6, 0.1),
+        RelativePosition::new(0.5, 0.35),
         COL_TITEL_GREYISH,
         SIZE_SUB_TITLE,
     ));
 
     menus.won_menu.add_text(MenuText::new_col_scale(
         "Congratulations, heros!",
-        RelativeRect::center(0.5, 0.45, 0.6, 0.1),
+        RelativePosition::new(0.5, 0.45),
         COL_TITEL_REDISH,
         SIZE_SUB_SUB_TITLE,
     ));
@@ -268,14 +269,14 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.game_over_menu.add_text(MenuText::new_col_scale(
         "GAME OVER!",
-        RelativeRect::center(0.5, 0.2, 0.5, 0.1),
+        RelativePosition::new(0.5, 0.2),
         COL_TITEL_GREYISH,
         SIZE_TITLE,
     ));
 
     menus.game_over_menu.add_text(MenuText::new_col_scale(
         "For this is the path to paradise and likewise the road to ruin.",
-        RelativeRect::center(0.5, 0.28, 0.5, 0.1),
+        RelativePosition::new(0.5, 0.28),
         COL_TITEL_GREYISH,
         SIZE_TEXT,
     ));
@@ -296,7 +297,7 @@ pub fn create_menus(ctx: &Context) -> MenuManager {
 
     menus.game_over_menu.add_text(MenuText::new_col_scale(
         "Maybe next time, little songbird!",
-        RelativeRect::center(0.5, 0.8, 0.5, 0.1),
+        RelativePosition::new(0.5, 0.8),
         COL_TITEL_REDISH,
         SIZE_SUB_SUB_TITLE,
     ));

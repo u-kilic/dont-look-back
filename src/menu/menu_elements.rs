@@ -45,6 +45,13 @@ impl RelativeRect {
         }
     }
 
+    pub fn to_decenterd_rel_position(self) -> RelativePosition {
+        RelativePosition::new(
+            self.x + self.width / 2.0,
+            self.y + self.height / 2.0,
+        )
+    }
+
     pub fn translate(self, ctx: &Context, dx: f32, dy: f32) -> Self {
         let (w, h) = ctx.gfx.drawable_size();
 
@@ -57,8 +64,20 @@ impl RelativeRect {
     }
 }
 
-pub fn to_absolute(ctx: &Context, position: RelativePosition) -> Vec2 {
-    let (width, height) = ctx.gfx.drawable_size();
+impl RelativePosition {
 
-    Vec2::new(width * position.x(), height * position.y())
+    pub fn to_absolute(self, ctx: &Context) -> Vec2 {
+        let (width, height) = ctx.gfx.drawable_size();
+
+        Vec2::new(width * self.x(), height * self.y())
+    }
+
+    pub fn translate(self, ctx: &Context, dx: f32, dy: f32) -> Self {
+        let (window_width, window_height) = ctx.gfx.drawable_size();
+
+        RelativePosition::new(
+            self.x() + (dx / window_width * window_height), 
+            self.y() + dy
+        )
+    }
 }
