@@ -126,7 +126,10 @@ impl TryFrom<u8> for TileDeco {
 impl Destroyable for Tile {
     fn is_destroyed(&self) -> bool {
         match self {
-            Tile::Breakable { tile_type: _, state } => {
+            Tile::Breakable {
+                tile_type: _,
+                state,
+            } => {
                 if let BreakableState::Destroyed = *state {
                     return true;
                 }
@@ -138,11 +141,40 @@ impl Destroyable for Tile {
     }
 
     fn set_destroy(&mut self, b: bool) {
-        if let Tile::Breakable { tile_type: _, mut state } = *self {
+        if let Tile::Breakable {
+            tile_type: _,
+            mut state,
+        } = *self
+        {
             let s = &mut state;
-            *s = BreakableState::Destroyed;
+            if b {
+                *s = BreakableState::Destroyed;
+            } else {
+                *s = BreakableState::Intact;
+            }
         }
     }
 
     fn on_destroy(&self) {}
 }
+
+//pub struct TileWithPos {
+//    pub pos: Position,
+//    pub tile: Tile,
+//}
+//
+//impl<'a> Collidable for TileWithPos {
+//    fn collision_type(&self) -> CollisionType {
+//        CollisionType::TileC(hbox_from(self.pos, TILE_SIZE, TILE_SIZE))
+//    }
+//
+//    fn get_hitbox(&self) -> Hitbox {
+//        hbox_from(self.pos, TILE_SIZE, TILE_SIZE)
+//    }
+//
+//    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+//        if let CollisionType::PlayerC = collider && let Side::Up = direction {
+//            self.tile.destroy();
+//        }
+//    }
+//}

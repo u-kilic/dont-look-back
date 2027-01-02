@@ -86,6 +86,7 @@ pub fn use_item(item: Item, level: &mut Level) {
     level.player.inventory.remove_item(item);
     match item {
         Item::GravPotion => {}
+        Item::InvincibilityPotion => {}
         _ => {}
     }
 }
@@ -103,7 +104,7 @@ impl Destroyable for ItemDrop {
 }
 
 pub struct Inventory {
-    item_map: HashMap<Item, i8>
+    item_map: HashMap<Item, i8>,
 }
 
 impl Inventory {

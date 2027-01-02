@@ -1,7 +1,10 @@
 use crate::{
     entity::{
-        collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side, hbox_from}, item::{Inventory, Item},
-    }, game::map::position::{Position, XGame, YGame},
+        collision::{Collidable, CollisionType},
+        hitbox::{Hitbox, Side, hbox_from},
+        item::{Inventory, Item},
+    },
+    game::map::position::{Position, XGame, YGame},
 };
 
 use ggez::{
@@ -280,7 +283,10 @@ impl Collidable for Player {
                 Item::HealthHeart => {
                     self.update_health(3);
                 }
-                Item::GravPotion => {self.inventory.add_item(Item::GravPotion);}
+                Item::GravPotion => {
+                    self.inventory.add_item(Item::GravPotion);
+                }
+                Item::InvincibilityPotion => self.inventory.add_item(Item::InvincibilityPotion),
                 _ => {}
             },
             _ => {}
