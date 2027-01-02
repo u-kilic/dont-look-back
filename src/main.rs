@@ -12,7 +12,7 @@ use crate::entity::player::Player;
 use crate::game::gamestate::GameState::{self, *};
 use crate::game::level::{Level, read_file_to_level};
 use crate::game::map::position::XGame;
-use crate::game::map::tile_map::{print_maps};
+use crate::game::map::tile_map::print_maps;
 use crate::input::input_manager::InputManager;
 use crate::menu::menu_elements::COL_BG_MENU;
 use crate::menu::menu_handler::MenuManager;
@@ -66,9 +66,8 @@ struct Game {
 #[allow(unused_variables)]
 impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
-        let current_level = 
-            read_file_to_level("assets_levels/level_test.json")
-                .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?;
+        let current_level = read_file_to_level("assets_levels/level_test.json")
+            .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?;
 
         let player = Player::spawn_new(
             current_level.spawn_end_point.spawn_point,

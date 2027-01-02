@@ -6,7 +6,10 @@ use ggez::{
 use serde::Deserialize;
 
 use crate::{
-    Game, entity::creature::Creature, game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap}, menu::action::BtnAction,
+    Game,
+    entity::creature::Creature,
+    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+    menu::action::BtnAction,
 };
 
 #[allow(dead_code)]

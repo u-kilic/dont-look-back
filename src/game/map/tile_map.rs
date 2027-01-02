@@ -1,8 +1,11 @@
-use crate::game::{level::{Level, read_file_to_level}, map::tile::{
-    BreakableTile::MysteryLoot,
-    Tile::{self, Air, Breakable, Unbreakable},
-    TileDeco, UnbreakableTile,
-}};
+use crate::game::{
+    level::{Level, read_file_to_level},
+    map::tile::{
+        BreakableTile::MysteryLoot,
+        Tile::{self, Air, Breakable, Unbreakable},
+        TileDeco, UnbreakableTile,
+    },
+};
 
 use serde::Deserialize;
 
@@ -23,7 +26,7 @@ pub fn print_maps(path_to_map: &str) {
         }
     };
 
-    let map= level.tile_map;
+    let map = level.tile_map;
 
     println!("LEGEND of ASCII maps-test print:");
     println!(". => Air");
