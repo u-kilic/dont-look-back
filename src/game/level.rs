@@ -1,12 +1,14 @@
-use ggez::{Context, GameResult, graphics::Canvas};
+use ggez::{
+    Context, GameResult,
+    graphics::Canvas,
+    winit::keyboard::{Key, NamedKey},
+};
 
 use crate::{
     Game,
     entity::player::Player,
-    game::{
-        gamestate::GameState,
-        map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
-    },
+    game::map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
+    menu::action::BtnAction,
 };
 
 pub const DEFAULT_GRAVITY: f32 = 1.0;
@@ -45,29 +47,38 @@ impl Level {
 }
 
 impl Game {
-    #[allow(unused_variables)]
     /// Updates the current level and handles user interactions
-    pub fn update_current_level(&mut self, ctx: &mut Context) -> GameResult {
+    pub fn update_current_level(&mut self, ctx: &mut Context) -> GameResult<Option<BtnAction>> {
         let (window_width, window_height) = ctx.gfx.drawable_size();
 
         self.current_level
             .player
             .update(window_height, window_width, &self.input_manager);
 
-        //has to stand at the end of update
-        self.input_manager.end_update();
+        // Keyboard input
+        if ctx
+            .keyboard
+            .is_logical_key_just_pressed(&Key::Named(NamedKey::Escape))
+        {
+            self.input_manager.end_update();
+            return Ok(Some(BtnAction::PauseGame));
+        }
 
         if self
             .current_level
             .spawn_end_point
             .reached_finish_line(self.current_level.player.position())
         {
-            self.gamestate = GameState::WonLevel;
+            self.input_manager.end_update();
+            return Ok(Some(BtnAction::FinishLevel));
         }
-        Ok(())
+
+        //has to stand at the end of update
+        self.input_manager.end_update();
+
+        Ok(None)
     }
 
-    #[allow(unused_variables)]
     /// Renders the current levelS
     pub fn draw_current_level(&mut self, ctx: &mut Context, canvas: &mut Canvas) -> GameResult {
         // tiles first (bottom layer), then the player on top

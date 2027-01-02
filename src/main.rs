@@ -14,9 +14,9 @@ use crate::game::map::position::{Position, XGame};
 use crate::game::map::spawn_end_point::PositionSpawnEnd;
 use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
 use crate::input::input_manager::InputManager;
-use crate::menu::menu_definition::create_menus;
 use crate::menu::menu_elements::COL_BG_MENU;
 use crate::menu::menu_handler::MenuManager;
+use crate::menu::menus_create::create_menus;
 use crate::render::render::Render;
 
 fn main() -> GameResult {
@@ -38,7 +38,8 @@ fn main() -> GameResult {
             transparent: false,
             resize_on_scale_factor_change: false,
             logical_size: None,
-        });
+        })
+        .add_resource_path("./assets");
     let (ctx, event_loop) = cb.build()?;
 
     let state = Game::new(&ctx)?;
@@ -66,7 +67,7 @@ impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
         Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
-            menu: create_menus(),
+            menu: create_menus(ctx),
             gamestate: MainMenu,
             current_level: Level::new(
                 read_file_to_tile_map("assets_maps/test_map.json")
@@ -118,10 +119,7 @@ impl ggez::event::EventHandler for Game {
         let action = match self.gamestate {
             GameState::MainMenu => self.menu.update_main_menu(ctx),
 
-            GameState::Playing => {
-                self.update_current_level(ctx)?;
-                None
-            }
+            GameState::Playing => self.update_current_level(ctx)?,
 
             GameState::GamePaused => self.menu.update_pause_menu(ctx),
 
