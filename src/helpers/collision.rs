@@ -1,4 +1,14 @@
-﻿// TODO: add Game and Ctx integration (coins, sounds, vfx?)
+use std::slice::from_mut;
+
+use crate::{
+    entity::{
+        collision::{Collidable, CollisionData, apply_collision_effects, check_collisions},
+        player::Player,
+    },
+    game::level::Level,
+};
+
+// TODO: add Game and Ctx integration (coins, sounds, vfx?)
 #[allow(dead_code)]
 pub fn check_all_collision(level: &mut Level) {
     tile_creature_col(level);
@@ -8,8 +18,16 @@ pub fn check_all_collision(level: &mut Level) {
     creature_player_projectile_col(level);
     player_creature_col(level);
     player_enemy_projectile_col(level);
-    let (player_cols, _item_cols) = player_item_col(level);
+    let (_player_cols, _item_cols) = player_item_col(level);
     player_tile_col(level);
+}
+
+pub fn check_win(level: &Level) -> bool {
+    let player_hbox = level.player.get_hitbox();
+    if let Some(_x) = player_hbox.collision_from(&level.winbox) {
+        return true;
+    }
+    false
 }
 
 // The rest comes when tiles grow a spine and a box around that spine
@@ -35,7 +53,7 @@ fn tile_item_col(level: &mut Level) -> (Vec<CollisionData>, Vec<CollisionData>) 
 
 fn creature_player_projectile_col(level: &mut Level) -> (Vec<CollisionData>, Vec<CollisionData>) {
     let creature_player_projectile_col =
-    check_collisions(&level.creatures, &level.player_projectiles);
+        check_collisions(&level.creatures, &level.player_projectiles);
     apply_collision_effects(&mut level.creatures, &creature_player_projectile_col.0);
     apply_collision_effects(
         &mut level.player_projectiles,

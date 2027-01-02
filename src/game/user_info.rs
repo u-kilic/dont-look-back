@@ -2,6 +2,7 @@
 use serde::{Deserialize, Serialize};
 use serde_json::from_str;
 
+// This is for persistent info across levels
 #[allow(dead_code)]
 #[derive(Debug, Serialize, Deserialize)]
 pub struct UserInfo {

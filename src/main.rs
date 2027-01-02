@@ -1,5 +1,6 @@
 mod entity;
 mod game;
+mod helpers;
 mod input;
 mod menu;
 mod render;
@@ -100,7 +101,7 @@ impl Game {
     #[allow(dead_code)]
     pub fn collect_coin_check(&mut self, player_collisions: &Vec<CollisionData>) {
         for c in player_collisions {
-            if c.collided_with == CollisionType::ItemC(Item::Coin) {
+            if let CollisionType::ItemC(Item::Coin) = c.collided_with {
                 self.user_info.add_coin();
             }
         }

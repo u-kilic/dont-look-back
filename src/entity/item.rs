@@ -68,9 +68,9 @@ impl Collidable for ItemDrop {
                 self.destroy();
             }
 
-            CollisionType::TileC(y) => {
+            CollisionType::TileC(hbox) => {
                 if direction == Side::Up {
-                    self.pos.set_y(y);
+                    self.pos.set_y(hbox.y_max);
                 }
             }
             _ => {}

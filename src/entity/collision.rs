@@ -6,9 +6,9 @@ use crate::entity::{
 };
 
 #[allow(dead_code)]
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, Copy)]
 pub enum CollisionType {
-    TileC(f32), // (f32) either XGame or YGame, I could make it a union but eh
+    TileC(Hitbox), // (f32) either XGame or YGame, I could make it a union but eh
     CreatureC,
     PlayerC,
     ProjectileC,

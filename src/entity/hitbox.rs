@@ -4,10 +4,10 @@ use crate::game::map::position::{Position, XGame, YGame};
 
 #[derive(Clone, Copy, Debug, Deserialize, Serialize)]
 pub struct Hitbox {
-    x_min: XGame,
-    y_min: YGame,
-    x_max: XGame,
-    y_max: YGame,
+    pub x_min: XGame,
+    pub y_min: YGame,
+    pub x_max: XGame,
+    pub y_max: YGame,
 }
 
 //TODO: once movement gets implemented, edit collision checkers to check before the collision? or fix after?

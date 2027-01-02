@@ -271,14 +271,14 @@ impl Collidable for Player {
 
     fn on_collision(&mut self, collider: CollisionType, direction: Side) {
         match collider {
-            CollisionType::TileC(edge) => match direction {
+            CollisionType::TileC(hbox) => match direction {
                 Side::Down => {
                     self.vy = self.vy.min(0.0);
                     self.position
-                        .move_by(0.0, self.position.x() + self.width - edge);
+                        .move_by(0.0, self.position.y() + self.height - hbox.y_max); // Verify
                 }
                 Side::Up => {
-                    self.vy = self.vy.max(0.0);
+                    self.vy = self.vy.max(0.0); // TODO: other edges of the hbox
                 }
                 Side::Left => {
                     self.vx = self.vx.min(0.0);

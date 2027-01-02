@@ -1,12 +1,10 @@
 use crate::{
-    Game,
-    entity::{
+    Game, entity::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
-    },
-    game::{
+    }, game::{
         gamestate::GameState,
         map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
-    },
+    }, helpers::collision::check_win,
 };
 use ggez::{Context, GameResult, graphics::Canvas};
 
@@ -66,11 +64,7 @@ impl Game {
         //has to stand at the end of update
         self.input_manager.end_update();
 
-        if self
-            .current_level
-            .spawn_end_point
-            .reached_finish_line(self.current_level.player.position())
-        {
+        if check_win(&self.current_level) {
             self.gamestate = GameState::WonLevel;
         }
         Ok(())
