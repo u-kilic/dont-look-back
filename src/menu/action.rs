@@ -5,11 +5,14 @@ use crate::{Game, game::gamestate::GameState};
 #[derive(Clone)]
 pub enum BtnAction {
     StartGame,
+    FinishLevel,
+    PauseGame,
     ResumeGame,
     RestartLevel,
     NextLevel,
     BackToMainMenu,
     QuitGame,
+    MuteUnmuteAudio,
 }
 
 impl Game {
@@ -17,6 +20,14 @@ impl Game {
         match action {
             BtnAction::StartGame => {
                 self.gamestate = GameState::Playing;
+            }
+
+            BtnAction::FinishLevel => {
+                self.gamestate = GameState::WonLevel;
+            }
+
+            BtnAction::PauseGame => {
+                self.gamestate = GameState::GamePaused;
             }
 
             BtnAction::ResumeGame => {
@@ -38,6 +49,8 @@ impl Game {
             BtnAction::BackToMainMenu => {
                 self.gamestate = GameState::MainMenu;
             }
+
+            BtnAction::MuteUnmuteAudio => {}
 
             BtnAction::QuitGame => {
                 ctx.request_quit();
