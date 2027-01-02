@@ -1,10 +1,13 @@
 use crate::{
-    Game, entity::{
+    Game,
+    entity::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
-    }, game::{
+    },
+    game::{
         gamestate::GameState,
         map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
-    }, helpers::collision::check_win,
+    },
+    helpers::collision::check_win,
 };
 use ggez::{Context, GameResult, graphics::Canvas};
 
