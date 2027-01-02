@@ -1,13 +1,7 @@
-use std::collections::HashMap;
-
-use super::item::ItemDrop;
 use crate::{
     entity::{
-        collision::{Collidable, CollisionType},
-        hitbox::{Hitbox, Side, hbox_from},
-        item::Item,
-    },
-    game::map::position::{Position, XGame, YGame},
+        collision::{Collidable, CollisionType}, hitbox::{Hitbox, Side, hbox_from}, item::{Inventory, Item},
+    }, game::map::position::{Position, XGame, YGame},
 };
 
 use ggez::{
@@ -37,7 +31,6 @@ pub struct Player {
     hitbox: Hitbox,
     health: i8,
     notes: i8,
-    current_item: Option<ItemDrop>,
 
     state: State,
     position: Position,
@@ -59,21 +52,17 @@ pub struct Player {
     //coyote_timer
     //jump_buffer_timer
     destroyed: bool,
-    pub inventory: HashMap<Item, i8>,
+    pub inventory: Inventory,
 }
 
 #[allow(dead_code)]
 impl Player {
     pub fn new() -> Self {
-        let mut inv: HashMap<Item, i8> = HashMap::with_capacity(4);
-        inv.insert(Item::GravPotion, 0);
-
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
             notes: 0,
-            current_item: None,
             state: State::InAir,
             position: Position::new(0.0, 0.0),
             width: 20.0,
@@ -88,20 +77,16 @@ impl Player {
             gravity: 3.0,
             facing_right: true,
             destroyed: false,
-            inventory: inv,
+            inventory: Inventory::new(),
         }
     }
 
     pub fn spawn_new(spawn: Position, gravity: f32) -> Self {
-        let mut inv: HashMap<Item, i8> = HashMap::with_capacity(4);
-        inv.insert(Item::GravPotion, 0);
-
         Self {
             //sprites: SpriteManager::new(),
             hitbox: Hitbox::new(0.0, 0.0, 0.0, 0.0),
             health: 3,
             notes: 0,
-            current_item: None,
             state: State::InAir,
             position: spawn,
             width: 40.0,
@@ -116,7 +101,7 @@ impl Player {
             gravity,
             facing_right: true,
             destroyed: false,
-            inventory: inv,
+            inventory: Inventory::new(),
         }
     }
 
@@ -295,7 +280,7 @@ impl Collidable for Player {
                 Item::HealthHeart => {
                     self.update_health(3);
                 }
-                Item::GravPotion => {}
+                Item::GravPotion => {self.inventory.add_item(Item::GravPotion);}
                 _ => {}
             },
             _ => {}

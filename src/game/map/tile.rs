@@ -1,4 +1,4 @@
-use crate::game::map::tile_map::MapError;
+use crate::{entity::destroyable::Destroyable, game::map::tile_map::MapError};
 use serde::Deserialize;
 
 #[allow(dead_code)]
@@ -8,7 +8,7 @@ pub enum TileCategorie {
 }
 
 #[allow(dead_code)] // for now, because all of it will be used in the future
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone, Copy)]
 #[serde(try_from = "u8")]
 pub enum Tile {
     Breakable {
@@ -19,7 +19,7 @@ pub enum Tile {
     Air,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone, Copy)]
 pub enum UnbreakableTile {
     Ground,
     Stone,
@@ -28,19 +28,19 @@ pub enum UnbreakableTile {
 }
 
 #[allow(dead_code)] // for now, because it will be used in the future
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone, Copy)]
 pub enum BreakableTile {
     SandStone,
     MysteryLoot(MysteryLootType),
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone, Copy)]
 pub enum BreakableState {
     Intact,
     Destroyed,
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Clone, Copy)]
 
 pub enum MysteryLootType {
     Coin,
@@ -121,4 +121,28 @@ impl TryFrom<u8> for TileDeco {
             _ => Err(MapError::InvalidTileId(id)),
         }
     }
+}
+
+impl Destroyable for Tile {
+    fn is_destroyed(&self) -> bool {
+        match self {
+            Tile::Breakable { tile_type: _, state } => {
+                if let BreakableState::Destroyed = *state {
+                    return true;
+                }
+                false
+            }
+            Tile::Unbreakable(_) => false,
+            Tile::Air => false,
+        }
+    }
+
+    fn set_destroy(&mut self, b: bool) {
+        if let Tile::Breakable { tile_type: _, mut state } = *self {
+            let s = &mut state;
+            *s = BreakableState::Destroyed;
+        }
+    }
+
+    fn on_destroy(&self) {}
 }

@@ -1,8 +1,8 @@
-use crate::game::map::tile::{
+use crate::{entity::{collision::{Collidable, CollisionType::{self, TileC}}, destroyable::Destroyable, hitbox::{Hitbox, Side, hbox_from}}, game::map::{position::{Position, XGame, YGame}, tile::{
     BreakableTile::MysteryLoot,
     Tile::{self, Air, Breakable, Unbreakable},
     TileDeco, UnbreakableTile,
-};
+}}, render::render::TILE_SIZE};
 
 use serde::Deserialize;
 
@@ -103,4 +103,37 @@ pub fn print_maps(path_to_map: &str) {
         }
     }
     println!();
+}
+
+pub fn derive_collidable_tiles(t: &TileMap) -> Vec<(Position, Tile)> {
+    let mut collidable_tiles: Vec<(Position, Tile)> = Vec::new();
+    for (tpos, tile) in t.tiles.iter().enumerate() {
+        if let Tile::Air = tile {
+            continue;
+        }
+        else {
+            let x = tpos % t.width as usize;
+            let y = tpos / t.width as usize;
+            collidable_tiles.push((Position::new(x as XGame * TILE_SIZE, y as YGame * TILE_SIZE), *tile));
+        }
+    }
+    collidable_tiles
+}
+
+// look what you made me do
+// also this being a possibility is so funny to me
+impl Collidable for (Position, Tile) {
+    fn collision_type(&self) -> CollisionType {
+        TileC(hbox_from(self.0, TILE_SIZE, TILE_SIZE))
+    }
+
+    fn get_hitbox(&self) -> Hitbox {
+        hbox_from(self.0, TILE_SIZE, TILE_SIZE)
+    }
+
+    fn on_collision(&mut self, collider: CollisionType, direction: Side) {
+        if let CollisionType::PlayerC = collider && let Side::Up = direction {
+            self.1.destroy();
+        }
+    }
 }

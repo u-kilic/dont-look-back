@@ -1,3 +1,5 @@
+use std::collections::HashMap;
+
 use crate::{
     entity::{
         collision::{
@@ -14,9 +16,9 @@ use crate::{
 };
 
 #[allow(dead_code)]
-const ITEM_FALL_SPEED: YGame = 40.0; // I presume this needs no accelaration or variety between items
-const ITEM_DROP_WIDTH: XGame = 64.0;
-const ITEM_DROP_LENGTH: YGame = 64.0;
+const ITEM_FALL_SPEED: YGame = 10.0; // I presume this needs no accelaration or variety between items
+const ITEM_DROP_WIDTH: XGame = 40.0;
+const ITEM_DROP_LENGTH: YGame = 40.0;
 
 #[allow(dead_code)]
 pub struct ItemDrop {
@@ -33,7 +35,7 @@ pub enum Item {
     HealthHeart,
     Note,
     GravPotion,
-    Sth,
+    InvincibilityPotion,
     Coin,
 }
 
@@ -78,12 +80,11 @@ impl Collidable for ItemDrop {
     }
 }
 
+// This is for the inventory usables, the on_collision of player handles the rest
 #[allow(dead_code)]
 pub fn use_item(item: Item, level: &mut Level) {
+    level.player.inventory.remove_item(item);
     match item {
-        Item::HealthHeart => {
-            level.player.update_health(1); // V: is this an inventory potion? how does inventory work?
-        }
         Item::GravPotion => {}
         _ => {}
     }
@@ -98,5 +99,30 @@ impl Destroyable for ItemDrop {
 
     fn set_destroy(&mut self, b: bool) {
         self.destroyed = b;
+    }
+}
+
+pub struct Inventory {
+    item_map: HashMap<Item, i8>
+}
+
+impl Inventory {
+    pub fn new() -> Self {
+        let mut inv: HashMap<Item, i8> = HashMap::with_capacity(4);
+        inv.insert(Item::GravPotion, 0); // all new inventory-held items must be inserted here
+        inv.insert(Item::InvincibilityPotion, 0);
+        Inventory { item_map: inv }
+    }
+
+    pub fn add_item(&mut self, item: Item) {
+        if let Some(x) = self.item_map.get_mut(&item) {
+            *x += 1;
+        }
+    }
+
+    pub fn remove_item(&mut self, item: Item) {
+        if let Some(x) = self.item_map.get_mut(&item) {
+            *x -= 1;
+        }
     }
 }

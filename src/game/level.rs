@@ -1,13 +1,9 @@
 use crate::{
-    Game,
-    entity::{
+    Game, entity::{
         creature::Creature, hitbox::Hitbox, item::ItemDrop, player::Player, projectile::Projectile,
-    },
-    game::{
-        gamestate::GameState,
-        map::{spawn_end_point::PositionSpawnEnd, tile_map::TileMap},
-    },
-    helpers::collision::check_win,
+    }, game::{
+        gamestate::GameState, map::{position::Position, spawn_end_point::PositionSpawnEnd, tile::Tile, tile_map::{TileMap, derive_collidable_tiles}},
+    }, helpers::collision::check_win,
 };
 use ggez::{Context, GameResult, graphics::Canvas};
 
@@ -23,6 +19,7 @@ pub struct Level {
     pub enemy_projectiles: Vec<Projectile>,
     pub player_projectiles: Vec<Projectile>,
     pub items: Vec<ItemDrop>,
+    pub collidable_tiles: Vec<(Position, Tile)>,
     pub gravity: f32, // a multiplier on normal gravity, default 1
     //pub background: Image,
     pub spawn_end_point: PositionSpawnEnd,
@@ -39,6 +36,7 @@ impl Level {
         spawn_end_point: PositionSpawnEnd,
         winbox: Hitbox,
     ) -> Self {
+        let collidable_tiles: Vec<(Position, Tile)> = derive_collidable_tiles(&tile_map);
         Level {
             player: Player::spawn_new(spawn_end_point.spawn_point, gravity),
             enemy_projectiles: Vec::new(),
@@ -50,6 +48,7 @@ impl Level {
             //background,
             spawn_end_point,
             winbox,
+            collidable_tiles,
         }
     }
 }

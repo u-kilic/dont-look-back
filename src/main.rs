@@ -126,7 +126,6 @@ impl ggez::event::EventHandler for Game {
         if let PhysicalKey::Code(key) = input.event.physical_key {
             self.input_manager.handle_key_up(key);
         }
-        self.user_info.add_coin(); // temp
 
         Ok(())
     }
