@@ -1,5 +1,6 @@
-use crate::game::map::tile_map::MapError;
 use serde::Deserialize;
+
+use crate::game::level::LevelFileError;
 
 #[allow(dead_code)]
 pub enum TileCategorie {
@@ -60,7 +61,7 @@ pub enum TileDeco {
 }
 
 impl TryFrom<u8> for Tile {
-    type Error = MapError;
+    type Error = LevelFileError;
     /// Rust Doc
     /// 0=Air, Unbreakables 1-39, Breakables 40-79, MysteryLootTypes >= 80
     /// 0 = Air,
@@ -99,13 +100,13 @@ impl TryFrom<u8> for Tile {
                 tile_type: BreakableTile::MysteryLoot(MysteryLootType::Note),
                 state: BreakableState::Intact,
             }),
-            _ => Err(MapError::InvalidTileId(id)),
+            _ => Err(LevelFileError::InvalidTileId(id)),
         }
     }
 }
 
 impl TryFrom<u8> for TileDeco {
-    type Error = MapError;
+    type Error = LevelFileError;
     /// Rust Doc
     /// 0=Air, Else >= 1
     /// 0 = Air,
@@ -118,7 +119,7 @@ impl TryFrom<u8> for TileDeco {
             1 => Ok(TileDeco::Ruins),
             2 => Ok(TileDeco::StoneDeco),
             3 => Ok(TileDeco::Plant),
-            _ => Err(MapError::InvalidTileId(id)),
+            _ => Err(LevelFileError::InvalidTileId(id)),
         }
     }
 }

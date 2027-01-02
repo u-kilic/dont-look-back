@@ -1,7 +1,9 @@
+use serde::Deserialize;
+
 use crate::game::map::position::{XGame, YGame};
 
 #[allow(dead_code)]
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Deserialize)]
 pub struct Hitbox {
     x_min: XGame, // left-most edge
     y_min: YGame, // edge below

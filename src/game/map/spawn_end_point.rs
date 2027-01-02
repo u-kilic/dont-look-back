@@ -1,5 +1,8 @@
+use serde::Deserialize;
+
 use crate::game::map::position::{Position, XGame};
 
+#[derive(Deserialize)]
 #[allow(dead_code)]
 /// defines where in the level the player spawns and which x-coordinate is the finish line
 pub struct PositionSpawnEnd {

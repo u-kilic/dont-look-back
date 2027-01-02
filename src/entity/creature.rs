@@ -1,15 +1,14 @@
-use crate::{
-    entity::{
-        hitbox::Side,
-        hitbox::{Collidable, CollisionType, Hitbox},
-    },
-    render::sprite_manager::SpriteManager,
+use serde::Deserialize;
+
+use crate::entity::{
+    hitbox::Side,
+    hitbox::{Collidable, CollisionType, Hitbox},
 };
 
 #[allow(dead_code)]
-#[derive(Clone)]
+#[derive(Clone, Deserialize)]
 pub struct Creature {
-    pub sprites: SpriteManager,
+    //pub sprites: SpriteManager,
     pub hitbox: Hitbox,
     pub health: u8,
 }

@@ -8,11 +8,11 @@ use ggez::conf::{FullscreenType, WindowMode};
 use ggez::{Context, ContextBuilder, GameResult, conf};
 use ggez::{event, graphics, input::keyboard::KeyInput, winit::keyboard::PhysicalKey};
 
+use crate::entity::player::Player;
 use crate::game::gamestate::GameState::{self, *};
-use crate::game::level::{DEFAULT_GRAVITY, Level};
-use crate::game::map::position::{Position, XGame};
-use crate::game::map::spawn_end_point::PositionSpawnEnd;
-use crate::game::map::tile_map::{print_maps, read_file_to_tile_map};
+use crate::game::level::{Level, read_file_to_level};
+use crate::game::map::position::XGame;
+use crate::game::map::tile_map::{print_maps};
 use crate::input::input_manager::InputManager;
 use crate::menu::menu_elements::COL_BG_MENU;
 use crate::menu::menu_handler::MenuManager;
@@ -20,7 +20,7 @@ use crate::menu::menus_create::create_menus;
 use crate::render::render::Render;
 
 fn main() -> GameResult {
-    print_maps("assets_maps/test_map.json");
+    print_maps("assets_levels/level_test.json");
     let cb = ContextBuilder::new("dont_look_back", "Team 14")
         .window_setup(conf::WindowSetup::default().title("Don't Look Back"))
         .window_mode(WindowMode {
@@ -58,26 +58,29 @@ struct Game {
     input_manager: InputManager,
     menu: MenuManager,
     gamestate: GameState,
-    current_level: Level,
+    player: Player,
+    pub current_level: Level,
     render: Render,
 }
 
 #[allow(unused_variables)]
 impl Game {
     pub fn new(ctx: &Context) -> GameResult<Self> {
+        let current_level = 
+            read_file_to_level("assets_levels/level_test.json")
+                .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?;
+
+        let player = Player::spawn_new(
+            current_level.spawn_end_point.spawn_point,
+            current_level.gravity,
+        );
+
         Ok(Game {
             input_manager: InputManager::new("input/key_bindings.ron"),
             menu: create_menus(ctx),
             gamestate: MainMenu,
-            current_level: Level::new(
-                read_file_to_tile_map("assets_maps/test_map.json")
-                    .map_err(|e| ggez::GameError::ResourceLoadError(e.to_string()))?,
-                DEFAULT_GRAVITY,
-                PositionSpawnEnd {
-                    spawn_point: Position::new(100.0, 50.0),
-                    finish_line: 700.0,
-                },
-            ),
+            current_level,
+            player,
             render: Render::new(ctx)?,
         })
     }

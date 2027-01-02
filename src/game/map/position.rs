@@ -1,7 +1,9 @@
+use serde::Deserialize;
+
 pub type XGame = f32; // to be used with game pixels
 pub type YGame = f32;
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, PartialEq, Deserialize)]
 /// use for any floating point coordinates
 pub struct Position {
     x: XGame,
